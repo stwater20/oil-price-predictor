@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://oil-price.sectools.tw/sitemap.xml
