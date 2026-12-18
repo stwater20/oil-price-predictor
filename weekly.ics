@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//SecTools//Taiwan Oil Prices//ZH
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:weekly-oil@oil-price.sectools.tw
+DTSTAMP:20261218T120000Z
+DTSTART:20261220T110000Z
+DURATION:PT10M
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:查看下週中油油價
+DESCRIPTION:中油調價資訊\nhttps://vipmbr.cpc.com.tw/mbwebs/
+ showpriceajust.aspx\n找加油站 https://oil-price.sectools.tw/
+URL:https://oil-price.sectools.tw/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0S
+DESCRIPTION:查看下週中油油價
+END:VALARM
+END:VEVENT
+END:VCALENDAR

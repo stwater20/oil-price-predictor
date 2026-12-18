@@ -1,6 +1,7 @@
 // 每週自動更新：重抓中油零售油價與國際原油，重算 7D3B 預測，
 // 產出 data.json 並更新 history.json（回填實際牌價、附加最新預測）。
 // 由 GitHub Action 執行；Node 18+ 內建 fetch / FormData。
+import { forecast } from './scripts/forecast.mjs';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 
 const BASE = 'https://www2.moeaea.gov.tw/oil111';
@@ -51,16 +52,19 @@ async function main() {
   const a1 = avg(wk1), a0 = avg(wk0);
   const dUSD = a1 - a0;
   const dTWDL = dUSD * fx / BARREL_L;
-  const predDelta = +(dTWDL * PASSTHROUGH).toFixed(2);
+  if (n<14 || !Number.isFinite(fx) || fx<=0) throw Error('Invalid crude data');
+  const estimate = forecast(retail.map(r=>r.A95), +(dTWDL * PASSTHROUGH).toFixed(2));
+  const {predictedA95, predDelta} = estimate;
   const predDate = nextMonday(cur.date);
-  const predictedA95 = +(cur.A95 + predDelta).toFixed(1);
+  if (predDate<=today || (existsSync('data.json') && JSON.parse(readFileSync('data.json','utf8')).current.date>cur.date))
+    throw Error('Outdated retail prices');
 
   // 4) 寫 data.json
   const enc = v => Math.round(v * 10);
   const data = {
     generated: today, fx: +fx.toFixed(3),
     pred: {
-      predDate, currentDate: cur.date, currentA95: cur.A95, predictedA95, predDelta,
+      predDate, currentDate: cur.date, currentA95: cur.A95, ...estimate,
       thisWeek7D3B: +a1.toFixed(2), lastWeek7D3B: +a0.toFixed(2), dUSD: +dUSD.toFixed(2),
       dTWDL: +dTWDL.toFixed(3), passthrough: PASSTHROUGH, fx: +fx.toFixed(3),
     },
@@ -70,7 +74,7 @@ async function main() {
     p92: retail.map(r => enc(r.A92)), p95: retail.map(r => enc(r.A95)),
     p98: retail.map(r => enc(r.A98)), pd: retail.map(r => enc(r.Ad)),
   };
-  writeFileSync('data.json', JSON.stringify(data));
+
 
   // 5) 更新 history.json
   const retailByDate = new Map(retail.map(r => [r.date, r.A95]));
@@ -87,8 +91,12 @@ async function main() {
   }
   // 附加本週最新預測（若尚未存在）
   if (!hist.entries.some(e => e.predDate === predDate)) {
-    hist.entries.push({ predDate, madeOn: today, basedOn: cur.A95, predicted: predictedA95, actual: null, correct: null });
+    hist.entries.push({ model: 2, predDate, madeOn: today, basedOn: cur.A95, predicted: predictedA95, actual: null, correct: null });
   }
+  // Keep a published forecast consistent with the record on a same-week retry.
+  const previous=existsSync('data.json') && JSON.parse(readFileSync('data.json','utf8'));
+  if(previous?.pred.predDate===predDate) data.pred=previous.pred;
+  writeFileSync('data.json',JSON.stringify(data));
   hist.updated = today;
   writeFileSync('history.json', JSON.stringify(hist, null, 2));
 

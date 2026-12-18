@@ -3,9 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>油價預測｜下週中油汽柴油漲跌試算(95/92/98無鉛・柴油) - 台灣油價</title>
-<meta name="description" content="免費台灣油價預測工具:依中油浮動油價機制(7D3B 指標),用最新國際原油與匯率,試算下週 95/92/98 無鉛與柴油油價漲跌金額,並公開追蹤每次預測的準確度。想知道下週油價漲還是跌、油價何時調整,一頁看懂。資料來源:經濟部能源署。">
+<title>台灣油價查詢與下週油價預測｜92、95、98 無鉛與柴油牌價</title>
+<meta name="description" content="查詢中油 92、95、98 無鉛與超級柴油參考牌價，輸入公升數試算加油費用。查下週 95 無鉛油價預測，用地圖找附近有咖啡、洗車的加油站，比較加油優惠與汽機車油耗。"description" content="免費台灣油價預測工具:依中油浮動油價機制(7D3B 指標),用最新國際原油與匯率,試算下週 95 無鉛油價漲跌金額,並公開追蹤每次預測的準確度。想知道下週油價漲還是跌、油價何時調整,一頁看懂。資料來源:經濟部能源署。">
 <meta name="keywords" content="油價,油價預測,下週油價,這週油價,油價查詢,中油油價,95無鉛油價,92無鉛,98無鉛,柴油價格,油價漲跌,浮動油價,明天油價,汽油價格,中油,油價調整,台灣油價">
+<meta name="google-site-verification" content="">
+<meta name="oil-ga4" content="">
+<meta name="oil-line" content="">
 <meta name="robots" content="index, follow">
 <meta name="author" content="oil-price-predictor">
 <link rel="canonical" href="https://oil-price.sectools.tw/">
@@ -14,8 +17,8 @@
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="台灣油價預測">
-<meta property="og:title" content="油價預測｜下週中油汽柴油漲跌試算(95/92/98無鉛・柴油)">
-<meta property="og:description" content="依中油浮動油價機制(7D3B),用最新國際原油與匯率試算下週 95/92/98 無鉛與柴油漲跌,並公開追蹤預測準確度。想知道下週油價漲還是跌,一頁看懂。">
+<meta property="og:title" content="台灣油價查詢與下週油價預測｜92、95、98 無鉛與柴油牌價">
+<meta property="og:description" content="查詢中油 92、95、98 無鉛與超級柴油參考牌價，輸入公升數試算加油費用。查下週 95 無鉛油價預測，用地圖找附近有咖啡、洗車的加油站，比較加油優惠與汽機車油耗。"og:description" content="依中油浮動油價機制(7D3B),用最新國際原油與匯率試算下週 95 無鉛漲跌,並公開追蹤預測準確度。想知道下週油價漲還是跌,一頁看懂。">
 <meta property="og:url" content="https://oil-price.sectools.tw/">
 <meta property="og:image" content="https://oil-price.sectools.tw/og.png">
 <meta property="og:image:width" content="1200">
@@ -24,8 +27,8 @@
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="油價預測｜下週中油汽柴油漲跌試算">
-<meta name="twitter:description" content="依中油浮動油價機制試算下週 95/92/98 無鉛與柴油漲跌,並公開追蹤預測準確度。">
+<meta name="twitter:title" content="台灣油價查詢與下週油價預測｜92、95、98 無鉛與柴油牌價">
+<meta name="twitter:description" content="查詢中油 92、95、98 無鉛與超級柴油參考牌價，輸入公升數試算加油費用。查下週 95 無鉛油價預測，用地圖找附近有咖啡、洗車的加油站，比較加油優惠與汽機車油耗。"twitter:description" content="依中油浮動油價機制試算下週 95 無鉛漲跌,並公開追蹤預測準確度。">
 <meta name="twitter:image" content="https://oil-price.sectools.tw/og.png">
 
 <script type="application/ld+json">
@@ -37,7 +40,7 @@
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "All",
   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"},
-  "description": "依中油浮動油價機制(7D3B)試算下週 95/92/98 無鉛與柴油油價漲跌,並公開追蹤預測準確度。"
+  "description": "查詢中油 92、95、98 無鉛與超級柴油參考牌價，輸入公升數試算加油費用。查下週 95 無鉛油價預測，用地圖找附近有咖啡、洗車的加油站，比較加油優惠與汽機車油耗。"
 }
 </script>
 <script type="application/ld+json">
@@ -45,29 +48,28 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type": "Question", "name": "下週油價會漲還是跌?", "acceptedAnswer": {"@type": "Answer", "text": "本站依台灣中油浮動油價機制的 7D3B 指標(70% 杜拜原油＋30% 北海布蘭特一週均價),以最新國際原油與匯率試算下週 95/92/98 無鉛與柴油的調漲或調降金額,並在頁面上以官方實際牌價回頭驗證準確度。"}},
+    {"@type": "Question", "name": "下週油價會漲還是跌?", "acceptedAnswer": {"@type": "Answer", "text": "本站每週依 7D3B 指標與匯率試算下週 95 無鉛牌價，公開追蹤方向命中率與平均誤差。"}},
     {"@type": "Question", "name": "台灣油價多久調整一次?", "acceptedAnswer": {"@type": "Answer", "text": "中油參考零售價每週調整一次,通常於週日公告、週一生效。本站每週一自動更新最新資料與下週預測。"}},
     {"@type": "Question", "name": "這個油價預測準嗎?", "acceptedAnswer": {"@type": "Answer", "text": "本站以公開的浮動油價公式簡化估算,並公開每一次預測與實際牌價的比對(方向命中率、平均誤差),未完整納入平穩措施與亞鄰最低價等機制,僅供參考。"}}
   ]
 }
 </script>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
   :root, :root[data-theme="dark"]{
     --bg:#0e1421; --glow:#1a2b45; --card:#161f30; --card2:#1d283b; --line:#2a3750;
     --ink:#eef3fb; --sub:#93a2bd; --brand:#4da3ff; --grid:rgba(120,141,176,.18); --tick:#7e8db0;
     --heroA:#16233c; --heroB:#131b2c; --heroBorder:#2b3a58;
-    --up:#ff6b6b; --down:#37d29e;
-    --g92:#38bdf8; --g95:#34d399; --g98:#f59e0b; --gd:#a78bfa;
+    --up:#ff6b6b; --down:#71c0ff;
+    --g92:#38bdf8; --g95:#91a8ff; --g98:#f59e0b; --gd:#a78bfa;
     --shadow:0 1px 0 rgba(255,255,255,.03);
   }
   :root[data-theme="light"]{
     --bg:#f4f7fb; --glow:#e6efff; --card:#ffffff; --card2:#f1f5fb; --line:#e0e7f1;
-    --ink:#182338; --sub:#5c6b86; --brand:#2f7ff0; --grid:rgba(92,107,134,.16); --tick:#6b7a96;
+    --ink:#182338; --sub:#5c6b86; --brand:#1663c8; --grid:rgba(92,107,134,.16); --tick:#6b7a96;
     --heroA:#eaf3ff; --heroB:#f6faff; --heroBorder:#cfe0f7;
-    --up:#e5484d; --down:#12a56f;
-    --g92:#2f9fe0; --g95:#12a56f; --g98:#d98407; --gd:#7c5cf0;
+    --up:#b42632; --down:#1852aa;
+    --g92:#157ab5; --g95:#304ebe; --g98:#ad6200; --gd:#7c5cf0;
     --shadow:0 1px 2px rgba(20,40,80,.05);
   }
   *{box-sizing:border-box}
@@ -78,20 +80,17 @@
   .wrap{max-width:960px;margin:0 auto;padding:20px 18px 64px}
   .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap}
   .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px}
-  .controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   .btn{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);
     border-radius:999px;padding:7px 12px;font-size:13px;display:inline-flex;align-items:center;gap:6px;
     text-decoration:none;transition:border-color .2s,transform .05s;white-space:nowrap}
   .btn:hover{border-color:var(--brand)}
   .btn:active{transform:translateY(1px)}
   .btn svg{width:16px;height:16px;display:block}
-  .btn.line{background:#06c755;color:#fff;border-color:#06c755}
+  .btn.line{background:#244176;color:#fff;border-color:#244176}
   .btn.fb{background:#1877f2;color:#fff;border-color:#1877f2}
   .btn.x{background:#111;color:#fff;border-color:#111}
   :root[data-theme="light"] .btn.x{background:#000}
-  .star b{font-variant-numeric:tabular-nums}
   header h1{font-size:26px;margin:0 0 4px;letter-spacing:.5px}
-  .lede{color:var(--sub);font-size:14.5px;margin:0 0 20px}
   .grid{display:grid;gap:16px}
   .cols-2{grid-template-columns:1fr 1fr}
   .cols-4{grid-template-columns:repeat(4,1fr)}
@@ -107,8 +106,35 @@
   .delta.down{background:color-mix(in srgb,var(--down) 16%,transparent);color:var(--down)}
   .delta.flat{background:color-mix(in srgb,var(--sub) 16%,transparent);color:var(--sub)}
   .muted{color:var(--sub);font-size:13.5px}
-  .price{font-size:30px;font-weight:800;margin:2px 0}
-  .pill{display:inline-block;font-size:12px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-top:6px}
+  .fuels{gap:10px;margin:14px 0}
+  .fuel{font:inherit;cursor:pointer;text-align:left;color:var(--ink);padding:14px 18px}
+  .fuel[aria-pressed=true]{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand);background:color-mix(in srgb,var(--brand) 9%,var(--card))}
+  .price{display:block;font-size:32px;font-weight:800;line-height:1.3;font-variant-numeric:tabular-nums}
+  .calc,.summary{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .calc{padding-top:14px;border-top:1px solid var(--line)}
+  .calc input{font:inherit;width:88px;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:8px;border-radius:10px;text-align:center}
+  .calc strong{font-size:24px}
+  .calc .tg{min-height:42px}
+  .summary h1{font-size:23px;margin:0}
+  .card{min-width:0}
+  @media(max-width:600px){
+    .wrap{padding:14px 12px 40px}
+    .card{padding:14px}
+    .fuel{padding:10px 12px}
+    .summary{gap:2px}
+    .predbig .num{font-size:38px}
+    .delta{font-size:16px}
+    .brand{font-size:16px}
+    .btn{padding:7px 9px}
+    .calc{gap:8px}
+    .calc input{width:70px}
+    .calc output{order:1;font-size:14px}
+    .calc strong{font-size:20px}
+    .calc [role=group]{order:2;display:flex;gap:6px;width:100%}
+    .calc .tg{flex:1;padding:4px}
+    .fuels{margin:8px 0 12px}
+    .price{font-size:28px}
+  }
   .chartbox{position:relative;height:340px}
   .minibox{position:relative;height:230px}
   .toggles{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
@@ -158,38 +184,62 @@ a.st-coffee:hover { background: #ffcf00; color: #202419; text-decoration: underl
 a.st-coffee:focus-visible { outline: 3px solid #356c76; outline-offset: 4px; }
 @media print { .st-support, a.st-coffee { display: none; } }
 </style>
+<link rel="stylesheet" href="assets/tools.css">
 </head>
 <body>
 <div class="wrap">
 
   <div class="topbar">
-    <div class="brand">⛽ 台灣油價預測</div>
-    <div class="controls">
-      <a class="btn star" id="ghStar" href="https://github.com/stwater20/oil-price-predictor" target="_blank" rel="noopener" title="到 GitHub 給顆星">
-        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>
-        <span>Star</span> <b id="starCount">·</b>
-      </a>
-      <button class="btn" id="themeBtn" title="切換深色／淺色" aria-label="切換深色淺色模式">
-        <span id="themeIcon">🌙</span><span id="themeLabel">深色</span>
-      </button>
-    </div>
+    <div class="brand">台灣油價預測</div>
   </div>
-
-  <header>
-    <h1>台灣油價預測 · 下週中油汽柴油漲跌試算</h1>
-    <p class="lede">想知道<strong>下週油價會漲還是跌</strong>?本站依台灣中油浮動油價機制(7D3B 指標),用最新國際原油與匯率,試算下週 <strong>95 / 92 / 98 無鉛與柴油</strong>的調價金額,並公開追蹤每次預測的準確度。</p>
+  <section class="road">
+    <button type="button" class="finder" data-tool="stations">
+      <strong>找附近加油站</strong>
+      <span>來速咖啡 · 洗車 · 自助加油</span>
+    </button>
+    <nav aria-label="車主工具">
+      <button data-tool="deals"><svg viewBox="0 0 24 24"><path d="M3 4h10l9 9-9 9-10-10z"/><circle cx="8" cy="9" r="1.4"/></svg>加油優惠</button>
+      <button data-tool="garage"><svg viewBox="0 0 24 24"><path d="M3 18h18v-6l-3-7H6l-3 7zm0-7h18M6 14h2m8 0h2M5 18v2m14-2v2"/></svg>車款油耗</button>
+      <button data-tool="remind"><svg viewBox="0 0 24 24"><path d="M5 10a7 7 0 0 1 14 0v4l2 3H3l2-3zm5 10h4"/></svg>油價提醒</button>
+    </nav>
+  </section>
+  <header class="summary">
+    <h1>中油參考牌價與下週油價預測</h1>
+    <div class="muted"><span id="curDate">2026/12/14</span> 牌價 · 元／公升</div>
   </header>
-
-  <div class="grid" style="margin-bottom:16px">
-    <div class="card hero">
-      <h2>下週預測 · 95 無鉛(<span id="predDate"></span> 生效)</h2>
-      <div class="predbig">
-        <div><span class="num" id="predNum">–</span> <span class="unit">元/公升</span></div>
-        <div class="delta" id="predDelta">–</div>
-      </div>
-      <div class="muted" id="predExplain" style="margin-top:10px"></div>
+  <div id="status" role="status" class="disc" hidden></div>
+  <section class="card" style="margin:12px 0 16px" aria-label="加油費用試算">
+    <div class="muted">選擇油品，試算加油費用</div>
+    <div class="grid cols-4 fuels" role="group" aria-label="油品">
+      <button class="card fuel" data-fuel="A92" aria-pressed="false">92 無鉛<span class="price" style="color:var(--g92)"><span id="c92">31.2</span></span><span class="muted change"></span></button>
+      <button class="card fuel" data-fuel="A95" aria-pressed="true">95 無鉛<span class="price" style="color:var(--g95)"><span id="c95">32.7</span></span><span class="muted change"></span></button>
+      <button class="card fuel" data-fuel="A98" aria-pressed="false">98 無鉛<span class="price" style="color:var(--g98)"><span id="c98">34.7</span></span><span class="muted change"></span></button>
+      <button class="card fuel" data-fuel="Ad" aria-pressed="false">超級柴油<span class="price" style="color:var(--gd)"><span id="cd">29.9</span></span><span class="muted change"></span></button>
     </div>
-  </div>
+    <div class="calc">
+      <label>加 <input id="liters" type="number" inputmode="decimal" min="0.01" max="9999" step="0.01" value="40"> 公升</label>
+      <div role="group" aria-label="常用公升數">
+        <button class="tg" data-liters="5">5 L</button>
+        <button class="tg" data-liters="30">30 L</button>
+        <button class="tg" data-liters="40">40 L</button>
+        <button class="tg" data-liters="50">50 L</button>
+      </div>
+      <output id="cost" for="liters" aria-live="polite"></output>
+    </div>
+    <noscript>請開啟 JavaScript 使用試算和預測功能。</noscript>
+  </section>
+  <section class="card hero" style="margin-bottom:16px">
+    <div class="summary">
+      <h2 id="predTitle" style="margin:0">下週預測 · 95 無鉛</h2>
+      <a class="muted" style="color:var(--brand)" href="#accuracy" id="track">查看預測紀錄</a>
+    </div>
+    <div class="predbig" id="forecast">
+      <div><span class="num" id="predNum">–</span> <span class="unit">元／公升</span></div>
+      <div class="delta" id="predDelta">–</div>
+    </div>
+    <div id="difference" aria-live="polite"></div>
+    <div class="muted" id="predExplain">模型試算，實際價格以中油公告為準。</div>
+  </section>
 
   <div class="sharebar" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 2px 20px">
     <span class="muted" style="margin-right:2px">分享給朋友:</span>
@@ -211,14 +261,6 @@ a.st-coffee:focus-visible { outline: 3px solid #356c76; outline-offset: 4px; }
     </button>
   </div>
 
-  <h2 style="color:var(--sub);font-size:14px;margin:6px 2px 10px">本週中油參考零售價 · 油價查詢(<span id="curDate"></span>)</h2>
-  <div class="grid cols-4" style="margin-bottom:20px">
-    <div class="card"><div class="muted">92 無鉛</div><div class="price" style="color:var(--g92)" id="c92">–</div><div class="pill">元/公升</div></div>
-    <div class="card"><div class="muted">95 無鉛</div><div class="price" style="color:var(--g95)" id="c95">–</div><div class="pill">元/公升</div></div>
-    <div class="card"><div class="muted">98 無鉛</div><div class="price" style="color:var(--g98)" id="c98">–</div><div class="pill">元/公升</div></div>
-    <div class="card"><div class="muted">超級柴油</div><div class="price" style="color:var(--gd)" id="cd">–</div><div class="pill">元/公升</div></div>
-  </div>
-
   <div class="card" style="margin-bottom:16px">
     <h2>歷史油價走勢(2019 至今 · 每週)</h2>
     <div class="toggles" id="toggles">
@@ -236,20 +278,21 @@ a.st-coffee:focus-visible { outline: 3px solid #356c76; outline-offset: 4px; }
       <div class="minibox"><canvas id="crudeChart"></canvas></div>
     </div>
     <div class="card">
-      <h2>下週油價預測計算明細</h2>
-      <div class="kv"><span>本週 7D3B 均價</span><b id="k_tw"></b></div>
-      <div class="kv"><span>上週 7D3B 均價</span><b id="k_lw"></b></div>
-      <div class="kv"><span>週均價變動</span><b id="k_dusd"></b></div>
+      <h2>95 無鉛預測計算明細</h2>
+      <div class="kv"><span>最近 7 筆 7D3B 均價</span><b id="k_tw"></b></div>
+      <div class="kv"><span>前 7 筆 7D3B 均價</span><b id="k_lw"></b></div>
+      <div class="kv"><span>均價變動</span><b id="k_dusd"></b></div>
       <div class="kv"><span>參考匯率(NT$/US$)</span><b id="k_fx"></b></div>
       <div class="kv"><span>換算每公升成本變動</span><b id="k_dtwd"></b></div>
       <div class="kv"><span>汽油調整反映比例</span><b id="k_pass"></b></div>
-      <div class="kv"><span>預估調整金額</span><b id="k_delta"></b></div>
+      <div id="adjust" class="note"></div>
+      <div class="kv"><span>四捨五入至角前的變動</span><b id="k_delta"></b></div>
     </div>
   </div>
 
   <div class="card" style="margin-bottom:16px">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-      <h2 style="margin:0">📊 預測準確度追蹤</h2>
+      <h2 id="accuracy" style="margin:0">95 無鉛預測準確度追蹤</h2>
       <button id="accBtn" class="tg on" style="cursor:pointer">隱藏每筆紀錄</button>
     </div>
     <div class="grid cols-4" style="margin-top:14px">
@@ -268,8 +311,8 @@ a.st-coffee:focus-visible { outline: 3px solid #356c76; outline-offset: 4px; }
     <h2>油價怎麼算?計算方法說明</h2>
     <div class="note">
       台灣中油採「浮動油價機制」,以 <strong>7D3B</strong> 指標(70% 杜拜原油＋30% 北海布蘭特,取一週平均)計算週調整幅度。
-      本頁以最近一週與前一週的 7D3B 均價差,乘上參考匯率、除以每桶 158.987 公升換算為每公升成本變動,
-      再依汽油浮動反映比例(約 0.9)估算下週牌價。實際牌價另受
+      本頁以最近 7 筆與前 7 筆有效報價的 7D3B 均價差,乘上參考匯率、除以每桶 158.987 公升換算為每公升成本變動,
+      再乘以 0.9 估算汽油變動。新版模型從 2026/12/28 生效週起，參考<a href="https://vipmbr.cpc.com.tw/mbwebs/showpriceajust.aspx">中油分段緩漲</a>估算漲幅。近 8 期若至少 6 期持平，再按有變動的期數比例縮小漲跌幅。這是本站假設。實際牌價另受
       <strong>亞鄰最低價</strong>、<strong>平穩措施(緩漲)</strong>、貨物稅與營業稅等因素影響,故本預測僅供參考。
     </div>
   </div>
@@ -277,7 +320,7 @@ a.st-coffee:focus-visible { outline: 3px solid #356c76; outline-offset: 4px; }
   <div class="card faq" style="margin-bottom:16px">
     <h2>常見問題(FAQ)</h2>
     <details open><summary>下週油價會漲還是跌?</summary>
-      <p>本站每週依 7D3B 指標與最新匯率試算下週 95/92/98 無鉛與柴油的調漲或調降金額,並在上方「下週預測」卡片顯示方向與金額。</p></details>
+      <p>本站每週依 7D3B 指標與最新匯率試算下週 95 無鉛的調漲或調降金額,並在上方「下週預測」卡片顯示方向與金額。</p></details>
     <details><summary>台灣油價多久調整一次?什麼時候調?</summary>
       <p>中油參考零售價每週調整一次,通常於週日公告、週一凌晨生效。本站每週一自動更新最新資料與下週預測。</p></details>
     <details><summary>這個油價預測準嗎?</summary>
@@ -287,6 +330,8 @@ a.st-coffee:focus-visible { outline: 3px solid #356c76; outline-offset: 4px; }
   <div class="disc" id="disc"></div>
 
   <div class="foot">
+    <div id="analytics" hidden><label><input type="checkbox" id="acceptStats">允許 Google Analytics 使用 Cookie 統計瀏覽和工具使用情況</label></div>
+    <button type="button" class="btn" id="themeBtn"></button><br>
     資料來源:經濟部能源署「油價資訊管理與分析系統」(oil111) · 原油行情:路透社 · 匯率:中央銀行<br>
     產生時間:<span id="gen"></span> · 本頁為個人試作,非中油官方資訊,投資與消費決策請以官方公告為準。<br>
     <a href="https://github.com/stwater20/oil-price-predictor" target="_blank" rel="noopener">原始碼與說明 · GitHub</a> · <a href="https://sectools.tw/tools?utm_source=oil-price&amp;utm_medium=referral&amp;utm_campaign=crosslink" target="_blank" rel="noopener">更多免費工具 · SecTools.tw</a>
@@ -297,20 +342,18 @@ a.st-coffee:focus-visible { outline: 3px solid #356c76; outline-offset: 4px; }
 <div class="toast" id="toast">已複製連結</div>
 
 <script>
-const REPO='stwater20/oil-price-predictor';
 const SHARE_URL=location.href.split('#')[0];
-const SHARE_TEXT='台灣油價預測 — 下週中油汽柴油漲跌試算,還能看預測準不準!';
+const SHARE_TEXT='台灣油價預測 — 中油牌價、加油費用試算與下週 95 無鉛預測';
 const DIV=10;
 const FUEL={p95:{v:'--g95',n:'95 無鉛'},p92:{v:'--g92',n:'92 無鉛'},p98:{v:'--g98',n:'98 無鉛'},pd:{v:'--gd',n:'超級柴油'}};
 const cssv=n=>getComputedStyle(document.body).getPropertyValue(n).trim();
 function fmtDate(y){return '20'+y.slice(0,2)+'/'+y.slice(2,4)+'/'+y.slice(4,6);}
-let DATA, HIST, histChart, crudeChart;
+let DATA, histChart, crudeChart;
 
 /* ---------- theme ---------- */
 function applyTheme(t){
   document.documentElement.setAttribute('data-theme',t);
-  document.getElementById('themeIcon').textContent=t==='dark'?'🌙':'☀️';
-  document.getElementById('themeLabel').textContent=t==='dark'?'深色':'淺色';
+  document.getElementById('themeBtn').textContent=t==='dark'?'切換淺色模式':'切換深色模式';
   if(histChart) recolorCharts();
 }
 (function initTheme(){
@@ -342,35 +385,92 @@ function copyLink(){
 let toastT;
 function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),1800);}
 
-/* ---------- github stars ---------- */
-fetch('https://api.github.com/repos/'+REPO).then(r=>r.json()).then(j=>{
-  if(j&&typeof j.stargazers_count==='number') document.getElementById('starCount').textContent=j.stargazers_count;
-}).catch(()=>{});
-
 /* ---------- data ---------- */
-Promise.all([
-  fetch('./data.json').then(r=>r.json()),
-  fetch('./history.json').then(r=>r.json()).catch(()=>({updated:'-',entries:[]}))
-]).then(([d,h])=>{ DATA=d; HIST=h; init(d); renderAccuracy(h); }).catch(err=>{
-  document.getElementById('predExplain').textContent='資料載入失敗,請稍後重試。';
+const byId=id=>document.getElementById(id);
+const fuels=[...document.querySelectorAll('.fuel')];
+const liters=byId('liters');
+let selected=fuels[1], change95=null;
+const money=new Intl.NumberFormat('zh-TW',{maximumFractionDigits:2});
+function calculate(){
+  const amount=liters.valueAsNumber;
+  const diff=byId('difference');
+  diff.textContent='';
+  if(!liters.validity.valid || !Number.isFinite(amount)){
+    byId('cost').textContent='請輸入 0.01 至 9999 公升，最多兩位小數';
+    return;
+  }
+  const price=Number(selected.querySelector('.price').textContent);
+  byId('cost').innerHTML=selected.firstChild.textContent+' 約 <strong>'+money.format(price*amount)+'</strong> 元';
+  if(selected.dataset.fuel==='A95' && change95!==null){
+    diff.textContent='加 '+amount+' 公升，'+(change95===0?'費用相同。':'下週約'+(change95>0?'多':'少')+'付 '+money.format(Math.abs(change95)*amount)+' 元。');
+  }
+  try{localStorage.setItem('oil.liters',amount);}catch{}
+}
+function selectFuel(button){
+  selected=button;
+  for(const el of fuels) el.setAttribute('aria-pressed',String(el===button));
+  try{localStorage.setItem('oil.fuel',button.dataset.fuel);}catch{}
+  calculate();
+}
+try{
+  const saved=localStorage.getItem('oil.liters');
+  if(saved) liters.value=saved;
+  selected=fuels.find(el=>el.dataset.fuel===localStorage.getItem('oil.fuel'))||selected;
+}catch{}
+fuels.forEach(el=>el.onclick=()=>selectFuel(el));
+liters.oninput=calculate;
+document.querySelectorAll('[data-liters]').forEach(el=>el.onclick=()=>{
+  liters.value=el.dataset.liters;
+  calculate();
+});
+selectFuel(selected);
+
+function warn(message){
+  byId('status').hidden=false;
+  byId('status').textContent=message;
+}
+async function loadJson(path){
+  const response=await fetch(path,{cache:'no-cache'});
+  if(!response.ok) throw Error(path);
+  return response.json();
+}
+loadJson('./history.json').then(renderAccuracy).catch(()=>{
+  byId('acc_note').textContent='暫時無法取得歷史紀錄。';
+  byId('accBtn').hidden=true;
+});
+loadJson('./data.json').then(d=>{
+  if(d.current.date<byId('curDate').textContent) throw Error('Older data');
+  DATA=d;
+  init(d);
+}).catch(()=>{
+  warn('無法更新資料。試算使用上方日期的牌價，請稍後重新整理。');
+  byId('predTitle').textContent='95 無鉛預測暫無資料';
+  byId('forecast').style.display='none';
+  change95=null;
+  calculate();
 });
 
 function init(d){
-  const p=d.pred, c=d.current;
-  document.getElementById('predDate').textContent=p.predDate;
-  document.getElementById('predNum').textContent=p.predictedA95.toFixed(1);
-  const dv=p.predDelta, de=document.getElementById('predDelta');
-  const sign=dv>0.049?'up':(dv<-0.049?'down':'flat');
-  de.className='delta '+sign;
-  de.textContent=(dv>0?'▲ +':dv<0?'▼ ':'▬ ')+dv.toFixed(2)+' 元';
-  const word=sign==='up'?'調漲':sign==='down'?'調降':'持平';
-  document.getElementById('predExplain').innerHTML='較本週('+c.A95.toFixed(1)+' 元)預估<strong>'+word+'</strong>約 '+Math.abs(dv).toFixed(2)+' 元。近一週 7D3B 均價 '+p.thisWeek7D3B.toFixed(2)+' 美元,較前一週'+(p.dUSD>=0?'上升':'下跌')+' '+Math.abs(p.dUSD).toFixed(2)+' 美元。';
-
-  document.getElementById('curDate').textContent=c.date;
-  document.getElementById('c92').textContent=c.A92.toFixed(1);
-  document.getElementById('c95').textContent=c.A95.toFixed(1);
-  document.getElementById('c98').textContent=c.A98.toFixed(1);
-  document.getElementById('cd').textContent=c.Ad.toFixed(1);
+  const p=d.pred, c=d.current, dv=p.predDelta;
+  const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei'}).format(new Date()).replaceAll('-','/');
+  const expired=today>=p.predDate;
+  if(expired) warn('新一期資料尚未更新，以下費用依 '+c.date+' 牌價試算。');
+  byId('predTitle').textContent=(expired?'歷次預測':'下週預測')+' · 95 無鉛 · '+p.predDate;
+  byId('predNum').textContent=p.predictedA95.toFixed(1);
+  const delta=+(p.predictedA95-c.A95).toFixed(1);
+  change95=expired?null:delta;
+  byId('predDelta').className='delta '+(delta>0?'up':delta<0?'down':'flat');
+  byId('predDelta').textContent=delta===0?'持平':(delta>0?'漲 ':'跌 ')+Math.abs(delta).toFixed(1)+' 元';
+  byId('predExplain').textContent=d.generated+' 試算，未完整納入平穩措施，實際價格以中油公告為準。';
+  byId('curDate').textContent=c.date;
+  for(const el of fuels){
+    const key=el.dataset.fuel;
+    el.querySelector('.price span').textContent=c[key].toFixed(1);
+    const previous=d['p'+key.slice(1)].at(-2);
+    const diff=Math.round(c[key]*10)-previous;
+    el.querySelector('.change').textContent=previous==null?'':diff===0?'與前期持平':(diff>0?'較前期漲 ':'較前期跌 ')+(Math.abs(diff)/10).toFixed(1);
+  }
+  calculate();
 
   const fx=p.fx||d.fx;
   document.getElementById('k_tw').textContent=p.thisWeek7D3B.toFixed(2)+' US$';
@@ -379,13 +479,23 @@ function init(d){
   document.getElementById('k_fx').textContent=fx.toFixed(3);
   document.getElementById('k_dtwd').textContent=(p.dTWDL>=0?'+':'')+p.dTWDL.toFixed(3)+' 元/公升';
   document.getElementById('k_pass').textContent='× '+p.passthrough.toFixed(2);
+  if(p.rawDelta!=null) byId('adjust').textContent='原始變動 '+p.rawDelta.toFixed(2)+' 元。上漲時分段緩漲，近 8 期有 '+p.unchanged+' 期持平，本次保留變動的 '+(100*p.weight)+'%。';
   document.getElementById('k_delta').textContent=(dv>=0?'+':'')+dv.toFixed(2)+' 元/公升';
 
   document.getElementById('gen').textContent=d.generated;
   document.getElementById('disc').innerHTML='⚠️ <strong>免責聲明</strong>:本預測基於公開的國際原油與匯率資料,以中油浮動油價公式簡化估算,未完整納入平穩措施、亞鄰最低價上限與稅費調整,可能與中油實際公告有出入,僅供參考,不構成任何投資或消費建議。';
 
-  buildHist(d); buildCrude(d);
-  wireToggles();
+  const script=document.createElement('script');
+  script.src='https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js';
+  script.onload=()=>{buildHist(d);buildCrude(d);wireToggles();};
+  script.onerror=()=>{
+    byId('toggles').style.display='none';
+    for(const box of document.querySelectorAll('.chartbox,.minibox')){
+      box.style.height='auto';
+      box.textContent='圖表暫時無法載入。';
+    }
+  };
+  document.head.appendChild(script);
 }
 
 function labels(d){return d.dates.map(fmtDate);}
@@ -449,6 +559,7 @@ function renderAccuracy(h){
   let hits=0,se=0;
   resolved.forEach(e=>{const pd=dir(e.predicted-e.basedOn),ad=dir(e.actual-e.basedOn);e._hit=pd===ad;if(e._hit)hits++;e._err=Math.abs(e.predicted-e.actual);se+=e._err;});
   const n=resolved.length;
+  if(n) byId('track').textContent='方向命中 '+hits+' / '+n+'（'+Math.round(hits/n*100)+'%）';
   document.getElementById('acc_n').textContent=n;
   document.getElementById('acc_hit').textContent=n?Math.round(hits/n*100)+'%':'–';
   document.getElementById('acc_mae').textContent=n?(se/n).toFixed(2):'–';
@@ -457,11 +568,12 @@ function renderAccuracy(h){
   note.innerHTML=n===0
     ? '本追蹤採<strong>客觀比對</strong>:每週記錄預測值,下週以中油官方實際牌價自動驗證,累積命中率與平均誤差。目前有 '+pending.length+' 筆預測待下週驗證,尚無已驗證紀錄——資料會隨每週更新自動增加。'
     : '方向命中率＝預測的漲/跌/平方向與實際相符的比例;平均誤差＝預測牌價與實際牌價的平均差距(元/公升)。共 '+n+' 筆已驗證,'+pending.length+' 筆待驗證。';
+  if(n) note.textContent+=' 同期有 '+resolved.filter(e=>e.basedOn===e.actual).length+' 週實際持平。';
   const rowsAll=[...pending,...resolved].sort((a,b)=>b.predDate.localeCompare(a.predDate));
   let html='<thead><tr><th>生效週</th><th>前一週</th><th>預測</th><th>實際</th><th>誤差</th><th>方向</th><th>結果</th></tr></thead><tbody>';
   rowsAll.forEach(e=>{const pend=e.actual==null;const pd=dir(e.predicted-e.basedOn);const ad=pend?null:dir(e.actual-e.basedOn);
     const res=pend?'<span class="pend">待驗證</span>':(e._hit?'<span class="hit">✓ 命中</span>':'<span class="miss">✗ 未中</span>');
-    html+='<tr><td>'+e.predDate+'</td><td>'+e.basedOn.toFixed(1)+'</td><td>'+e.predicted.toFixed(1)+' <span class="muted">('+dirWord(pd)+')</span></td><td>'+(pend?'—':e.actual.toFixed(1)+' <span class="muted">('+dirWord(ad)+')</span>')+'</td><td>'+(pend?'—':e._err.toFixed(2))+'</td><td>'+dirWord(pd)+'</td><td>'+res+'</td></tr>';});
+    html+='<tr><td>'+e.predDate+(e.model===2?' · 新版':'')+'</td><td>'+e.basedOn.toFixed(1)+'</td><td>'+e.predicted.toFixed(1)+' <span class="muted">('+dirWord(pd)+')</span></td><td>'+(pend?'—':e.actual.toFixed(1)+' <span class="muted">('+dirWord(ad)+')</span>')+'</td><td>'+(pend?'—':e._err.toFixed(2))+'</td><td>'+dirWord(pd)+'</td><td>'+res+'</td></tr>';});
   html+='</tbody>';
   document.getElementById('acc_table').innerHTML=html;
   const box=document.getElementById('acc_tablebox'), btn=document.getElementById('accBtn');
@@ -469,5 +581,82 @@ function renderAccuracy(h){
   btn.onclick=()=>{open=!open;box.style.display=open?'block':'none';btn.textContent=open?'隱藏每筆紀錄':'顯示每筆紀錄';btn.classList.toggle('on',open);};
 }
 </script>
+<dialog id="stations" aria-label="中油加油站地圖">
+  <div class="mapGrid">
+    <div class="bar">
+      <strong>找加油站</strong>
+      <button id="locate" class="action">定位</button>
+      <button id="expand">放大</button>
+      <button class="close">關閉</button>
+    </div>
+    <div class="search"><input type="search" id="query" aria-label="站名、地址或地區" placeholder="搜尋站名、路名或鄉鎮市區" autocomplete="off"><button id="viewList">看列表</button></div>
+    <div id="filters" class="chips" role="group" aria-label="服務條件，可複選">
+      <button data-filter="all" aria-pressed="true">全部</button>
+      <button data-filter="coffee">咖啡</button><button data-filter="wash">洗車</button>
+      <button data-filter="self">汽油自助</button><button data-filter="day">24 小時</button>
+      <button data-filter="direct">直營</button><button data-filter="saved">★ 收藏</button>
+      <button data-filter="dieselSelf">柴油自助</button><button data-filter="premium">98 無鉛</button>
+    </div>
+    <div id="mapPane">
+      <div id="stationMap"></div>
+      <button id="area">搜尋這一帶</button>
+      <div id="mapNote" role="status"></div>
+      <div id="results" hidden></div>
+    </div>
+    <div id="detail" aria-live="polite">載入中油站點中…</div>
+    <div class="credit"><a href="https://data.gov.tw/dataset/6065" target="_blank" rel="noopener">台灣中油</a> · <span id="stamp"></span>服務以現場為準。OpenStreetMap 會收到地圖瀏覽範圍。</div>
+  </div>
+</dialog>
+<dialog id="garage" class="sheet" aria-label="車款油耗與月油費">
+  <div class="bar"><strong>車款油耗與月油費</strong><button class="close">關閉</button></div>
+  <div class="sheetContent">
+    <div class="chips" id="types"><button aria-pressed="true">汽車</button><button aria-pressed="false">機車</button></div>
+    <input type="search" id="model" placeholder="輸入車款，如 Corolla、勁戰、DRG" aria-label="搜尋車款">
+    <div id="models"></div>
+    <div class="muted" id="carInfo"></div>
+    <div class="fields">
+      <label>每月公里<input id="km" type="number" min="1" max="99999" value="1000" inputmode="numeric"></label>
+      <label>公里／公升<input id="eff" type="number" min="0.1" max="200" step="any" value="15" inputmode="decimal"></label>
+      <label>試算油品<select id="grade"><option value="c92">92 無鉛</option><option value="c95" selected>95 無鉛</option><option value="c98">98 無鉛</option><option value="cd">柴油</option></select></label>
+    </div>
+    <output id="budget"></output>
+    <p class="note">可直接填入自己的油耗。油品請依原廠建議選擇。月費只計燃油，不含充電成本。</p>
+    <p class="note">資料取自<a href="https://data.gov.tw/dataset/6032" target="_blank" rel="noopener">能源署車型耗能證明</a>，收錄部分 2022 年起核發的車型，日期為核發日。實驗室油耗可能與實際路況不同。</p>
+  </div>
+</dialog>
+<dialog id="deals" class="sheet" aria-label="加油優惠">
+  <div class="bar"><strong>加油優惠怎麼選？</strong><button class="close">關閉</button></div>
+  <div class="sheetContent">
+    <div class="offer"><a href="https://vipmbr.cpc.com.tw/vipjieli/" target="_blank" rel="noopener">中油會員捷利卡 ↗</a>
+      <h3>自助加油每公升折 0.8 元</h3>
+      <p id="saving"></p><button class="action" data-find="self">找汽油自助站 →</button>
+    </div>
+    <div class="offer"><a href="https://www.cpc.com.tw/CP/834" target="_blank" rel="noopener">中油會員點數 ↗</a>
+      <h3>洗車、快保或複合商店消費</h3>
+      <p>每 100 點可折 1 元，加油則每 5,000 點折 25 元。自助加油不適用會員點數折抵。</p><button class="action" data-find="wash">找洗車站 →</button>
+    </div>
+    <div class="offer" id="cards">
+      <h3>信用卡比較 · 2026 年 12 月</h3>
+      <a href="https://www.esunbank.com/zh-tw/personal/credit-card/discount/shopInfo?sno=7032" target="_blank" rel="noopener">玉山信用卡 ↗</a>
+      <p>中油直營站當月加油累計滿 3,000 元且成功登錄，享 3% 玉山 e point，每戶上限 100 點。12/23 中午起至 12/31 登錄，限 2 萬名。</p>
+      <a href="https://www.ctbcbank.com/content/dam/minisite/long/creditcard/CPC/index.html" target="_blank" rel="noopener">中信中油聯名卡 ↗</a>
+      <p>至 12/31，綁定中油 Pay 使用聯名卡儲值或加油，依卡別最高享 3 倍中信紅利。線上儲值優惠限行動捷利卡。</p>
+      <button class="action" data-find="direct">找直營站 →</button>
+    </div>
+    <p class="note">2026/12/18 核對。各方案適用站點、名額與支付限制不同，請點選官方連結確認，試算不合併優惠。</p>
+  </div>
+</dialog>
+<dialog id="remind" class="sheet" aria-label="油價提醒">
+  <div class="bar"><strong>每週油價提醒</strong><button class="close">關閉</button></div>
+  <div class="sheetContent">
+    <p>週日晚上 7 點提醒你查看中油公告，安排下週加油時間。</p>
+    <a class="action" href="weekly.ics" download>下載行事曆提醒</a>
+    <p class="note">下載後請匯入行事曆並開啟通知。提醒會附上查詢連結，實際油價請以中油公告為準。</p>
+    <a href="https://vipmbr.cpc.com.tw/mbwebs/showpriceajust.aspx" target="_blank" rel="noopener">中油調價計算表 ↗</a>
+    <div id="lineFollow"></div>
+  </div>
+</dialog>
+<script defer src="assets/streets.js"></script>
+<script defer src="assets/tools.js"></script>
 </body>
 </html>

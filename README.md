@@ -1,6 +1,6 @@
 # ⛽ 台灣油價預測｜下週中油汽柴油漲跌試算
 
-> 想知道**下週油價會漲還是跌**?這是一個免費的台灣油價預測工具,依台灣中油「浮動油價機制」的 **7D3B 指標**（70% 杜拜原油 ＋ 30% 北海布蘭特，取一週平均），以最新國際原油與匯率，試算下週 **95 / 92 / 98 無鉛與超級柴油**的調價金額，並公開追蹤每一次預測的準確度。
+> 想知道**下週油價會漲還是跌**?這是一個免費的台灣油價預測工具,依台灣中油「浮動油價機制」的 **7D3B 指標**（70% 杜拜原油 ＋ 30% 北海布蘭特，取一週平均），以最新國際原油與匯率，試算下週 **95 無鉛**的調價金額，並公開追蹤每一次預測的準確度。
 
 **🔗 線上網站：** https://oil-price.sectools.tw/
 
@@ -9,6 +9,7 @@
 ## ✨ 功能特色
 
 - **下週油價預測**：95 無鉛下週估算牌價與漲跌方向（調漲／調降／持平）。
+- **加油費用試算**：選擇油品與公升數，在瀏覽器記住偏好。95 無鉛另顯示按預測牌價計算的費用差。
 - **本週油價查詢**：92 / 95 / 98 無鉛、超級柴油的中油參考零售價。
 - **歷史油價走勢**：2019 年至今每週零售油價互動圖表，可切換四種油品。
 - **近月國際原油**：杜拜、北海布蘭特每日走勢。
@@ -17,11 +18,11 @@
 
 ## 📊 計算方法
 
-台灣中油採「浮動油價機制」，以 7D3B 指標（70% 杜拜 ＋ 30% 北海布蘭特一週均價）計算週調整幅度。本站以最近一週與前一週的 7D3B 均價差，乘上參考匯率、除以每桶 158.987 公升換算為每公升成本變動，再依汽油浮動反映比例（約 0.9）估算下週牌價。實際牌價另受亞鄰最低價、平穩措施（緩漲）、貨物稅與營業稅等因素影響。
+台灣中油採「浮動油價機制」，以 7D3B 指標（70% 杜拜 ＋ 30% 北海布蘭特一週均價）計算週調整幅度。本站以最近 7 筆與前 7 筆有效報價的 7D3B 均價差，乘上參考匯率、除以每桶 158.987 公升換算為每公升成本變動，再依汽油浮動反映比例（約 0.9）估算下週牌價。實際牌價另受亞鄰最低價、平穩措施（緩漲）、貨物稅與營業稅等因素影響。
 
 ## 🔄 每週自動更新
 
-`.github/workflows/update-data.yml` 每週一自動執行 `fetch-data.mjs`：重抓最新資料、回填上週預測的實際牌價、附加本週最新預測，並提交回 repo，GitHub Pages 隨即更新。也可在 **Actions** 分頁手動觸發（Run workflow）。
+`.github/workflows/update-data.yml` 每週一自動執行 `fetch-data.mjs`：重抓最新資料、回填上週預測的實際牌價、附加本週最新預測，執行 `node snapshot.mjs` 更新首頁靜態牌價與 sitemap 日期，並提交回 repo，GitHub Pages 隨即更新。也可在 **Actions** 分頁手動觸發（Run workflow）。
 
 ## 🗂 資料來源
 
@@ -44,6 +45,7 @@
 | `data.json` | 最新油價、國際原油與預測資料 |
 | `history.json` | 歷次預測與驗證紀錄 |
 | `fetch-data.mjs` | 每週資料更新與預測腳本 |
+| `snapshot.mjs` | 將 data.json 牌價和日期同步到首頁與 sitemap |
 | `og.png` | 社群分享預覽圖 |
 | `.github/workflows/update-data.yml` | 每週自動更新排程 |
 
@@ -54,3 +56,20 @@
 ## ⚠️ 免責聲明
 
 本專案為個人試作，非中油官方資訊。預測以公開資料簡化估算，未完整納入平穩措施、亞鄰最低價上限與稅費調整，可能與官方公告有出入，僅供參考，不構成任何投資或消費建議。
+
+## 車主工具與維護
+
+- 地圖在使用者開啟時才載入。可搜尋中油直營及加盟站、複選服務、定位、收藏或前往導航。未定位時預設台北，距離為直線距離。地圖瀏覽範圍會傳至 OpenStreetMap，定位結果不寫入本站儲存空間。收藏與油耗偏好存在瀏覽器。
+- 執行 `python3 scripts/catalog.py stations` 即可整理[中油開放資料](https://data.gov.tw/dataset/6065)，按站代號比對[來速咖啡](https://vipmbr.cpc.com.tw/mbwebs/service_search.aspx?Mode=coffee)與[洗車名單](https://vipmbr.cpc.com.tw/mbwebs/service_search.aspx?Mode=wash)。排除停業、漁船、缺少合理座標或無一般汽柴油的站點。設施時間請向站方確認。
+- 執行 `python3 scripts/catalog.py vehicles` 更新[能源署耗能證明](https://data.gov.tw/dataset/6032)中的部分汽機車測試資料。日期為核發日，測試值與實際油耗可能不同。兩份資料採[政府資料開放授權條款第 1 版](https://data.gov.tw/license)，網站已篩選整理。
+- 地圖沿用台北倒垃圾的街圖元件，授權見 `assets/streets.LICENSE` 與 `assets/vendor`。站點與車款每週嘗試更新，來源失敗時保留舊檔。信用卡活動需人工核對銀行條款，過期即隱藏。
+- 新版預測在正向變動穿越 32.5、35、37.5 元時，依[中油計算表](https://vipmbr.cpc.com.tw/mbwebs/showpriceajust.aspx)簡化分段緩漲。若近 8 期至少 6 期持平，乘以變動期數除以 8，屬本站假設。保留第一筆已發布預測，未證實可提高未來命中率。
+- 在專案根目錄執行 `node --test scripts/check.test.mjs` 檢查資料與預測。用 `python3 -m http.server 8127 --bind 127.0.0.1` 預覽。
+
+## 選用串接
+
+行事曆檔可直接使用。以下功能預設關閉，設定 GitHub Actions Variables 後可手動執行更新流程，將公開設定寫入 HTML。
+
+- GA4 使用 `GA4_ID`。需訪客勾選頁尾同意後才載入，事件包含 open_stations、open_garage、open_deals、open_remind、vehicle_selected、station_navigate。請勿啟用會收集地圖連結或搜尋字詞的自動量測。
+- Search Console 網址前置字元驗證使用 `SEARCH_VERIFICATION`，只填 HTML 標記中的 content 值。發布後至 Search Console 驗證並提交 sitemap.xml。
+- LINE 僅適用專門供訂閱每週油價的官方帳號。將好友連結放入 `LINE_URL`，Messaging API 權杖只放進 Actions Secret `LINE_TOKEN`。設定 `LINE_ENABLED=true` 後才會於週一排程發送當期牌價給該帳號所有好友，可能使用付費訊息額度。手動觸發不發送。可用 `node scripts/line.mjs --preview` 預覽。
