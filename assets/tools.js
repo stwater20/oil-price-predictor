@@ -43,6 +43,49 @@
   const favorites=new Set(read('favorites',[]));
   const center=[25.036,121.55];
   let map, layer, here, chosen, stations, results=[], position, area, list=false, loading=false;
+  const brand=el('brand');
+  const names={cpc:'中油',npc:'全國',taiya:'台亞',ftc:'福懋',other:'台塑體系'};
+  const stationUrl=s=>({
+    cpc:'https://vipmbr.cpc.com.tw/mbwebs/service_store.aspx?StnID='+encodeURIComponent(s.id),
+    npc:'https://www.npcgas.com.tw/Location?keyword='+encodeURIComponent(s.name.replace(/加油站$/,'')),
+    taiya:'https://www.formosaoil.com.tw/j2tk/cus/sta/Cc1s01.inw?dc_btn_0=Func_Pub&dc_type_0=F&dc_xuid_0='+encodeURIComponent(s.ref),
+    ftc:'https://www.ftc.com.tw/oil/station_view.php?id='+encodeURIComponent(s.ref),
+    other:'https://www2.moeaea.gov.tw/oil111/Dealer/GasStations'
+  })[s.brand];
+  function brandName(s){
+    return s.brand==='cpc'?'中油'+(s.direct?'直營':'加盟'):names[s.brand];
+  }
+  function stationTitle(s){
+    const label=brandName(s);
+    return (s.name.startsWith(label)?'':label+' · ')+s.name;
+  }
+  async function loadStations(){
+    const [cpc,fp]=await Promise.all(['stations.json','formosa.json'].map(path=>loadJson(path).catch(()=>null)));
+    if(!cpc&&!fp)throw Error('Station data unavailable');
+    const oil=(cpc?.rows||[]).map(s=>({...s,brand:'cpc'}));
+    // A supplier switch can leave the same station in both directories.
+    const phones=new Map(oil.map(s=>[s.phone.replace(/\D/g,''),s]));
+    const extra=fp?.rows||[];
+    for(const s of extra){
+      const old=phones.get(s.phone.replace(/\D/g,''));
+      if(!old||!s.phone||!s.name.includes(old.name))continue;
+      s.id=old.id; // preserve existing bookmarks
+      old.replaced=true;
+    }
+    stations=[...oil.filter(s=>!s.replaced),...extra];
+    stations.forEach(s=>{
+      s.search=normalize([s.name,s.address,brandName(s),s.brand==='cpc'?'中油':'台塑石化 台塑石油'].join(' '));
+    });
+    const dates=[cpc?.updated,fp?.updated].filter(Boolean).sort();
+    const status=!fp?'台塑體系資料暫缺':!cpc?'中油資料暫缺':dates[0]===dates[1]?dates[0]:dates.join(' 至 ');
+    const missing=stations.filter(s=>!s.coords).length;
+    el('stamp').textContent=status+' · 共 '+stations.length.toLocaleString('zh-TW')+' 站'+(missing?'，其中 '+missing+' 站僅列地址':'')+'。';
+  }
+  brand.onchange=()=>{
+    area=null;
+    filters.delete('direct');
+    refresh(true);
+  };
   const tags=s=>[s.coffee&&'來速咖啡',s.wash&&(s.wash.includes('洗車')?s.wash:'洗車 · '+s.wash),
     s.self&&'汽油自助',s.dieselSelf&&'柴油自助',s.vip&&'會員卡'].filter(Boolean).join(' · ');
   const hours=s=>s.hours==='00:00-24:00'?'24 小時':s.hours||'時間未提供';
@@ -51,6 +94,7 @@
     direct:s=>s.direct, dieselSelf:s=>s.dieselSelf, saved:s=>favorites.has(s.id), premium:s=>s.fuels.includes('無鉛98')
   };
   function distance(s){
+    if(!s.coords)return '地址導航';
     if(!position)return '';
     const meters=position.distanceTo(s.coords);
     return meters<1000?Math.round(meters)+' m':(meters/1000).toFixed(1)+' km';
@@ -62,14 +106,19 @@
       box.textContent='沒有符合的站點，請移動地圖、換個關鍵字或清除條件。';
       return;
     }
-    const coords=s.coords.join(',');
-    box.innerHTML=`<div><strong>${escape(s.name)}</strong> · ${s.direct?'直營':'加盟'} · ${escape(hours(s))}
-      ${position?' · 直線 '+distance(s):''}
+    const coords=s.coords?s.coords.join(','):encodeURIComponent(s.address);
+    box.innerHTML=`<div><strong>${escape(stationTitle(s))}</strong> · ${escape(hours(s))}
+      ${!s.coords?' · 僅地址導航':position?' · 直線 '+distance(s):''}
       <p>${escape(s.address)} ${s.phone?'<a href="tel:'+s.phone.replace(/\D/g,'')+'">'+escape(s.phone)+'</a>':''}</p>
       <p>${escape(tags(s))}</p>
-      <div class="note">${escape(s.fuels.join('、'))} · <a href="https://vipmbr.cpc.com.tw/mbwebs/service_store.aspx?StnID=${s.id}" target="_blank" rel="noopener">中油站點資料</a></div></div>
+      <div class="note">${escape(s.fuels.join('、')||'油品與服務請洽站方')} · <a href="${stationUrl(s)}" target="_blank" rel="noopener">站點資料</a><button class="brandDeal" id="stationDeal">${names[s.brand]}優惠</button></div></div>
       <div class="links"><button id="starStation" aria-pressed="${favorites.has(s.id)}">${favorites.has(s.id)?'★ 已收藏':'☆ 收藏'}</button>
       <a class="action" href="https://www.google.com/maps/dir/?api=1&destination=${coords}" target="_blank" rel="noopener" id="navigate">導航</a></div>`;
+    box.scrollTop=0;
+    on('stationDeal',()=>{
+      dialog.close();
+      openTool('deals',s.brand==='other'?'fp':s.brand);
+    });
     on('navigate',()=>event('station_navigate'));
     on('starStation',()=>{
       if(favorites.has(s.id)) favorites.delete(s.id);
@@ -79,23 +128,29 @@
       else {showDetail();if(list) renderList();}
     });
   }
-  function choose(s){
+  function choose(s,button){
     chosen=s;
+    if(button&&(!s.coords||!map)){
+      el('results').querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed',false);
+      button.setAttribute('aria-pressed',true);
+      showDetail();
+      return;
+    }
     toggleList(false);
-    if(map) map.setView(s.coords,Math.max(map.getZoom(),15),{animate:false});
+    map.setView(s.coords,Math.max(map.getZoom(),15),{animate:false});
     showDetail();
     draw();
   }
   function draw(){
     if(!map || list || !dialog.open) return;
     layer.clearLayers();
-    const groups=OilStreets.groups(map,results,88,46);
+    const groups=OilStreets.groups(map,results.filter(s=>s.coords),88,46);
     for(const cell of groups){
       const group=cell.group;
       const active=group.includes(chosen);
       const many=group.length>1;
       const target=active?chosen:group[0];
-      const label=many?group.length+' 站':target.name;
+      const label=many?group.length+' 站':(target.brand==='cpc'?'中油 ':'')+target.name.replace(/加油站$/,'');
       const point=many?map.unproject(cell.position):target.coords;
       const icon=L.divIcon({className:'pin'+(active?' selectedPin':many?' group':''),
         html:'<span>'+escape(label)+'</span>',iconSize:[many?64:86,34],iconAnchor:[many?32:43,41]});
@@ -120,8 +175,9 @@
       more.remove();
       for(const s of results.slice(shown,shown+40)){
         const btn=document.createElement('button');
-        btn.innerHTML=`<span>${favorites.has(s.id)?'★ ':''}${escape(s.name)} · ${escape(hours(s))}<small>${escape(s.address)}<br>${escape(tags(s))}</small></span><b>${distance(s)}</b>`;
-        btn.onclick=()=>choose(s);
+        btn.setAttribute('aria-pressed',s===chosen);
+        btn.innerHTML=`<span>${favorites.has(s.id)?'★ ':''}${escape(stationTitle(s))} · ${escape(hours(s))}<small>${escape(s.address)}<br>${escape(tags(s))}</small></span><b>${distance(s)}</b>`;
+        btn.onclick=()=>choose(s,btn);
         box.append(btn);
       }
       shown+=40;
@@ -143,31 +199,29 @@
       btn.setAttribute('aria-pressed',key==='all'?!filters.size:filters.has(key));
     }
     if(!stations) return;
-    const q=normalize(el('query').value);
+    const words=el('query').value.trim().split(/\s+/).map(normalize);
     const origin=position||map?.getCenter();
-    results=stations.filter(s=>(!area||area.contains(s.coords))&&s.search.includes(q)&&
+    results=stations.filter(s=>(!area||(s.coords&&area.contains(s.coords)))&&
+      (brand.value==='all'||(brand.value==='fp'?s.brand!=='cpc':brand.value===s.brand))&&
+      words.every(word=>s.search.includes(word))&&
       [...filters].every(key=>matches[key](s)));
-    if(origin) results.sort((a,b)=>origin.distanceTo(a.coords)-origin.distanceTo(b.coords));
+    const rank=s=>s.coords?(origin?origin.distanceTo(s.coords):0):Infinity;
+    results.sort((a,b)=>rank(a)-rank(b));
     chosen=results[0];
-    if(focus&&chosen&&map) map.setView(chosen.coords,14,{animate:false});
+    if(focus&&chosen?.coords&&map) map.setView(chosen.coords,14,{animate:false});
     showDetail();
     el('area').textContent=area?'這一帶 '+results.length+' 站 · 重新搜尋':'搜尋這一帶';
-    toggleList(list);
+    toggleList(list||Boolean(chosen&&!chosen.coords));
   }
-  async function openMap(filter){
+  async function openMap(filter,group){
     dialog.showModal();
-    if(filter){
-      filters.clear();filters.add(filter);area=null;el('query').value='';list=false;
+    if(group){
+      brand.value=group;filters.clear();if(filter)filters.add(filter);area=null;el('query').value='';list=false;
     }
     if(loading) return;
     loading=true;
     try{
-      if(!stations){
-        const data=await loadJson('stations.json');
-        stations=data.rows;
-        stations.forEach(s=>s.search=normalize(s.name+s.address));
-        el('stamp').textContent=data.updated+' · '+stations.length+' 站 · ';
-      }
+      if(!stations)await loadStations();
       if(!map){
         try{
           await OilStreets.load();
@@ -206,6 +260,7 @@
     if(k==='all'){filters.clear();el('query').value='';area=null;}
     else if(filters.has(k))filters.delete(k);
     else filters.add(k);
+    if(k==='direct'&&filters.has(k))brand.value='cpc';
     if(k==='saved')area=null;
     refresh(!area);
   });
@@ -226,7 +281,7 @@
     area=null;el('query').value='';note('');
     map.setView(position,Math.max(14,map.getZoom()),{animate:false});
     refresh();
-    if(chosen&&!map.getBounds().contains(chosen.coords))map.fitBounds([position,chosen.coords],{padding:[45,45]});
+    if(chosen?.coords&&!map.getBounds().contains(chosen.coords))map.fitBounds([position,chosen.coords],{padding:[45,45]});
   }
   function pickPoint(message){
     if(!dialog.open)return;
@@ -303,7 +358,30 @@
   el('model').oninput=renderModels;
   el('km').oninput=el('grade').onchange=budget;
   el('eff').oninput=()=>{picked=null;save('vehicle',null);vehicleInfo();};
-  async function openTool(key){
+  function showOffers(group){
+    const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei'}).format(new Date());
+    const amount=el('liters').valueAsNumber;
+    const valid=el('liters').validity.valid&&amount>0;
+    const gas=document.querySelector('.fuel[aria-pressed=true]').dataset.fuel!=='Ad';
+    for(const btn of el('dealBrands').children)btn.setAttribute('aria-pressed',btn.dataset.deal===group);
+    for(const offer of document.querySelectorAll('#deals .offer')){
+      const {start,end,brands}=offer.dataset;
+      offer.hidden=Boolean((start&&date<start)||(end&&date>end)||(group!=='all'&&!brands.split(' ').includes(group)));
+      const estimate=offer.querySelector('.estimate');
+      if(!estimate||offer.hidden)continue;
+      const kind=estimate.dataset.estimate;
+      let msg;
+      if(!gas)msg='此處只試算汽油優惠。';
+      else if(!valid)msg='請先在首頁輸入公升數。';
+      else if(kind==='wed')msg=amount>=25?'符合週三活動條件可折 15 元。':'未達 25 公升門檻。';
+      else if(kind==='card')msg=amount<1?'未達 1 公升門檻。':'自助約省 '+Math.round(amount)+' 元，人工約省 '+Math.round(Math.round(amount*100)*7/1000)+' 元。';
+      else msg='符合條件約省 '+money.format(amount*.8)+' 元。';
+      estimate.textContent=(gas&&valid?'加 '+amount+' 公升，':'')+msg;
+    }
+    el('deals').scrollTop=0;
+  }
+  on('dealBrands',e=>{if(e.target.dataset.deal)showOffers(e.target.dataset.deal);});
+  async function openTool(key,group='all'){
     event('open_'+key);
     if(key==='stations')return openMap();
     el(key).showModal();
@@ -315,17 +393,11 @@
         renderModels();
       }catch{el('models').textContent='無法取得車款，仍可手動輸入油耗。';}
     }
-    if(key==='deals'){
-      const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei'}).format(new Date());
-      el('cards').hidden=date<'2026-12-01'||date>'2026-12-31';
-      const amount=el('liters').valueAsNumber;
-      el('saving').textContent=el('liters').validity.valid&&amount>0?
-        '若符合優惠，依首頁 '+amount+' 公升試算，約省 '+money.format(amount*.8)+' 元。':'請先在首頁輸入公升數。';
-    }
+    if(key==='deals')showOffers(group);
   }
   document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>openTool(b.dataset.tool));
-  document.querySelectorAll('[data-find]').forEach(b=>b.onclick=()=>{
-    el('deals').close();openMap(b.dataset.find);
+  document.querySelectorAll('#deals [data-brand]').forEach(b=>b.onclick=()=>{
+    el('deals').close();openMap(b.dataset.find,b.dataset.brand);
   });
   document.querySelectorAll('dialog').forEach(d=>{
     d.querySelector('.close').onclick=()=>d.close();

@@ -59,8 +59,11 @@
 
 ## 車主工具與維護
 
-- 地圖在使用者開啟時才載入。可搜尋中油直營及加盟站、複選服務、定位、收藏或前往導航。未定位時預設台北，距離為直線距離。地圖瀏覽範圍會傳至 OpenStreetMap，定位結果不寫入本站儲存空間。收藏與油耗偏好存在瀏覽器。
+- 地圖在使用者開啟時才載入。可依中油、台塑體系、全國、台亞、福懋篩選站點，也可複選服務、定位、收藏或前往導航。未定位時預設台北，距離為直線距離。地圖瀏覽範圍會傳至 OpenStreetMap，定位結果不寫入本站儲存空間。收藏與油耗偏好存在瀏覽器。
 - 執行 `python3 scripts/catalog.py stations` 即可整理[中油開放資料](https://data.gov.tw/dataset/6065)，按站代號比對[來速咖啡](https://vipmbr.cpc.com.tw/mbwebs/service_search.aspx?Mode=coffee)與[洗車名單](https://vipmbr.cpc.com.tw/mbwebs/service_search.aspx?Mode=wash)。排除停業、漁船、缺少合理座標或無一般汽柴油的站點。設施時間請向站方確認。
+- 執行 `python3 scripts/formosa.py` 從[能源署加油站查詢](https://www2.moeaea.gov.tw/oil111/Dealer/GasStations)取得台塑石化供油站，再以電話及已核對的地址對應[全國](https://www.npcgas.com.tw/Location)、[台亞](https://www.formosaoil.com.tw/j2tk/cus/sta/Cc1s01.do?dc_btn_0=Func_Search&dc_srhtype_0=F)、[福懋](https://www.ftc.com.tw/oil/station_list.php)的服務資料。台塑體系包含上述品牌及其他業者。沒有服務紀錄時不推定該站適用品牌優惠。福懋營業時間每月第一週及新增站點時查詢。
+- 全國使用品牌公布的座標。其他台塑體系站點以地址對照 [`scripts/locations.json`](scripts/locations.json)，格式為 `[來源, 緯度, 經度]`，地址異動需重新核對。門牌座標來自[內政部 TGOS 門牌資料彙整](https://github.com/zhengda/taiwan-address-data)，位置可能與實際入口有差距。OSM 座標取自 [Geofabrik 台灣圖資](https://download.geofabrik.de/asia/taiwan.html)（2026-12-17），© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，衍生座標資料依 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供。未核對到座標的站點僅在列表提供地址導航，不標示距離。
+- 優惠在 `index.html` 依品牌與日期人工維護，限期活動以台灣時間判斷起訖日。站點頁連至品牌優惠，參與活動的站點與支付限制請核對各活動官方公告。
 - 執行 `python3 scripts/catalog.py vehicles` 更新[能源署耗能證明](https://data.gov.tw/dataset/6032)中的部分汽機車測試資料。日期為核發日，測試值與實際油耗可能不同。兩份資料採[政府資料開放授權條款第 1 版](https://data.gov.tw/license)，網站已篩選整理。
 - 地圖沿用台北倒垃圾的街圖元件，授權見 `assets/streets.LICENSE` 與 `assets/vendor`。站點與車款每週嘗試更新，來源失敗時保留舊檔。信用卡活動需人工核對銀行條款，過期即隱藏。
 - 新版預測在正向變動穿越 32.5、35、37.5 元時，依[中油計算表](https://vipmbr.cpc.com.tw/mbwebs/showpriceajust.aspx)簡化分段緩漲。若近 8 期至少 6 期持平，乘以變動期數除以 8，屬本站假設。保留第一筆已發布預測，未證實可提高未來命中率。

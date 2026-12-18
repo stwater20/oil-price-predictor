@@ -31,3 +31,24 @@ test('map and vehicle catalogs contain usable records',()=>{
   assert.ok(rows.some(s=>s.coffee&&s.wash));
   for(const type of [0,1]) assert.ok(load('vehicles').rows.some(r=>r[1]===type&&r[4]>0));
 });
+test('Formosa supplier directory keeps brands, services and geocoding separate',()=>{
+  const {rows}=load('formosa');
+  assert.equal(new Set(rows.map(s=>s.id)).size,rows.length);
+  assert.ok(rows.filter(s=>s.coords).length>=490);
+  for(const s of rows){
+    assert.ok(s.id.startsWith('fp-')&&s.name&&s.address);
+    assert.ok(['npc','taiya','ftc','other'].includes(s.brand));
+    if(s.brand==='other')assert.ok(!s.self&&!s.wash);
+    if(s.coords===null)continue;
+    assert.ok(['門牌','OSM','全國'].includes(s.source));
+    const [lat,lon]=s.coords;
+    assert.ok(Number.isFinite(lat)&&lat>21.8&&lat<26);
+    assert.ok(Number.isFinite(lon)&&lon>119&&lon<122.1);
+  }
+  for(const brand of ['npc','taiya','ftc']){
+    const sites=rows.filter(s=>s.brand===brand);
+    assert.ok(sites.length>=90);
+    assert.ok(sites.some(s=>s.self&&s.wash&&s.fuels.includes('無鉛98')));
+    assert.ok(sites.some(s=>s.hours==='00:00-24:00'));
+  }
+});

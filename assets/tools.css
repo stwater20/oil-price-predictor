@@ -98,3 +98,19 @@ dialog input,dialog select{background:#fff;border:1px solid #cdd8ea;padding:9px 
   #detail .links{flex-wrap:wrap}
   .credit{grid-column:1/-1}
 }
+#brand{width:auto;flex:none;padding:8px 6px;font-size:14px;color:var(--accent);background:var(--tint);border-color:transparent;font-weight:700}
+#dealBrands{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+#dealBrands button{padding:6px 1px}
+#dealIntro{margin:0}
+.offer .estimate{background:#edf3ff;color:#193d80;border-radius:9px;padding:9px;font-weight:650}
+.offer .estimate:empty{display:none}
+.offer button{margin-bottom:4px}
+#results button[aria-pressed=true]{color:var(--pen);background:#edf3ff;box-shadow:inset 0 0 0 2px #325a99}
+#detail .brandDeal{font-size:13px;min-height:30px;padding:4px 8px;margin-left:6px}
+#detail .links{flex-wrap:wrap}
+@media(max-width:380px){
+  #dealBrands{grid-template-columns:repeat(3,1fr)}
+  .search{gap:4px}
+  .search input{padding-inline:7px}
+  #brand{font-size:13px}
+}
