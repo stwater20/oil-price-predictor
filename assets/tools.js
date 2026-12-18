@@ -67,9 +67,9 @@
       ${position?' · 直線 '+distance(s):''}
       <p>${escape(s.address)} ${s.phone?'<a href="tel:'+s.phone.replace(/\D/g,'')+'">'+escape(s.phone)+'</a>':''}</p>
       <p>${escape(tags(s))}</p>
-      <div class="note">${escape(s.fuels.join('、'))} · <a href="https://vipmbr.cpc.com.tw/mbwebs/service_store.aspx?StnID=${s.id}" target="_blank" rel="noopener">中油站點資料 ↗</a></div></div>
+      <div class="note">${escape(s.fuels.join('、'))} · <a href="https://vipmbr.cpc.com.tw/mbwebs/service_store.aspx?StnID=${s.id}" target="_blank" rel="noopener">中油站點資料</a></div></div>
       <div class="links"><button id="starStation" aria-pressed="${favorites.has(s.id)}">${favorites.has(s.id)?'★ 已收藏':'☆ 收藏'}</button>
-      <a class="action" href="https://www.google.com/maps/dir/?api=1&destination=${coords}" target="_blank" rel="noopener" id="navigate">導航 ↗</a></div>`;
+      <a class="action" href="https://www.google.com/maps/dir/?api=1&destination=${coords}" target="_blank" rel="noopener" id="navigate">導航</a></div>`;
     on('navigate',()=>event('station_navigate'));
     on('starStation',()=>{
       if(favorites.has(s.id)) favorites.delete(s.id);
@@ -120,7 +120,7 @@
       more.remove();
       for(const s of results.slice(shown,shown+40)){
         const btn=document.createElement('button');
-        btn.innerHTML=`<span>${favorites.has(s.id)?'★ ':''}${escape(s.name)} · ${escape(hours(s))}<small>${escape(s.address)}<br>${escape(tags(s))}</small></span><b>${distance(s)} ›</b>`;
+        btn.innerHTML=`<span>${favorites.has(s.id)?'★ ':''}${escape(s.name)} · ${escape(hours(s))}<small>${escape(s.address)}<br>${escape(tags(s))}</small></span><b>${distance(s)}</b>`;
         btn.onclick=()=>choose(s);
         box.append(btn);
       }
