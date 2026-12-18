@@ -430,7 +430,7 @@ function warn(message){
   byId('status').textContent=message;
 }
 async function loadJson(path){
-  const response=await fetch(path,{cache:'no-cache'});
+  const response=await fetch(path+'?week='+byId('curDate').textContent.replaceAll('/',''),{cache:'no-cache'});
   if(!response.ok) throw Error(path);
   return response.json();
 }
@@ -657,6 +657,6 @@ function renderAccuracy(h){
   </div>
 </dialog>
 <script defer src="assets/streets.js"></script>
-<script defer src="assets/tools.js"></script>
+<script defer src="assets/tools.js?v=b704e2e"></script>
 </body>
 </html>
