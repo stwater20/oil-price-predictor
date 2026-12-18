@@ -100,7 +100,8 @@
       const icon=L.divIcon({className:'pin'+(active?' selectedPin':many?' group':''),
         html:'<span>'+escape(label)+'</span>',iconSize:[many?64:86,34],iconAnchor:[many?32:43,41]});
       L.marker(point,{icon,title:label,zIndexOffset:active?500:0}).addTo(layer).on('click',()=>{
-        if(!many) choose(target);
+        if(picking)setOrigin(point);
+        else if(!many) choose(target);
         else if(map.getZoom()<18) map.setView(point,map.getZoom()+2);
         else {results=group;chosen=group[0];showDetail();toggleList(true);}
       });
@@ -173,9 +174,10 @@
           el('viewList').disabled=false;el('locate').disabled=false;
           map=L.map('stationMap',{zoomControl:false,minZoom:7,maxZoom:19}).setView(center,13);
           L.control.zoom({position:'bottomleft'}).addTo(map);
-          OilStreets.add(map,failed=>note(failed?'底圖載入失敗，可改看列表。':''));
+          OilStreets.add(map,failed=>!picking&&note(failed?'底圖載入失敗，可改看列表。':''));
           layer=L.layerGroup().addTo(map);
           map.on('moveend',draw);
+          map.on('click',e=>setOrigin(e.latlng));
           new ResizeObserver(()=>map.invalidateSize()).observe(el('stationMap'));
         }catch{
           el('viewList').disabled=true;el('locate').disabled=true;
@@ -211,22 +213,39 @@
     area=null;list=Boolean(el('query').value);
     refresh(true);
   };
+  const policy=document.permissionsPolicy||document.featurePolicy;
+  const autoLocate=navigator.geolocation&&policy?.allowsFeature?.('geolocation')!==false;
+  el('locate').textContent=autoLocate?'定位':'選點';
+  let picking=false;
+  function setOrigin(point){
+    picking=false;
+    el('locate').textContent=autoLocate?'定位':'選點';
+    position=point;
+    here?.remove();
+    here=L.circleMarker(position,{radius:8,color:'white',weight:3,fillColor:'#2079ff',fillOpacity:1,interactive:false}).addTo(map);
+    area=null;el('query').value='';note('');
+    map.setView(position,Math.max(14,map.getZoom()),{animate:false});
+    refresh();
+    if(chosen&&!map.getBounds().contains(chosen.coords))map.fitBounds([position,chosen.coords],{padding:[45,45]});
+  }
+  function pickPoint(message){
+    if(!dialog.open)return;
+    toggleList(false);
+    picking=true;
+    note(message);
+    el('locate').textContent='取消';
+  }
   on('locate',()=>{
     if(!map)return;
-    const fail=()=>{note('無法定位，請搜尋路名或行政區。');toggleList(false);};
-    if(!navigator.geolocation)return fail();
+    if(picking){
+      picking=false;note('');el('locate').textContent=autoLocate?'定位':'選點';return;
+    }
+    if(!autoLocate)return pickPoint('點一下地圖，以該點為起點找附近的站。');
     note('定位中…');
     toggleList(false);
     navigator.geolocation.getCurrentPosition(({coords})=>{
-      if(!dialog.open)return;
-      position=L.latLng(coords.latitude,coords.longitude);
-      here?.remove();
-      here=L.circleMarker(position,{radius:8,color:'white',weight:3,fillColor:'#2079ff',fillOpacity:1}).addTo(map);
-      area=null;el('query').value='';note('');
-      map.setView(position,14,{animate:false});
-      refresh();
-      if(chosen&&!map.getBounds().contains(chosen.coords))map.fitBounds([position,chosen.coords],{padding:[45,45]});
-    },fail,{timeout:10000,maximumAge:60000});
+      if(dialog.open)setOrigin(L.latLng(coords.latitude,coords.longitude));
+    },()=>pickPoint('無法定位，請點一下地圖設定起點。'),{timeout:10000,maximumAge:60000});
   });
 
   let models, bike=read('bike',0), picked=read('vehicle',null);
