@@ -20,9 +20,11 @@ const json=value=>`<script type="application/ld+json">\n${JSON.stringify({'@cont
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const link=(url,title)=>`<a href="${url}">${title}</a>`;
 
-function masthead(home){
+// Resolve the mark from each document, including when opened directly from disk.
+function masthead(prefix=''){
+  const home=!prefix;
   const root=home?'':'/';
-  const mark=`<a class="wordmark" href="/"><img src="/assets/icon.svg?v=studio" width="34" height="34" alt=""><span>台灣油價預測</span></a>`;
+  const mark=`<a class="wordmark" href="${home?'#top':'/'}"><img src="${prefix}assets/icon.svg?v=ember" width="34" height="34" alt=""><span>台灣油價預測</span></a>`;
   return `<header class="${home?'topbar':'mast'}">
   ${home?'<h1 class="brand">'+mark+'</h1>':mark}
   <nav class="jump" aria-label="主要導覽">
@@ -41,7 +43,7 @@ function masthead(home){
 
 function metadata(path,title,description,crumbs=[]){
   const url=site+path;
-  const image=site+'og.png?v=studio';
+  const image=site+'og.png?v=ember';
   const graph=path?[{'@type':'BreadcrumbList',itemListElement:crumbs.map(([name,p],i)=>({
     '@type':'ListItem',position:i+1,name,item:site+p
   }))}]:[
@@ -148,7 +150,7 @@ export function homeSections(data,history){
   ];
   return {
     metadata:metadata('',title,description),
-    masthead:masthead(true),
+    masthead:masthead(),
     lead:`<a id="newsTag" href="${r?r.url:'#prediction'}"${r?' target="_blank" rel="noopener"':''}>${label} · ${shortDate} 生效</a>
 <h2 id="headline"${(headline+delta(change)).length>7?' class="long"':''}>${headline}<em>${delta(change)}</em></h2>
 <p id="difference" aria-live="polite">${r?'中油公告':'本站預估'} 95 無鉛每公升 ${one(target)} 元。</p>`,
@@ -173,6 +175,7 @@ ${questions.map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</summary><p>${
 
 function article({path,title,summary,heading,body,trail=[]}){
   const crumbs=[[brand,''],...trail,[heading,path]];
+  const prefix='../'.repeat(path.split('/').filter(Boolean).length);
   return `<!doctype html>
 <html lang="zh-Hant-TW" class="reading">
 <head>
@@ -180,13 +183,13 @@ function article({path,title,summary,heading,body,trail=[]}){
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="index,follow,max-image-preview:large">
 ${metadata(path,title,summary,crumbs)}
-<link rel="icon" href="/assets/icon.svg?v=studio" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/icon-192.png?v=studio">
-<link rel="stylesheet" href="/assets/reading.css?v=studio">
-<script defer src="/assets/reading.js?v=studio"></script>
+<link rel="icon" href="${prefix}assets/icon.svg?v=ember" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${prefix}assets/icon-192.png?v=ember">
+<link rel="stylesheet" href="${prefix}assets/reading.css?v=ember">
+<script defer src="${prefix}assets/reading.js?v=ember"></script>
 </head>
 <body>
-${masthead(false)}
+${masthead(prefix)}
 <main>
 <nav aria-label="網站階層">${crumbs.map(([name,p],i)=>i===crumbs.length-1?`<span aria-current="page">${name}</span>`:link('/'+p,name)).join(' ／ ')}</nav>
 <header class="intro"><h1>${heading}</h1><p>${summary}</p></header>

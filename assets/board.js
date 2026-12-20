@@ -8,6 +8,19 @@ let DATA, histChart, crudeChart;
 
 document.addEventListener('themechange',recolorCharts);
 
+// Start the lamps only once the car is present. Pause the scene below the fold.
+const coupe=document.getElementById('coupe');
+function lightStudio(){
+  if(!coupe.naturalWidth)return;
+  const studio=coupe.parentElement;
+  studio.classList.add('ready');
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(([entry])=>studio.classList.toggle('away',!entry.isIntersecting)).observe(studio);
+  }
+}
+if(coupe.complete)lightStudio();
+else coupe.addEventListener('load',lightStudio,{once:true});
+
 /* ---------- share ---------- */
 function share(kind){
   const u=encodeURIComponent(SHARE_URL), t=encodeURIComponent(SHARE_TEXT);

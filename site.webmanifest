@@ -4,11 +4,11 @@
   "lang": "zh-Hant",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f5f5f7",
-  "theme_color": "#f5f5f7",
+  "background_color": "#f6f5f3",
+  "theme_color": "#f6f5f3",
   "icons": [
-    {"src":"assets/icon-192.png?v=studio","sizes":"192x192","type":"image/png"},
-    {"src":"assets/icon-512.png?v=studio","sizes":"512x512","type":"image/png"}
+    {"src":"assets/icon-192.png?v=ember","sizes":"192x192","type":"image/png"},
+    {"src":"assets/icon-512.png?v=ember","sizes":"512x512","type":"image/png"}
   ],
   "shortcuts": [
     {"name":"找附近加油站","url":"./#stations"},

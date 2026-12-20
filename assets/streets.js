@@ -48,18 +48,18 @@
             path("M-11-18q0-4 3-6", null, "#ffd99a", 2);
             path("M0-14a7 7 0 1 0 14 0 7 7 0 1 0-14 0", "#f0aa55");
           } else if (kind === "station") {
-            path("M-9-8l-3 4M9-8l3 4", null, "#496985", 2);
-            path("M-12-12v-10q0-5 5-5H7q5 0 5 5v10q0 5-5 5H-7q-5 0-5-5", "#49799e", "#fffcf2", 2);
+            path("M-9-8l-3 4M9-8l3 4", null, "#723f28", 2);
+            path("M-12-12v-10q0-5 5-5H7q5 0 5 5v10q0 5-5 5H-7q-5 0-5-5", "#aa5030", "#fffcf2", 2);
             path("M-8-23h7v7h-7zM1-23h7v7H1zM-8-13h3v3h-3zM5-13h3v3H5z", "#fff8da");
           } else if (kind === "shop") {
             path("M-14-4v-17h28v17z", "#ffedcf", "#b58460", 1);
-            path("M-10-15h6v11h-6zM0-15h10v8H0z", "#7b9ac4");
+            path("M-10-15h6v11h-6zM0-15h10v8H0z", "#ad7863");
             path("M-13-25h26l4 9q-2 4-6 0-3 4-6 0-3 4-5 0-3 4-6 0-3 4-6 0-3 4-5 0z", "#cd7950");
             path("M-9-25h4l-1 9q-3 4-6 0zM0-25h4l1 9q-3 4-5 0zM9-25h4l4 9q-2 4-6 0z", "#ffe8b8");
           } else {
             path("M-15-4v-15h30v15", "#ffefd3", "#b99169", 1);
             path("M-18-18l4-6h28l4 6z", "#da8658");
-            path("M-11-15h4v4h-4zM-3-15h6v11h-6zM7-15h4v4H7z", "#687a98");
+            path("M-11-15h4v4h-4zM-3-15h6v11h-6zM7-15h4v4H7z", "#745140");
             path("M-4-19v-7l4-3 4 3v7", "#fff2ce", "#b99169", 1);
           }
           ctx.font = font;
@@ -112,8 +112,8 @@
       area("land", "#f8dbb3", park), area("sites", "#f4e3cc", school),
       { dataLayer: "land", filter: park, minzoom: 15, symbolizer: new P.PolygonSymbolizer({ pattern: grove }) },
       area("sites", "#f9ecd8", grass), area("sites", "#f7dfd6", kind("hospital")),
-      area("ocean", "#b0d6fd"), area("water_polygons", "#b0d6fd"),
-      line("water_lines", null, "#b0d6fd", z => size(z, 3)),
+      area("ocean", "#d0cbca"), area("water_polygons", "#d0cbca"),
+      line("water_lines", null, "#d0cbca", z => size(z, 3)),
       area("buildings", "#e2ddcd", null, 15),
       line("streets", kind("rail", "light_rail"), "#b5b3a5", z => size(z, 3)),
       line("streets", kind("footway", "steps", "cycleway", "path", "track"), "#faf9ed", z => size(z, 2), 16),
@@ -133,9 +133,9 @@
       { dataLayer: "place_labels", maxzoom: 14,
         filter: (z, f) => ["city", "town", "suburb"].includes(f.props.kind) ||
           (z >= 13 && ["village", "quarter", "neighbourhood"].includes(f.props.kind)),
-        symbolizer: new P.Padding(14, new P.CenteredTextSymbolizer(label(14, "#354f72"))) },
+        symbolizer: new P.Padding(14, new P.CenteredTextSymbolizer(label(14, "#4d3835"))) },
       { dataLayer: "public_transport", minzoom: 14, filter: kind("station"),
-        symbolizer: landmark("station", "#355f88") },
+        symbolizer: landmark("station", "#75351f") },
       { dataLayer: "street_labels", minzoom: 13, filter: major,
         symbolizer: new P.LineLabelSymbolizer(label(13, "#655e50")) },
       { dataLayer: "pois", minzoom: 15, filter: (_, f) => f.props.leisure === "park",
@@ -145,7 +145,7 @@
       { dataLayer: "street_labels", minzoom: 16, filter: local,
         symbolizer: new P.LineLabelSymbolizer(label(11.5, "#706e60")) },
       { dataLayer: "water_polygons_labels", minzoom: 12,
-        symbolizer: new P.CenteredTextSymbolizer(label(12, "#497a8b")) },
+        symbolizer: new P.CenteredTextSymbolizer(label(12, "#63585d")) },
       { dataLayer: "pois", minzoom: 16, filter: (z, f) => ["supermarket", "bakery"].includes(f.props.shop)
           || (z >= 17 && f.props.shop === "convenience"),
         symbolizer: new P.Padding(8, landmark("shop", "#7a5737")) }

@@ -159,37 +159,39 @@ const Driving = (()=>{
       ctx.fillText(text,x,y);
     };
     const dark=document.documentElement.dataset.theme==='dark';
-    const ink=dark?'#f5f5f7':'#1d1d1f',sub=dark?'#c2c2c8':'#54545a',blue=dark?'#68b7ff':'#0066cc';
-    ctx.fillStyle=dark?'#1c1c1e':'#fff';ctx.fillRect(0,0,1200,canvas.height);
+    const ink=cssv('--ink'),sub=cssv('--sub'),accent=cssv('--brand');
+    ctx.fillStyle=cssv('--card');ctx.fillRect(0,0,1200,canvas.height);
     const icon=document.querySelector('.wordmark img');
     const title=cover?'下週油價怎麼走？':el('headline').textContent;
     if(!cover&&style==='coast'){
       ctx.drawImage(await coastArtwork(),0,0,1200,288);
       const shade=ctx.createLinearGradient(0,0,720,0);
-      shade.addColorStop(0,'#102d55');shade.addColorStop(.48,'#102d55ef');shade.addColorStop(1,'#102d5500');
+      shade.addColorStop(0,'#341b18');shade.addColorStop(.48,'#341b18ef');shade.addColorStop(1,'#341b1800');
       ctx.fillStyle=shade;ctx.fillRect(0,0,720,288);
       label(el('newsTag').textContent,112,70,32,'#ffd08a');
       label(title,45,163,title.length>8?50:64,'#fff',800);
-      label('台灣油價預測',46,231,31,'#e2edff',500);
+      label('台灣油價預測',46,231,31,'#ffead4',500);
     }else{
       const bg=ctx.createLinearGradient(0,0,0,canvas.height);
-      bg.addColorStop(0,dark?'#090a0d':'#fff');
-      bg.addColorStop(.38,dark?'#253242':'#e5edf8');
-      bg.addColorStop(1,dark?'#111114':'#f5f5f7');
+      bg.addColorStop(0,dark?'#080808':'#fff');
+      bg.addColorStop(.38,dark?'#362c27':'#faf1e8');
+      bg.addColorStop(1,cssv('--bg'));
       ctx.fillStyle=bg;ctx.fillRect(0,0,1200,cover?630:288);
       const coupe=el('coupe');
       try{
         await coupe.decode();
+        ctx.filter=getComputedStyle(coupe).filter;
         ctx.drawImage(coupe,cover?455:538,cover?130:14,cover?733:645,cover?293:258);
       }catch{/* Keep the dated prices legible even when the photo is unavailable. */}
+      finally{ctx.filter='none';}
       label('台灣油價預測',111,70,34,ink);
       label(title,45,cover?235:165,title.length>8?44:56,ink);
-      label(cover?'中油與台塑汽柴油牌價':el('newsTag').textContent,47,cover?305:225,32,blue,600);
+      label(cover?'中油與台塑汽柴油牌價':el('newsTag').textContent,47,cover?305:225,32,accent,600);
     }
     if(icon.complete&&icon.naturalWidth)ctx.drawImage(icon,40,19,64,64);
     if(cover){
       label('附近加油站   ·   加油優惠   ·   油費試算',48,493,36,sub,500);
-      label('oil-price.sectools.tw',48,572,32,blue);
+      label('oil-price.sectools.tw',48,572,32,accent);
     }else{
       label(book.rates.date+' 起各油品參考牌價',45,370,39,ink);
       label('元／公升',1015,369,29,sub,500);
@@ -199,9 +201,9 @@ const Driving = (()=>{
         label(suppliers[prefix],45,y,41,ink);
         ['92','95','98','d'].forEach((k,i)=>label(book.rates[prefix+k]?.toFixed(1)??'—',cols[i+1],y,55,ink,600));
       }
-      ctx.fillStyle=dark?'#464649':'#e5e5e8';ctx.fillRect(42,583,1115,2);
+      ctx.fillStyle=cssv('--line');ctx.fillRect(42,583,1115,2);
       label('實際售價以各站為準',45,756,27,sub,500);
-      label('oil-price.sectools.tw',800,756,32,blue);
+      label('oil-price.sectools.tw',800,756,32,accent);
     }
     return canvas;
   }

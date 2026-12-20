@@ -4,24 +4,29 @@ body{overflow-x:clip}
 .road{position:relative;isolation:isolate}
 .road:before{
   content:"";position:absolute;inset:-80px calc(50% - 50vw) 0;z-index:-2;
-  background:radial-gradient(ellipse 55% 27% at 74% 74%,#c1d1e580,transparent),
-    radial-gradient(ellipse 54% 46% at 72% 29%,#e6effc,transparent),
-    linear-gradient(#fff 0%,#fbfdff 65%,var(--bg) 94%)
+  background:radial-gradient(ellipse 55% 27% at 74% 74%,#cebfae80,transparent),
+    radial-gradient(ellipse 54% 46% at 72% 29%,#faf1e8,transparent),
+    linear-gradient(#fff 0%,#fffdfa 65%,var(--bg) 94%)
 }
 [data-theme=dark] .road:before{
-  background:radial-gradient(ellipse 60% 27% at 74% 73%,#404958a8,transparent),
-    radial-gradient(ellipse 56% 49% at 72% 41%,#24344a,transparent),
-    linear-gradient(#070709 0%,#0f131a 71%,var(--bg) 94%)
+  background:radial-gradient(ellipse 60% 27% at 74% 73%,#684838a8,transparent),
+    radial-gradient(ellipse 56% 49% at 72% 41%,#332b26,transparent),
+    linear-gradient(#080808 0%,#141312 71%,var(--bg) 94%)
 }
 .coast{display:grid;grid-template-columns:43% 57%;align-items:center;min-height:clamp(284px,25vw,332px);padding:16px 0 33px}
 .studio{position:relative;isolation:isolate;pointer-events:none;margin:0 -3% 0 -2%}
 .studio:before{content:"";position:absolute;inset:-13% 10% 18%;z-index:-1;
   background:radial-gradient(ellipse at 55% 60%,#fff 0%,#ffffff50 38%,transparent 68%);filter:blur(12px)}
 [data-theme=dark] .studio:before{opacity:.23}
-.studio:after{content:"";position:absolute;inset:75% 3% 6% 4%;background:#111b2f47;filter:blur(13px);border-radius:50%;z-index:-1}
+.studio:after{content:"";position:absolute;inset:75% 3% 6% 4%;background:#261b1047;filter:blur(13px);border-radius:50%;z-index:-1}
 [data-theme=dark] .studio:after{background:#000c}
-#coupe{width:100%;height:auto;display:block;position:relative}
-[data-theme=dark] #coupe{filter:brightness(.86) contrast(1.07)}
+#coupe{width:100%;height:auto;display:block;position:relative;filter:grayscale(1) sepia(.07)}
+[data-theme=dark] #coupe{filter:grayscale(1) sepia(.1) brightness(.8) contrast(1.06)}
+.lighting{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:none;--cycle:8s}
+.studio.ready .lighting{display:block}
+.paintPass,.glassPass,.unlit{opacity:0}
+.headlights{opacity:.58}
+.taillight{opacity:.87}
 .lead{position:relative;z-index:1;padding-left:8px}
 #newsTag{color:var(--sub);font-weight:500;font-size:14px;display:inline-flex;align-items:center;gap:9px}
 #newsTag:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--brand)}
@@ -46,6 +51,13 @@ body{overflow-x:clip}
 .heroActions button:last-child:hover{text-decoration:underline;text-underline-offset:4px}
 @media(prefers-reduced-motion:no-preference){
   .studio:before{animation:lightShift 11s ease-in-out infinite alternate}
+  .lighting .unlit{animation:lampShade var(--cycle) ease infinite}
+  .lighting .running{stroke-dasharray:100 100;animation:lampTrace var(--cycle) ease-in-out infinite}
+  .lighting .headlights{animation:ignition var(--cycle) ease-in-out infinite}
+  .lighting .taillight{animation:rearLamp var(--cycle) ease-in-out infinite}
+  .lighting .paintPass{animation:paintLight var(--cycle) cubic-bezier(.31,.12,.69,.88) infinite}
+  .lighting .glassPass{animation:windowLight var(--cycle) ease-in-out infinite}
+  .studio.away:before,.studio.away .lighting *{animation-play-state:paused}
   .lead{animation:reveal .52s ease-out}
   .heroActions button,.billLinks button,.fuel,.shortcuts button,.tg{transition:background-color .2s ease,transform .2s ease,box-shadow .2s ease}
   .heroActions button:active,.billLinks button:active,.fuel:active,.shortcuts button:active,.tg:active{transform:scale(.97)}
@@ -54,6 +66,21 @@ body{overflow-x:clip}
 }
 @keyframes reveal{from{opacity:.12;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @keyframes lightShift{from{transform:translateX(-11%)}to{transform:translateX(8%)}}
+@keyframes lampShade{0%,4%,100%{opacity:.76}12%,88%{opacity:0}}
+@keyframes lampTrace{0%,3%,100%{stroke-dashoffset:100;opacity:0}5%{opacity:1}12%,88%{stroke-dashoffset:0;opacity:1}}
+@keyframes ignition{0%,7%,100%{opacity:0}14%{opacity:1}24%,75%{opacity:.56}54%{opacity:.75}90%{opacity:.38}}
+@keyframes rearLamp{0%,100%{opacity:.58}13%,69%{opacity:1}32%,85%{opacity:.8}}
+/* Translations are in the car's viewBox units so highlights stay aligned on mobile. */
+@keyframes paintLight{
+  0%,7%{transform:translateX(-480px);opacity:0}
+  22%,66%{opacity:1}
+  85%,100%{transform:translateX(2580px);opacity:0}
+}
+@keyframes windowLight{
+  0%,22%{transform:translateX(300px);opacity:0}
+  35%,54%{opacity:1}
+  70%,100%{transform:translateX(1980px);opacity:0}
+}
 
 /* Fuel selection and live calculation */
 .grid,.dashboard{display:grid;gap:18px}
@@ -180,8 +207,8 @@ body{overflow-x:clip}
 @media(max-width:640px){
   html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
   .wrap{padding-bottom:calc(118px + env(safe-area-inset-bottom))}
-  .road:before{background:radial-gradient(ellipse 80% 24% at 55% 75%,#cfdcedbb,transparent),linear-gradient(white,#f7faff 80%,var(--bg) 95%)}
-  [data-theme=dark] .road:before{background:radial-gradient(ellipse 80% 25% at 50% 75%,#2f435b,transparent),linear-gradient(#070709,#11151d 79%,var(--bg) 95%)}
+  .road:before{background:radial-gradient(ellipse 80% 24% at 55% 75%,#e8d9cabb,transparent),linear-gradient(white,#fcf9f6 80%,var(--bg) 95%)}
+  [data-theme=dark] .road:before{background:radial-gradient(ellipse 80% 25% at 50% 75%,#52392d,transparent),linear-gradient(#080808,#171412 79%,var(--bg) 95%)}
   .coast{display:flex;flex-direction:column;gap:9px;min-height:0;padding:18px 0 15px}
   .lead{width:100%;text-align:center}
   #newsTag{font-size:12px;gap:7px}
@@ -229,7 +256,7 @@ body{overflow-x:clip}
     content:"";position:fixed;z-index:4;pointer-events:none;inset:auto 0 0;
     height:calc(88px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 87%)
   }
-  [data-theme=dark] .shortcuts{border-color:#ffffff1f;background:#2e2e31df}
+  [data-theme=dark] .shortcuts{border-color:#ffffff1f;background:#312e2cdf}
   .shortcuts button svg{stroke-width:1.7;width:23px;height:23px;padding:0;box-shadow:none;background:transparent;border-radius:0}
   .toast{bottom:calc(90px + env(safe-area-inset-bottom))}
   .dashboard,.history{margin-bottom:14px}
@@ -300,13 +327,13 @@ body{overflow-x:clip}
 @keyframes roll{from{transform:rotate(-535deg)}to{transform:rotate(0)}}
 @keyframes brake{45%{transform:rotate(1.6deg) translateY(.7px)}}
 .stationScene{
-  --sky:#4395e2;--haze:#ffcfaa;--sunset:#ffe3af;--ridge:#d4988f;--far:#887ea5;--near:#3a5886;
-  --sea:#77caf5;--deep:#4077c0;--street:#526b91;--glass:#75bafc;--beam:#fffce6;
+  --sky:#ed967a;--haze:#ffc392;--sunset:#ffe6ad;--ridge:#cf8a70;--far:#ac6356;--near:#683932;
+  --sea:#ffc688;--deep:#b96658;--street:#635557;--glass:#dfa06c;--beam:#fffce6;
   display:block;width:100%;height:auto;min-height:126px;pointer-events:none;border-radius:16px;stroke:none;stroke-width:1;stroke-linejoin:miter;stroke-linecap:butt
 }
 [data-theme=dark] .stationScene{
-  --sky:#142a59;--haze:#544d8e;--sunset:#d8838b;--ridge:#645487;--far:#444476;--near:#233c6f;
-  --sea:#6588c9;--deep:#2b447d;--street:#273f69;--glass:#3879bb;--beam:#ffe29a
+  --sky:#211820;--haze:#793e44;--sunset:#ee896b;--ridge:#9b5251;--far:#5b3137;--near:#38242a;
+  --sea:#b06759;--deep:#522d39;--street:#382b2d;--glass:#985340;--beam:#ffe29a
 }
 .stationScene .night,[data-theme=dark] .stationScene .day{opacity:0}
 [data-theme=dark] .stationScene .night{opacity:1}
@@ -318,8 +345,8 @@ body{overflow-x:clip}
 @keyframes sailing{from{transform:translateX(-100px)}to{transform:translateX(-12px)}}
 @keyframes flying{from{transform:translate(-18px,6px)}to{transform:translate(40px,-9px)}}
 [hidden]{display:none!important}
-.miniBill{color:white;display:grid;gap:4px;border-radius:16px;background:linear-gradient(125deg,#142d56,#2f5d9e);padding:17px 19px;font-size:14px}
-.miniBill strong{font-size:27px;color:#ffcf7d}
+.miniBill{color:var(--ink);display:grid;gap:4px;border-radius:16px;background:var(--card2);padding:17px 19px;font-size:14px}
+.miniBill strong{font-size:27px;color:var(--brand)}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
 .pair label{font-size:14px;min-width:0;font-weight:600}
 .pair input{margin-top:5px;min-height:44px;display:block}
@@ -330,32 +357,18 @@ body{overflow-x:clip}
 .rowButtons>*{flex:1;font-size:14px}
 #poster img{display:block;width:100%;border-radius:15px}
 #journalMsg{font-size:14px;font-weight:600}
-.entry{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid #dae4f3;gap:6px;font-size:14px}
+.entry{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);gap:6px;font-size:14px}
 .entry button{padding:7px;font-size:13px;min-height:37px}
 .entry>div{flex:1}
-#routeCalc{background:#edf4ff;border-radius:10px;padding:9px 12px;color:#1f426f;font-size:14px}
+#routeCalc{background:var(--wash);border-radius:10px;padding:9px 12px;color:var(--ink);font-size:14px}
 #gradeFilter{min-width:max-content}
 @media(max-width:380px){.pair label{font-size:12px}.pair{gap:9px}.pair input{padding:6px}.pair button{font-size:13px}}
-.stationCost{color:#204c96;font-size:14px;font-weight:650}
+.stationCost{color:var(--brand);font-size:14px;font-weight:650}
 #posterMsg{white-space:pre-line}
 #stationMap .pin{display:flex;align-items:center;justify-content:center;box-sizing:border-box}
 .pin span{min-width:0;max-width:100%;display:block}
 
-/* The forms and map keep their established touch targets. */
-dialog{--pen:var(--ink);--paper:var(--card);--tint:var(--card2);--accent:var(--brand);border-radius:26px}
-dialog::backdrop{background:#0909116b;backdrop-filter:blur(8px)}
-dialog :is(.muted,.note,.credit,#results small,#models small){color:var(--sub)}
-dialog :is(.bar .close,#results,#models){background:var(--card2)}
-dialog :is(input,select,#results button,#models button){background:var(--card);color:var(--ink);border-color:var(--line)}
 dialog input::placeholder{color:var(--sub)}
-dialog :is(.action,[aria-pressed=true]),dialog .pin.group{background:var(--action);color:white}
-dialog .pin.selectedPin{background:#163e79;box-shadow:0 0 0 4px #2f8eff59,0 2px 6px #0003}
-dialog #results button[aria-pressed=true],dialog #models button[aria-pressed=true]{background:var(--wash);box-shadow:inset 0 0 0 2px var(--brand);color:var(--ink)}
-dialog .bar,dialog :is(.offer,.entry){border-color:var(--line)}
-dialog :is(.stationCost,#budget){color:var(--brand)}
-dialog .offer .estimate,dialog #routeCalc{background:var(--wash);color:var(--ink)}
-dialog .miniBill{background:var(--card2);color:var(--ink)}
-dialog .miniBill strong{color:var(--brand)}
 #posterStyle{display:flex;margin-bottom:16px}
 #posterStyle button{flex:1;min-height:38px}
 #posterStyle [aria-pressed=true]{background:var(--thumb);color:var(--ink)}

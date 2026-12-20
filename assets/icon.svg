@@ -2,18 +2,18 @@
   <title>台灣油價預測</title>
   <defs>
     <linearGradient id="glass" x1=".25" y1="0" x2=".63" y2="1">
-      <stop stop-color="#6ad2ff"/><stop offset=".46" stop-color="#1495fa"/><stop offset="1" stop-color="#164eca"/>
+      <stop stop-color="#ffb548"/><stop offset=".47" stop-color="#fa5c1c"/><stop offset="1" stop-color="#b8250e"/>
     </linearGradient>
     <linearGradient id="bend" x1=".12" y1=".1" x2="1" y2=".76">
-      <stop stop-color="#1745b9"/><stop offset=".56" stop-color="#126af0"/><stop offset="1" stop-color="#54c2ff"/>
+      <stop stop-color="#a31c0c"/><stop offset=".55" stop-color="#e9350c"/><stop offset="1" stop-color="#ff9628"/>
     </linearGradient>
     <linearGradient id="lane" x1=".2" y1=".2" x2=".2" y2="1">
-      <stop stop-color="white"/><stop offset="1" stop-color="#ceeaff"/>
+      <stop stop-color="white"/><stop offset="1" stop-color="#fff4d7"/>
     </linearGradient>
   </defs>
   <path d="M32 2C27 2 8 26 8 39a24 24 0 0 0 48 0C56 26 37 2 32 2Z" fill="url(#glass)"/>
   <path d="M32 63a24 24 0 0 0 24-24c0-5-3-12-7-18 3 17-32 14-29 39 4 2 7 3 12 3Z" fill="url(#bend)"/>
   <path d="M34 18c20 21-24 18-15 41a24 24 0 0 0 15 4C17 45 60 44 34 18Z" fill="url(#lane)"/>
-  <path fill="#2172dd" d="M37.7 27q1 1.5.45 4l-1 .15q.79-2.42.55-4.15ZM34.7 35.8l-2.3 3.1 1.55.4 2-3.2ZM28 43.2l2 1.15q-1.55 2.15-2 4.53l-2.8-.91q.69-2.65 2.8-4.77ZM24.4 53.2l3.25.62q.11 3.35 2.21 7.51l-4.95-1.01q-1.11-3.82-.51-7.12Z"/>
+  <path fill="#d53a0f" d="M37.7 27q1 1.5.45 4l-1 .15q.79-2.42.55-4.15ZM34.7 35.8l-2.3 3.1 1.55.4 2-3.2ZM28 43.2l2 1.15q-1.55 2.15-2 4.53l-2.8-.91q.69-2.65 2.8-4.77ZM24.4 53.2l3.25.62q.11 3.35 2.21 7.51l-4.95-1.01q-1.11-3.82-.51-7.12Z"/>
   <path d="M14 40c-1-10 5-19 16-30-7 11-10 13-16 30Z" fill="#fff" opacity=".37"/>
 </svg>

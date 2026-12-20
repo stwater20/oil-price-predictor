@@ -181,7 +181,15 @@ test('sitemap includes every article with one canonical, distinct title, crawlab
     const header=html.slice(0,html.indexOf('<main'));
     assert.match(header,/id="themeBtn"[\s\S]*?href="https:\/\/sectools\.tw\/support"[^>]*>小額贊助<\/a>/);
     assert.doesNotMatch(header,/github\.com/i);
-    assert.match(header,/class="wordmark"[^>]*><img src="\/assets\/icon\.svg/);
+    // The same files must resolve on the public site and below a local project folder.
+    const mark=header.match(/class="wordmark"[^>]*><img src="([^"]+)"/)[1];
+    assert.equal(mark,header.match(/rel="icon" href="([^"]+)"/)[1]);
+    for(const base of [site,'file:///preview/project/']){
+      const document=new URL(path+'index.html',base);
+      assert.equal(new URL(mark,document).pathname,new URL('assets/icon.svg',base).pathname);
+      for(const [,asset] of header.matchAll(/(?:src|href)="([^"]*assets\/(?:icon-192\.png|reading\.(?:css|js)))[^"]*"/g))
+        assert.ok(new URL(asset,document).href.startsWith(base+'assets/'),asset);
+    }
     const theme=header.match(/<button [^>]*id="themeBtn"[^>]*>([\s\S]*?)<\/button>/)[1];
     assert.equal(theme.replace(/<[^>]+>/g,'').trim(),'');
     assert.match(theme,/class="moon"/);
@@ -252,6 +260,12 @@ test('cover, vehicle, and home screen icons are local and have the declared dime
   assert.equal(photo.toString('ascii',12,16),'VP8X');
   assert.ok(photo[20]&16);
   assert.deepEqual([photo.readUIntLE(24,3)+1,photo.readUIntLE(27,3)+1],[+width,+height]);
+  const lighting=html.match(/<svg class="lighting"[\s\S]*?<\/svg>/)[0];
+  assert.ok(lighting.includes(`viewBox="0 0 ${width} ${height}"`));
+  for(const [,id] of lighting.matchAll(/(?:url\(#|href="#)([\w-]+)/g)){
+    assert.ok(lighting.includes(`id="${id}"`),'Missing lighting element '+id);
+    assert.equal(html.split(`id="${id}"`).length,2,'Duplicate SVG ID '+id);
+  }
   assert.ok(html.includes('class="stationScene"'));
   assert.deepEqual([...html.matchAll(/data-style="([^"]+)"/g)].map(m=>m[1]),['studio','coast']);
 });

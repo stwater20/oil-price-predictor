@@ -1,20 +1,21 @@
 /* Type, colors and navigation shared across the dashboard and its guides. */
 :root{
   color-scheme:light;
-  --bg:#f5f5f7;--card:#fff;--card2:#f5f5f7;--track:#ebebef;--thumb:#fff;--line:#dfdfe4;
-  --ink:#1d1d1f;--sub:#626269;--brand:#06c;--action:#006bd6;--wash:#f1f7ff;
-  --tick:#67676e;--grid:#00000012;--g92:#2481da;--g95:#0071e3;--g98:#7664c9;--gd:#515971;
-  --edge:0 2px 4px #11112202,0 8px 28px #11112205
+  --bg:#f6f5f3;--card:#fff;--card2:#f6f5f3;--track:#eeece9;--thumb:#fff;--line:#e3dfdb;
+  --ink:#211f1e;--sub:#65615d;--brand:#bd390d;--action:#c13b0c;--wash:#fff3eb;
+  --tick:#6c655f;--grid:#00000012;--g92:#a76711;--g95:#ca430f;--g98:#933a59;--gd:#56514b;
+  --edge:0 2px 4px #24160802,0 8px 28px #24160805
 }
 :root[data-theme=dark]{
   color-scheme:dark;
-  --bg:#101012;--card:#1c1c1e;--card2:#262629;--track:#303034;--thumb:#56565d;--line:#39393d;
-  --ink:#f5f5f7;--sub:#b4b4bd;--brand:#68b7ff;--action:#076dd9;--wash:#192d42;
-  --tick:#b1b1b8;--grid:#ffffff15;--g92:#77c6ff;--g95:#57afff;--g98:#b3a0ff;--gd:#ccd0dd;
+  --bg:#101010;--card:#1e1d1c;--card2:#292827;--track:#33312f;--thumb:#5b5754;--line:#3f3c39;
+  --ink:#faf8f5;--sub:#bfbab5;--brand:#ff925d;--action:#c13b0c;--wash:#402319;
+  --tick:#bbb6af;--grid:#ffffff15;--g92:#ffcf7b;--g95:#ff925d;--g98:#ff96b7;--gd:#dcd6cd;
   --edge:0 8px 24px #0001
 }
 *{box-sizing:border-box}
-html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%;accent-color:var(--brand)}
+::selection{background:var(--action);color:white}
 body{
   margin:0;background:var(--bg);color:var(--ink);
   font:16px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang TC","Segoe UI","Microsoft JhengHei",sans-serif;

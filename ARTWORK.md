@@ -2,10 +2,11 @@
 
 ## 首頁與圖示
 
-- [油滴公路標誌](assets/icon.svg)用 SVG 畫出藍色油滴、彎道與車道線。網站頁首與瀏覽器分頁使用這份向量檔。[192 像素](assets/icon-192.png)及 [512 像素](assets/icon-512.png) 的手機圖示由同一份 SVG 輸出。
+- [油滴公路標誌](assets/icon.svg)用 SVG 畫出橙紅色油滴、彎道與車道線。網站頁首與瀏覽器分頁使用這份向量檔。[192 像素](assets/icon-192.png)及 [512 像素](assets/icon-512.png) 的手機圖示由同一份 SVG 輸出。
 - [首頁](index.html)裡的地圖、優惠券、紀錄本、車輛、提醒與日夜切換圖示使用行內 SVG。字體由裝置的系統字型提供。
 - [銀色跑車](assets/silver-coupe.webp)由 OpenAI 內建圖片生成工具依下方文字描述產生，輸入只有文字，未提供參考圖。透明 PNG 以原始尺寸 1983 × 793 轉為 WebP，保留透明度。車輛為示意圖，不代表特定廠牌或車款。
-- 光影、深淺色及減少動態效果的樣式放在 [coast.css](assets/coast.css) 和 [reading.css](assets/reading.css)。
+- [首頁](index.html)的 `lighting` SVG 依跑車原圖的座標繪製。車頭燈條、近燈與尾燈分別控制亮度，反光沿引擎蓋、車窗和車門的輪廓移動。更換車圖時，需要一併對齊 SVG 的燈具與裁切路徑。
+- [coast.css](assets/coast.css) 設定車身銀色調、8 秒的光影循環與減少動態效果時的靜態燈光。[board.js](assets/board.js) 在跑車圖片載入後啟動燈光，畫面捲離時暫停。[reading.css](assets/reading.css) 定義全站深淺配色。
 
 ## 插畫與分享圖
 
