@@ -78,6 +78,7 @@ function headline(){
   const em=document.createElement('em');
   em.textContent=mark;
   byId('headline').replaceChildren(text,em);
+  byId('headline').classList.toggle('long',(text+mark).length>7);
 }
 function calculate(){
   const {rates,next,verified,stale}=book;

@@ -136,7 +136,7 @@ const Driving = (()=>{
 
   // Paint a static copy of the same SVG into the share card. No maps, personal
   // records or external resources are embedded in the exported image.
-  async function drawCard(cover=false){
+  async function coastArtwork(){
     const scene=document.querySelector('.stationScene');
     const svg=scene.cloneNode(true);
     svg.setAttribute('xmlns','http://www.w3.org/2000/svg');
@@ -148,6 +148,9 @@ const Driving = (()=>{
     const image=new Image();
     image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg));
     await image.decode();
+    return image;
+  }
+  async function drawCard(cover=false,style='studio'){
     const canvas=document.createElement('canvas');
     canvas.width=1200;canvas.height=cover?630:820;
     const ctx=canvas.getContext('2d');
@@ -155,37 +158,61 @@ const Driving = (()=>{
       ctx.fillStyle=color;ctx.font=weight+' '+size+'px "PingFang TC","Microsoft JhengHei",system-ui,sans-serif';
       ctx.fillText(text,x,y);
     };
-    ctx.fillStyle='#f2f6ff';ctx.fillRect(0,0,1200,canvas.height);
-    ctx.drawImage(image,0,0,1200,288);
-    const shade=ctx.createLinearGradient(0,0,720,0);
-    shade.addColorStop(0,'#102d55');shade.addColorStop(.48,'#102d55ef');shade.addColorStop(1,'#102d5500');
-    ctx.fillStyle=shade;ctx.fillRect(0,0,720,288);
+    const dark=document.documentElement.dataset.theme==='dark';
+    const ink=dark?'#f5f5f7':'#1d1d1f',sub=dark?'#c2c2c8':'#54545a',blue=dark?'#68b7ff':'#0066cc';
+    ctx.fillStyle=dark?'#1c1c1e':'#fff';ctx.fillRect(0,0,1200,canvas.height);
     const icon=document.querySelector('.wordmark img');
-    if(icon.complete&&icon.naturalWidth)ctx.drawImage(icon,45,24,66,66);
-    label(cover?'台灣油價預測':el('newsTag').textContent,119,70,32,'#ffd08a');
-    const title=cover?'今天加油多少錢？':el('headline').textContent;
-    label(title,47,163,title.length>8?50:64,'#fff',850);
-    label(cover?'中油、台塑牌價與下週調價資訊':'台灣油價預測',50,231,31,'#e2edff',500);
-    if(cover){
-      label('找附近加油站   ·   查優惠   ·   記油耗',55,421,56,'#152f59',800);
-      label('oil-price.sectools.tw',55,546,43,'#2051a1');
+    const title=cover?'下週油價怎麼走？':el('headline').textContent;
+    if(!cover&&style==='coast'){
+      ctx.drawImage(await coastArtwork(),0,0,1200,288);
+      const shade=ctx.createLinearGradient(0,0,720,0);
+      shade.addColorStop(0,'#102d55');shade.addColorStop(.48,'#102d55ef');shade.addColorStop(1,'#102d5500');
+      ctx.fillStyle=shade;ctx.fillRect(0,0,720,288);
+      label(el('newsTag').textContent,112,70,32,'#ffd08a');
+      label(title,45,163,title.length>8?50:64,'#fff',800);
+      label('台灣油價預測',46,231,31,'#e2edff',500);
     }else{
-      label(book.rates.date+' 起各油品參考牌價',45,370,39,'#12274c');
-      label('元／公升',1015,369,29,'#54698b',500);
+      const bg=ctx.createLinearGradient(0,0,0,canvas.height);
+      bg.addColorStop(0,dark?'#090a0d':'#fff');
+      bg.addColorStop(.38,dark?'#253242':'#e5edf8');
+      bg.addColorStop(1,dark?'#111114':'#f5f5f7');
+      ctx.fillStyle=bg;ctx.fillRect(0,0,1200,cover?630:288);
+      const coupe=el('coupe');
+      try{
+        await coupe.decode();
+        ctx.drawImage(coupe,cover?455:538,cover?130:14,cover?733:645,cover?293:258);
+      }catch{/* Keep the dated prices legible even when the photo is unavailable. */}
+      label('台灣油價預測',111,70,34,ink);
+      label(title,45,cover?235:165,title.length>8?44:56,ink);
+      label(cover?'中油與台塑汽柴油牌價':el('newsTag').textContent,47,cover?305:225,32,blue,600);
+    }
+    if(icon.complete&&icon.naturalWidth)ctx.drawImage(icon,40,19,64,64);
+    if(cover){
+      label('附近加油站   ·   加油優惠   ·   油費試算',48,493,36,sub,500);
+      label('oil-price.sectools.tw',48,572,32,blue);
+    }else{
+      label(book.rates.date+' 起各油品參考牌價',45,370,39,ink);
+      label('元／公升',1015,369,29,sub,500);
       const cols=[45,287,522,755,969];
-      ['','92 無鉛','95 系列','98 無鉛','超級柴油'].forEach((t,i)=>label(t,cols[i],452,33,'#4f6080'));
+      ['','92 無鉛','95 系列','98 無鉛','超級柴油'].forEach((t,i)=>label(t,cols[i],452,33,sub,500));
       for(const [prefix,y] of [['A',544],['B',647]]){
-        label(suppliers[prefix],45,y,41,'#18386b');
-        ['92','95','98','d'].forEach((k,i)=>label(book.rates[prefix+k]?.toFixed(1)??'—',cols[i+1],y,55,'#173260',800));
+        label(suppliers[prefix],45,y,41,ink);
+        ['92','95','98','d'].forEach((k,i)=>label(book.rates[prefix+k]?.toFixed(1)??'—',cols[i+1],y,55,ink,600));
       }
-      ctx.fillStyle='#c6d5ec';ctx.fillRect(42,583,1115,2);
-      label('實際售價以各站為準',45,756,27,'#526889',500);
-      label('oil-price.sectools.tw',800,756,32,'#214d9e');
+      ctx.fillStyle=dark?'#464649':'#e5e5e8';ctx.fillRect(42,583,1115,2);
+      label('實際售價以各站為準',45,756,27,sub,500);
+      label('oil-price.sectools.tw',800,756,32,blue);
     }
     return canvas;
   }
-  let blobURL,quoteText;
+  let blobURL,quoteText,revision=0;
+  const styles=el('posterStyle');
+  for(const choice of styles.children)choice.onclick=()=>{
+    for(const option of styles.children)option.setAttribute('aria-pressed',option===choice);
+    poster();
+  };
   async function poster(){
+    const request=++revision;
     const save=el('downloadPic'),share=el('sharePic'),preview=el('preview');
     save.hidden=share.hidden=preview.hidden=true;
     put('posterMsg','正在繪製油價圖…');
@@ -195,8 +222,10 @@ const Driving = (()=>{
       text.push(suppliers[prefix]+' '+['92','95','98','d'].map(k=>gradeName(k,prefix)+' '+rates[prefix+k].toFixed(1)).join('、'));
     quoteText=text.join('\n')+'\n'+SHARE_URL;
     try{
-      const canvas=await drawCard();
+      const style=styles.querySelector('[aria-pressed="true"]').dataset.style;
+      const canvas=await drawCard(false,style);
       const blob=await new Promise(resolve=>canvas.toBlob(resolve));
+      if(request!==revision)return;
       const file=new File([blob],'台灣油價-'+rates.date.replaceAll('/','')+'.png',{type:'image/png'});
       if(blobURL)URL.revokeObjectURL(blobURL);
       blobURL=URL.createObjectURL(blob);
@@ -210,7 +239,7 @@ const Driving = (()=>{
           catch(e){if(e.name!=='AbortError')put('posterMsg','無法分享，請先下載圖片。');}
         };
       }
-    }catch{put('posterMsg','無法產生圖片，仍可複製油價文字。');}
+    }catch{if(request===revision)put('posterMsg','無法產生圖片，仍可複製油價文字。');}
   }
   el('copyQuote').onclick=async()=>{
     try{await navigator.clipboard.writeText(quoteText);put('posterMsg','已複製油價與查詢連結。');}

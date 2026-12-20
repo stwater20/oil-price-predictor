@@ -1,28 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 104">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <title>台灣油價預測</title>
   <defs>
-    <linearGradient id="pump" x2=".25" y2="1">
-      <stop stop-color="#398aff"/><stop offset="1" stop-color="#2050ba"/>
+    <linearGradient id="glass" x1=".25" y1="0" x2=".63" y2="1">
+      <stop stop-color="#6ad2ff"/><stop offset=".46" stop-color="#1495fa"/><stop offset="1" stop-color="#164eca"/>
     </linearGradient>
-    <linearGradient id="fur" x2="0" y2="1">
-      <stop stop-color="#ffbc43"/><stop offset=".85" stop-color="#f78428"/>
+    <linearGradient id="bend" x1=".12" y1=".1" x2="1" y2=".76">
+      <stop stop-color="#1745b9"/><stop offset=".56" stop-color="#126af0"/><stop offset="1" stop-color="#54c2ff"/>
+    </linearGradient>
+    <linearGradient id="lane" x1=".2" y1=".2" x2=".2" y2="1">
+      <stop stop-color="white"/><stop offset="1" stop-color="#ceeaff"/>
     </linearGradient>
   </defs>
-  <g stroke-linejoin="round" stroke-linecap="round">
-    <path d="M73 52c20 0 4 27 16 27 6 0 7-5 7-10V42L83 28" fill="none" stroke="#fff8ed" stroke-width="13"/>
-    <path d="M73 52c20 0 4 27 16 27 6 0 7-5 7-10V42L83 28" fill="none" stroke="#14294d" stroke-width="7.5"/>
-    <path d="m92 36 6 7v9h-4q-5 0-5-6v-7Z" stroke="#14294d" stroke-width="4" fill="#ffac39"/>
-    <path d="M9 92h68m-64-3V42L17 9q1-4 6 0l11 9q9-3 18 0l12-9q5-4 6 1l4 32v47" fill="#fff8ed" stroke="#fff8ed" stroke-width="16"/>
-    <path d="M12 92V40h62v52Z" fill="url(#pump)" stroke="#14294d" stroke-width="5"/>
-    <path d="M9 92h68" stroke="#14294d" stroke-width="9"/>
-    <path d="M19 61h48" stroke="#89bcff" stroke-width="3"/>
-    <path d="M43 64c-3 4-9 10-9 14a9 9 0 0 0 18 0c0-4-6-10-9-14" fill="#fff5d7" transform="translate(5.2 8) scale(.88)"/>
-    <path d="M19 54q-13-5-7-21l4-22q1-6 6-3l13 10q8-2 16 0L64 8q5-3 6 3l4 22q6 16-7 21-8 4-24 4t-24-4" fill="url(#fur)" stroke="#14294d" stroke-width="5"/>
-    <path d="m20 29 2-13 9 7zm46 0-2-13-9 7z" fill="#a7442b"/>
-    <path d="M13 40q9-1 17 5 13-15 26 0 8-6 17-5-1 16-30 16T13 40" fill="#fff7e3"/>
-    <path d="M28 35v2m30-2v2" stroke="#14294d" stroke-width="6.5"/>
-    <path d="m28 28 4-1m26 1-4-1" stroke="#fff5ce" stroke-width="3.5"/>
-    <path d="M39 39q-2 0-1 3l3 3q2 2 4 0l3-3q1-3-1-3Z" fill="#14294d"/>
-    <path d="M36 47q3 5 7-2 4 7 7 2" stroke="#14294d" stroke-width="3" fill="none"/>
-  </g>
+  <path d="M32 2C27 2 8 26 8 39a24 24 0 0 0 48 0C56 26 37 2 32 2Z" fill="url(#glass)"/>
+  <path d="M32 63a24 24 0 0 0 24-24c0-5-3-12-7-18 3 17-32 14-29 39 4 2 7 3 12 3Z" fill="url(#bend)"/>
+  <path d="M34 18c20 21-24 18-15 41a24 24 0 0 0 15 4C17 45 60 44 34 18Z" fill="url(#lane)"/>
+  <path fill="#2172dd" d="M37.7 27q1 1.5.45 4l-1 .15q.79-2.42.55-4.15ZM34.7 35.8l-2.3 3.1 1.55.4 2-3.2ZM28 43.2l2 1.15q-1.55 2.15-2 4.53l-2.8-.91q.69-2.65 2.8-4.77ZM24.4 53.2l3.25.62q.11 3.35 2.21 7.51l-4.95-1.01q-1.11-3.82-.51-7.12Z"/>
+  <path d="M14 40c-1-10 5-19 16-30-7 11-10 13-16 30Z" fill="#fff" opacity=".37"/>
 </svg>

@@ -13,14 +13,14 @@
 <meta property="og:title" content="油價預測｜下週油價漲跌、今日中油與台塑汽柴油牌價">
 <meta property="og:description" content="2026/12/21 起，中油公告 95 無鉛每公升 32.7 元，與前期持平。查 92、95、98 無鉛與柴油價格，試算加油費用、比較歷次預測與實際公告，找附近加油站。">
 <meta property="og:url" content="https://oil-price.sectools.tw/">
-<meta property="og:image" content="https://oil-price.sectools.tw/og.png?v=shiba">
+<meta property="og:image" content="https://oil-price.sectools.tw/og.png?v=studio">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="台灣油價預測與加油站查詢">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="油價預測｜下週油價漲跌、今日中油與台塑汽柴油牌價">
 <meta name="twitter:description" content="2026/12/21 起，中油公告 95 無鉛每公升 32.7 元，與前期持平。查 92、95、98 無鉛與柴油價格，試算加油費用、比較歷次預測與實際公告，找附近加油站。">
-<meta name="twitter:image" content="https://oil-price.sectools.tw/og.png?v=shiba">
+<meta name="twitter:image" content="https://oil-price.sectools.tw/og.png?v=studio">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -65,109 +65,21 @@
 <meta name="oil-line" content="">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="oil-price-predictor">
-<link rel="icon" href="assets/icon.svg?v=shiba" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/icon-192.png?v=shiba">
-<link rel="manifest" href="site.webmanifest?v=shiba">
-<meta name="theme-color" content="#142c52">
+<link rel="icon" href="assets/icon.svg?v=studio" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png?v=studio">
+<link rel="manifest" href="site.webmanifest?v=studio">
+<meta name="theme-color" content="#f5f5f7">
 
-<style>
-  :root, :root[data-theme="dark"]{
-    --bg:#0e1421; --glow:#1a2b45; --card:#161f30; --card2:#1d283b; --line:#2a3750;
-    --ink:#eef3fb; --sub:#93a2bd; --brand:#4da3ff; --grid:rgba(120,141,176,.18); --tick:#7e8db0;
-    --heroA:#16233c; --heroB:#131b2c; --heroBorder:#2b3a58;
-    --up:#ff6b6b; --down:#71c0ff;
-    --g92:#38bdf8; --g95:#91a8ff; --g98:#f59e0b; --gd:#a78bfa;
-    --shadow:0 1px 0 rgba(255,255,255,.03);
-  }
-  :root[data-theme="light"]{
-    --bg:#f4f7fb; --glow:#e6efff; --card:#ffffff; --card2:#f1f5fb; --line:#e0e7f1;
-    --ink:#182338; --sub:#5c6b86; --brand:#1663c8; --grid:rgba(92,107,134,.16); --tick:#6b7a96;
-    --heroA:#eaf3ff; --heroB:#f6faff; --heroBorder:#cfe0f7;
-    --up:#b42632; --down:#1852aa;
-    --g92:#157ab5; --g95:#304ebe; --g98:#ad6200; --gd:#7c5cf0;
-    --shadow:0 1px 2px rgba(20,40,80,.05);
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0}
-  body{background:radial-gradient(1200px 600px at 72% -12%,var(--glow) 0,transparent 60%),var(--bg);
-    color:var(--ink);font-family:"Segoe UI","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.6;
-    transition:background .25s,color .25s;min-height:100vh}
-  .wrap{max-width:960px;margin:0 auto;padding:20px 18px 64px}
-  .btn{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);
-    border-radius:999px;padding:7px 12px;font-size:13px;display:inline-flex;align-items:center;gap:6px;
-    text-decoration:none;transition:border-color .2s,transform .05s;white-space:nowrap}
-  .btn:hover{border-color:var(--brand)}
-  .btn:active{transform:translateY(1px)}
-  .btn svg{width:16px;height:16px;display:block}
-  .btn.line{background:#244176;color:#fff;border-color:#244176}
-  .btn.fb{background:#1877f2;color:#fff;border-color:#1877f2}
-  .btn.x{background:#111;color:#fff;border-color:#111}
-  :root[data-theme="light"] .btn.x{background:#000}
-  header h1{font-size:26px;margin:0 0 4px;letter-spacing:.5px}
-  .grid{display:grid;gap:16px}
-  .cols-2{grid-template-columns:1fr 1fr}
-  .cols-4{grid-template-columns:repeat(4,1fr)}
-  @media(max-width:720px){.cols-2{grid-template-columns:minmax(0,1fr)}.cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}canvas{max-width:100%}}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow)}
-  .card h2{font-size:15px;color:var(--sub);margin:0 0 12px;font-weight:600;letter-spacing:.3px}
-  .muted{color:var(--sub);font-size:13.5px}
-  .fuels{gap:10px;margin:14px 0}
-  .fuel{font:inherit;cursor:pointer;text-align:left;color:var(--ink);padding:14px 18px}
-  .price{display:block;font-size:32px;font-weight:800;line-height:1.3;font-variant-numeric:tabular-nums}
-  .calc{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-  .calc{padding-top:14px;border-top:1px solid var(--line)}
-  .calc input{font:inherit;width:88px;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:8px;border-radius:10px;text-align:center}
-  .calc strong{font-size:24px}
-  .calc .tg{min-height:42px}
-  .card{min-width:0}
-  @media(max-width:600px){
-    .wrap{padding:14px 12px 40px}
-    .card{padding:14px}
-    .fuel{padding:10px 12px}
-    .btn{padding:7px 9px}
-    .calc{gap:8px}
-    .calc input{width:70px}
-    .calc output{order:1;font-size:14px}
-    .calc strong{font-size:20px}
-    .calc [role=group]{order:2;display:flex;gap:6px;width:100%}
-    .calc .tg{flex:1;padding:4px}
-    .fuels{margin:8px 0 12px}
-    .price{font-size:28px}
-  }
-  .chartbox{position:relative;height:340px}
-  .minibox{position:relative;height:230px}
-  .toggles{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-  .tg{cursor:pointer;user-select:none;font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--sub)}
-  .tg.on{color:var(--ink);border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
-  .kv{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}
-  .kv:last-child{border-bottom:0}
-  .kv span:first-child{color:var(--sub)}
-  .note{font-size:12.8px;color:var(--sub);line-height:1.7}
-  a{color:var(--brand);text-decoration:none}
-  .foot{margin-top:26px;font-size:12px;color:var(--sub);text-align:center;line-height:1.8}
-  .disc{background:color-mix(in srgb,#ffb400 8%,transparent);border:1px solid color-mix(in srgb,#ffb400 28%,transparent);border-radius:12px;padding:12px 16px;font-size:12.8px;color:#c98a12}
-  :root[data-theme="dark"] .disc{color:#e7c987}
-  .faq details{border-bottom:1px solid var(--line);padding:10px 0}
-  .faq summary{cursor:pointer;font-weight:600;font-size:14.5px;list-style:none}
-  .faq summary::-webkit-details-marker{display:none}
-  .faq summary::before{content:"＋";color:var(--brand);margin-right:8px}
-  .faq details[open] summary::before{content:"－"}
-  .faq p{margin:8px 0 2px;color:var(--sub);font-size:13.5px}
-  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);opacity:0;
-    background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;
-    transition:.25s;pointer-events:none;z-index:9}
-  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-</style>
 <link rel="stylesheet" href="assets/tools.css?v=5d8d39e692">
-<link rel="stylesheet" href="assets/coast.css?v=605780142e">
-<link rel="stylesheet" href="assets/reading.css">
+<link rel="stylesheet" href="assets/coast.css?v=d60af3d3bf">
+<link rel="stylesheet" href="assets/reading.css?v=studio">
 </head>
 <body>
 <div class="wrap">
 
   <!-- BEGIN masthead -->
   <header class="topbar">
-    <h1 class="brand"><a class="wordmark" href="/"><img src="/assets/icon.svg?v=shiba" width="48" height="48" alt=""><span>台灣油價<b>預測</b></span></a></h1>
+    <h1 class="brand"><a class="wordmark" href="/"><img src="/assets/icon.svg?v=studio" width="34" height="34" alt=""><span>台灣油價預測</span></a></h1>
     <nav class="jump" aria-label="主要導覽">
       <a href="#prices">今日油價</a><a href="#prediction">下週油價預測</a><a href="#history">歷史走勢</a><a href="/accuracy/">預測紀錄</a>
     </nav>
@@ -180,8 +92,402 @@
     </div>
   </header>
   <!-- END masthead -->
-  <section class="road">
+  <div class="road">
     <header class="coast">
+      <div class="lead">
+        <!-- BEGIN lead -->
+        <a id="newsTag" href="https://www.cpc.com.tw/News_Content/26/54779" target="_blank" rel="noopener">中油已公告 · 12/21 生效</a>
+        <h2 id="headline">下週油價<em>持平</em></h2>
+        <p id="difference" aria-live="polite">中油公告 95 無鉛每公升 32.7 元。</p>
+        <!-- END lead -->
+        <div class="heroActions">
+          <button class="finder" data-tool="stations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>找附近加油站</button>
+          <button data-tool="poster"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9.5" r="1.6"/><path d="m4 18 6-5 3 2 4-4 4 4"/></svg>分享油價圖</button>
+        </div>
+      </div>
+      <div class="studio" aria-hidden="true">
+        <img id="coupe" src="assets/silver-coupe.webp" width="1983" height="793" alt="" fetchpriority="high">
+      </div>
+    </header>
+  </div>
+  <main>
+  <div id="status" role="status" class="disc" hidden></div>
+  <div class="dashboard" id="prices">
+    <section class="card board" aria-label="油價查詢">
+      <div class="sectionTitle">
+        <div class="boardHeading">
+          <h2 id="priceHeading">今日油價</h2>
+          <div class="meta"><span id="curDate">2026/12/14</span> 起 · 元／公升</div>
+        </div>
+        <div class="switch" id="suppliers" role="group" aria-label="供油商">
+          <button data-supplier="A" aria-pressed="true">中油</button>
+          <button data-supplier="B" aria-pressed="false" disabled>台塑</button>
+        </div>
+      </div>
+    <div class="grid cols-4 fuels" role="group" aria-label="油品">
+      <button class="card fuel" data-fuel="A92" aria-pressed="false"><span class="grade">92 無鉛</span><span class="price"><span id="c92">31.2</span></span><span class="muted change"></span></button>
+      <button class="card fuel" data-fuel="A95" aria-pressed="true"><span class="grade">95 無鉛</span><span class="price"><span id="c95">32.7</span></span><span class="muted change"></span></button>
+      <button class="card fuel" data-fuel="A98" aria-pressed="false"><span class="grade">98 無鉛</span><span class="price"><span id="c98">34.7</span></span><span class="muted change"></span></button>
+      <button class="card fuel" data-fuel="Ad" aria-pressed="false"><span class="grade">超級柴油</span><span class="price"><span id="cd">29.9</span></span><span class="muted change"></span></button>
+    </div>
+      <div class="calc">
+        <div class="switch" role="group" aria-label="試算方式">
+          <button id="byLiters" aria-pressed="true">按公升</button>
+          <button id="byCash" aria-pressed="false">按金額</button>
+        </div>
+        <label class="volume"><input id="liters" type="number" aria-label="加油公升數" inputmode="decimal" min="0.01" max="9999" step="0.01" value="40"><input id="cash" type="number" aria-label="加油金額" min="1" max="99999" step="1" value="500" inputmode="numeric" hidden><span id="unit">公升</span></label>
+        <div class="quick" role="group" aria-label="常用加油量">
+          <button class="tg" data-liters="5" data-cash="100">5 L</button>
+          <button class="tg" data-liters="25" data-cash="300">25 L</button>
+          <button class="tg" data-liters="40" data-cash="500">40 L</button>
+          <button class="tg" data-liters="50" data-cash="1000">50 L</button>
+        </div>
+      </div>
+      <noscript>請開啟 JavaScript 使用試算和地圖。</noscript>
+    </section>
+    <section class="card receipt" aria-label="加油費用試算">
+      <div class="sectionTitle">
+        <h2>油費試算</h2>
+        <span id="billLabel"></span>
+      </div>
+      <output id="cost" for="liters cash" aria-live="polite"></output>
+      <p id="formula"></p>
+      <p id="compare"></p>
+      <div class="billLinks"><button data-tool="journal" id="recordThis">記下這筆</button><button data-tool="detour">算繞路成本</button></div>
+    </section>
+  </div>
+    <nav aria-label="車主工具" class="shortcuts">
+      <button data-tool="stations">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 8 3 5-2v14l-5 2-8-3-5 2V7zM8 15v4m8-7v10"/><path d="M13 6c0 3-4.5 7.2-4.5 7.2S4 9 4 6a4.5 4.5 0 1 1 9 0Z" fill="var(--card)"/><circle cx="8.5" cy="6" r="1" fill="currentColor"/></svg>
+        <span>加油站地圖<small>洗車、咖啡與自助</small></span>
+      </button>
+      <button data-tool="deals">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v4a3 3 0 0 0 0 6v4H3v-4a3 3 0 0 0 0-6Z"/><path d="m9 15 6-6m-6 0h.1m5.9 6h.1" stroke-width="2.1"/></svg>
+        <span>加油優惠<small>自助與刷卡</small></span>
+      </button>
+      <button data-tool="journal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="15" height="18" rx="3"/><path d="M10 8h6m-6 4h5m-12-5h4m-4 5h4m-4 5h4"/></svg>
+        <span>加油紀錄<small>實測油耗與花費</small></span>
+      </button>
+      <button data-tool="garage">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 13.5 3.5 11l2-5a2 2 0 0 1 2-1h9a2 2 0 0 1 2 1l2 5 1.5 2.5V19a1 1 0 0 1-1 1h-2q-1 0-1-1v-1H6v1q0 1-1 1H3a1 1 0 0 1-1-1Zm1.5-3h17M6 14h2m8 0h2"/></svg>
+        <span>車款油耗<small>汽機車月油費</small></span>
+      </button>
+      <button data-tool="remind">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 10a6.5 6.5 0 1 1 13 0c0 5 2.5 5 2.5 7H3c0-2 2.5-2 2.5-7ZM9.5 20q2.5 3 5 0M12 3.5V2"/></svg>
+        <span>油價提醒<small>每週行事曆</small></span>
+      </button>
+    </nav>
+  <!-- BEGIN forecast -->
+  <section class="card weekly" id="prediction">
+  <div><h2>下週油價預測與中油公告</h2>
+  <p><strong>2026/12/21 起，中油公告 95 無鉛每公升 32.7 元，與前期持平。</strong>加 5 公升仍是 163.5 元，40 公升約 1,308 元。</p>
+  <p class="meta"><time datetime="2026-12-14">2026/12/14</time> 本站原預測 95 無鉛每公升 32.0 元。<time datetime="2026-12-19">2026/12/19</time> <a href="https://www.cpc.com.tw/News_Content/26/54779">中油公告</a>每公升 32.7 元，與原預測相差 0.7 元。</p>
+  <p class="resourceLinks"><a href="/method/">預測方法</a> <a href="/accuracy/">預測準確度</a> <a href="https://www2.moeaea.gov.tw/oil111/Gasoline/RetailPrice">能源署牌價</a></p></div>
+  <div class="priceScroll" tabindex="0" role="region" aria-label="2026/12/14 起參考牌價與下一期中油價格（元／公升）"><table class="priceTable">
+  <caption>2026/12/14 起參考牌價與下一期中油價格（元／公升）</caption>
+  <thead><tr><th scope="col">油品</th><th scope="col">中油</th><th scope="col">台塑</th><th scope="col">12/21 公告</th></tr></thead>
+  <tbody>
+  <tr><th scope="row">92 無鉛</th><td>31.2</td><td>31.2</td><td>31.2</td></tr>
+  <tr><th scope="row">95 無鉛</th><td>32.7</td><td>32.7</td><td>32.7</td></tr>
+  <tr><th scope="row">98 無鉛</th><td>34.7</td><td>34.7</td><td>34.7</td></tr>
+  <tr><th scope="row">超級柴油</th><td>29.9</td><td>29.7</td><td>29.9</td></tr>
+  </tbody></table></div>
+  </section>
+  <!-- END forecast -->
+  <section class="card history" id="history">
+    <div class="sectionTitle"><h2 id="chartTitle">中油歷史油價</h2>
+      <div class="switch" id="periods" role="group" aria-label="時間範圍">
+        <button data-months="3">3 個月</button><button data-months="12" aria-pressed="true">1 年</button>
+        <button data-months="60">5 年</button><button data-months="0">全部</button>
+      </div>
+    </div>
+    <div class="toggles" id="toggles">
+      <button class="tg on" data-k="p95">95 無鉛</button>
+      <button class="tg" data-k="p92">92 無鉛</button>
+      <button class="tg" data-k="p98">98 無鉛</button>
+      <button class="tg" data-k="pd">超級柴油</button>
+    </div>
+    <div id="chartSummary" class="meta"></div>
+    <div class="chartbox"><canvas id="histChart" aria-label="歷史油價走勢"></canvas></div>
+    <p class="archiveLink"><a href="/history/">查 2002 年起的中油與台塑歷年油價表</a></p>
+    <div class="historyLinks">
+      <label>查指定日期 <input type="date" id="pastDate" min="2002-06-01"></label>
+      <output id="pastQuote" for="pastDate"></output>
+      <button class="btn" id="downloadPrices">下載歷史牌價 CSV</button>
+    </div>
+  </section>
+
+  <div class="grid cols-2" style="margin-bottom:16px">
+    <div class="card">
+      <h2>近月國際原油價格（美元／桶）</h2>
+      <div class="minibox"><canvas id="crudeChart" aria-label="杜拜及北海布蘭特原油近期行情"></canvas></div>
+      <a href="https://www2.moeaea.gov.tw/oil111/CrudeOil/Price" class="note">能源署國際原油價格</a>
+    </div>
+    <!-- BEGIN math -->
+    <section class="card"><h2>95 無鉛油價預測怎麼算？</h2>
+    <div class="kv"><span>最近 7 筆原油均價（7D3B）</span><b>87.14 美元／桶</b></div>
+    <div class="kv"><span>前 7 筆原油均價（7D3B）</span><b>91.01 美元／桶</b></div>
+    <div class="kv"><span>均價變動</span><b>-3.87 美元／桶</b></div>
+    <div class="kv"><span>參考匯率</span><b>32.954 元／美元</b></div>
+    <div class="kv"><span>換算每公升成本變動</span><b>-0.802 元</b></div>
+    <div class="kv"><span>汽油調整反映比例</span><b>90%</b></div>
+    <div class="kv"><span>四捨五入前的預估變動</span><b>-0.72 元</b></div>
+    <p class="note">
+    <a href="/method/">查看 7D3B 公式、計算範例與限制</a></p></section>
+    <!-- END math -->
+  </div>
+  <!-- BEGIN review -->
+  <section class="card review" id="accuracy">
+  <div class="sectionTitle"><h2>95 無鉛油價預測準確度</h2><a href="/accuracy/">完整紀錄與誤差分析</a></div>
+  <p>已核對 24 期，漲跌方向命中 3 期（13%），每公升平均絕對誤差 1.06 元。同期實際持平 22 期。</p>
+  <details><summary>查看最近 8 期預測紀錄</summary><div class="priceScroll" tabindex="0" role="region" aria-label="中油 95 無鉛預測與實際牌價（元／公升）"><table class="priceTable" id="acc_table">
+  <caption>中油 95 無鉛預測與實際牌價（元／公升）</caption>
+  <thead><tr><th scope="col">生效日</th><th scope="col">前期</th><th scope="col">預測</th><th scope="col">實際</th><th scope="col">誤差</th><th scope="col">方向</th></tr></thead>
+  <tbody>
+  <tr><th scope="row"><time datetime="2026-12-21">2026/12/21</time></th><td>32.7</td><td>32.0</td><td>32.7</td><td>0.7</td><td>未中</td></tr>
+  <tr><th scope="row"><time datetime="2026-12-14">2026/12/14</time></th><td>32.7</td><td>33.1</td><td>32.7</td><td>0.4</td><td>未中</td></tr>
+  <tr><th scope="row"><time datetime="2026-12-07">2026/12/07</time></th><td>32.7</td><td>32.5</td><td>32.7</td><td>0.2</td><td>未中</td></tr>
+  <tr><th scope="row"><time datetime="2026-11-30">2026/11/30</time></th><td>32.7</td><td>31.7</td><td>32.7</td><td>1.0</td><td>未中</td></tr>
+  <tr><th scope="row"><time datetime="2026-11-23">2026/11/23</time></th><td>32.7</td><td>29.0</td><td>32.7</td><td>3.7</td><td>未中</td></tr>
+  <tr><th scope="row"><time datetime="2026-11-16">2026/11/16</time></th><td>32.7</td><td>30.3</td><td>32.7</td><td>2.4</td><td>未中</td></tr>
+  <tr><th scope="row"><time datetime="2026-11-09">2026/11/09</time></th><td>32.7</td><td>33.6</td><td>32.7</td><td>0.9</td><td>未中</td></tr>
+  <tr><th scope="row"><time datetime="2026-11-02">2026/11/02</time></th><td>32.7</td><td>32.8</td><td>32.7</td><td>0.1</td><td>未中</td></tr>
+  </tbody></table></div></details></section>
+  <!-- END review -->
+  <!-- BEGIN answers -->
+  <section class="card faq" style="margin-bottom:16px">
+  <h2>油價預測常見問題</h2>
+  <details open><summary>下週油價會漲還是跌？</summary><p>2026/12/21 起，中油公告 95 無鉛每公升 32.7 元，與前期持平。加 5 公升仍是 163.5 元，40 公升約 1,308 元。</p></details>
+  <details><summary>中油油價何時公告、何時生效？</summary><p>中油通常在週末公布下週價格，週一凌晨生效。本站週末核對新聞稿的生效日與四種油價，確認後才會標示「中油已公告」。</p></details>
+  <details><summary>台塑和中油每公升差多少？</summary><p>2026/12/14 起，95 系列同為每公升 32.7 元。超級柴油中油 29.9 元、台塑 29.7 元，加 40 公升相差 8 元。實際售價以站點為準。</p></details>
+  <details><summary>為什麼油價預測和公告不同？</summary><p>本站依原油和匯率試算，未完整計入平穩措施、亞鄰最低價及稅費。已核對的 24 期中，95 無鉛每公升平均絕對誤差為 1.06 元。<a href="/accuracy/">逐期查看預測與實際價格</a>。</p></details>
+  </section>
+  <!-- END answers -->
+
+  <div class="sharebar" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 2px 20px">
+    <span class="muted" style="margin-right:2px">分享油價</span>
+    <button class="btn" data-tool="poster">產生油價圖</button>
+    <button class="btn" onclick="share('line')" aria-label="分享到 LINE">LINE</button>
+    <button class="btn" onclick="share('fb')" aria-label="分享到 Facebook">Facebook</button>
+    <button class="btn" onclick="share('x')" aria-label="分享到 X">X</button>
+    <button class="btn" onclick="copyLink()" aria-label="複製連結">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      複製連結
+    </button>
+  </div>
+
+  <div class="disc" id="disc"><strong>預測限制</strong>　本站依國際原油與匯率試算，未完整納入平穩措施、亞鄰最低價與稅費調整，實際價格請以各站公告為準。</div>
+
+  </main>
+  <div class="foot">
+    <div id="analytics" hidden><label><input type="checkbox" id="acceptStats">允許 Google Analytics 使用 Cookie 統計瀏覽和工具使用情況</label></div>
+    牌價取自<a href="https://www2.moeaea.gov.tw/oil111/Gasoline/RetailPrice">能源署油價資訊管理與分析系統</a>及<a href="https://www.cpc.com.tw/News2/26">中油新聞稿</a> · 原油行情由路透社提供 · 匯率取自中央銀行<br>
+    <a href="/method/">預測方法與資料來源</a> · <a href="/accuracy/">油價預測準確度</a> · <a href="/history/">歷史油價查詢</a><br>
+    <a href="https://sectools.tw/tools?utm_source=oil-price&amp;utm_medium=referral&amp;utm_campaign=crosslink" target="_blank" rel="noopener">更多免費工具 · SecTools.tw</a>
+    · <a href="https://github.com/stwater20/oil-price-predictor" target="_blank" rel="noopener">GitHub 原始碼</a>
+  </div>
+</div>
+
+<div class="toast" id="toast">已複製連結</div>
+
+<script>
+const SNAPSHOT=/*quote*/{"current":{"date":"2026/12/14","A92":31.2,"A95":32.7,"A98":34.7,"Ad":29.9,"B92":31.2,"B95":32.7,"B98":34.7,"Bd":29.7},"release":{"date":"2026/12/21","published":"2026-12-19","url":"https://www.cpc.com.tw/News_Content/26/54779","A92":31.2,"A95":32.7,"A98":34.7,"Ad":29.9},"pred":{"predDate":"2026/12/21","predictedA95":32}}/*endquote*/;
+</script>
+<script defer src="assets/fuel-math.js?v=a6109ef4ba"></script>
+<script defer src="assets/reading.js?v=studio"></script>
+<script defer src="assets/board.js?v=bb70858afe"></script>
+<dialog id="stations" aria-label="加油站地圖">
+  <div class="mapGrid">
+    <div class="bar">
+      <strong>找加油站</strong>
+      <button id="locate" class="action">定位</button>
+      <button id="expand">放大</button>
+      <button class="close">關閉</button>
+    </div>
+    <div class="search">
+      <select id="brand" aria-label="加油站品牌或供油體系">
+        <option value="all">全部品牌</option><option value="cpc">中油體系</option>
+        <option value="fp">台塑體系</option><option value="npc">全國</option>
+        <option value="taiya">台亞</option><option value="ftc">福懋</option>
+      </select>
+      <input type="search" id="query" aria-label="站名、地址或地區" placeholder="站名、路名、地區" autocomplete="off"><button id="viewList">看列表</button></div>
+    <div id="filters" class="chips" role="group" aria-label="服務條件，可複選">
+      <button data-filter="all" aria-pressed="true">全部</button>
+      <button data-filter="open">營業中</button><button data-filter="grade" id="gradeFilter">95 無鉛</button>
+      <button data-filter="coffee">咖啡</button><button data-filter="wash">洗車</button>
+      <button data-filter="self">汽油自助</button><button data-filter="day">24 小時</button>
+      <button data-filter="direct">中油直營</button><button data-filter="saved">★ 收藏</button>
+      <button data-filter="dieselSelf">柴油自助</button><button data-filter="premium">98 無鉛</button>
+    </div>
+    <div id="mapPane">
+      <div id="stationMap"></div>
+      <button id="area">搜尋這一帶</button>
+      <div id="mapNote" role="status"></div>
+      <div id="results" hidden></div>
+    </div>
+    <div id="detail" aria-live="polite">載入站點中…</div>
+    <div class="credit"><span id="stamp"></span><a href="https://data.gov.tw/dataset/6065" target="_blank" rel="noopener">中油</a>、<a href="https://www2.moeaea.gov.tw/oil111/Dealer/GasStations" target="_blank" rel="noopener">能源署</a>與各品牌。營業中依表定時間篩選。點圖可設定起點，瀏覽範圍會傳至 OpenStreetMap。<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div>
+  </div>
+</dialog>
+<dialog id="garage" class="sheet" aria-label="車款油耗與月油費">
+  <div class="bar"><strong>車款油耗與月油費</strong><button class="close">關閉</button></div>
+  <div class="sheetContent">
+    <div class="chips" id="types"><button aria-pressed="true">汽車</button><button aria-pressed="false">機車</button></div>
+    <input type="search" id="model" placeholder="輸入車款，如 Corolla、勁戰、DRG" aria-label="搜尋車款">
+    <div id="models"></div>
+    <div class="muted" id="carInfo"></div>
+    <div class="fields">
+      <label>每月公里<input id="km" type="number" min="1" max="99999" value="1000" inputmode="numeric"></label>
+      <label>公里／公升<input id="eff" type="number" min="0.1" max="200" step="any" value="15" inputmode="decimal"></label>
+      <label>試算油品<select id="grade"><option value="c92">92 無鉛</option><option value="c95" selected>95 無鉛</option><option value="c98">98 無鉛</option><option value="cd">柴油</option></select></label>
+    </div>
+    <output id="budget"></output>
+    <p class="note">可直接填入自己的油耗。油品請依原廠建議選擇。月費只計燃油，不含充電成本。</p>
+    <p class="note">資料取自<a href="https://data.gov.tw/dataset/6032" target="_blank" rel="noopener">能源署車型耗能證明</a>，收錄部分 2022 年起核發的車型，日期為核發日。實驗室油耗可能與實際路況不同。</p>
+  </div>
+</dialog>
+<dialog id="deals" class="sheet" aria-label="加油優惠">
+  <div class="bar"><strong>加油優惠怎麼選？</strong><button class="close">關閉</button></div>
+  <div class="sheetContent">
+    <div id="dealBrands" class="chips" role="group" aria-label="優惠品牌">
+      <button data-deal="all" aria-pressed="true">全部</button>
+      <button data-deal="cpc">中油</button>
+      <button data-deal="fp">台塑</button>
+      <button data-deal="npc">全國</button>
+      <button data-deal="taiya">台亞</button>
+      <button data-deal="ftc">福懋</button>
+    </div>
+    <p class="note" id="dealIntro">依首頁加油量分別試算，不合併折扣。台塑體系各品牌方案不同，請確認適用站和付款方式。</p>
+    <section class="offer" data-brands="npc" data-start="2026-07-01" data-end="2026-12-31">
+      <a href="https://www.npcgas.com.tw/NewsDetail/a830bcf4b9a1c401" target="_blank" rel="noopener">全國加油站 · 週三爽加油</a>
+      <h3>週三汽油滿 25 公升折 15 元</h3>
+      <p>至 2026/12/31，單筆滿額、折扣後須超過 16 元。簽約、現銷、油券及零元發票不適用。一般機器洗車站另送 7 天內限原站使用的機洗券，不含手工、水刀或 360 度洗車。</p>
+      <p class="estimate" data-estimate="wed"></p>
+      <button class="action" data-brand="npc" data-find="wash">找全國洗車站</button>
+      <button data-brand="npc">找全國加油站</button>
+    </section>
+    <section class="offer" data-brands="fp taiya ftc" data-start="2026-07-01" data-end="2026-12-31">
+      <a href="https://www.esunbank.com/zh-tw/personal/credit-card/discount/shopinfo?sno=7013" target="_blank" rel="noopener">台塑石油 APP · 台亞、福懋</a>
+      <h3>週三用券加汽油滿 25 公升折 15 元</h3>
+      <p>至 2026/12/31。限參與活動的台亞、福懋站，結帳前出示 APP 內的週三加油券，單筆計算。選擇 OPENPOINT 回饋時不適用。</p>
+      <p class="estimate" data-estimate="wed"></p>
+      <button class="action" data-brand="taiya">找台亞</button>
+      <button class="action" data-brand="ftc">找福懋</button>
+    </section>
+    <section class="offer" data-brands="fp taiya ftc" data-start="2026-07-01" data-end="2026-12-31">
+      <a href="https://www.esunbank.com/zh-tw/personal/credit-card/discount/shopinfo?sno=7013" target="_blank" rel="noopener">台亞、福懋 · 玉山信用卡</a>
+      <h3>汽油自助每公升折 1 元，人工折 0.7 元</h3>
+      <p>至 2026/12/31，單車滿 1 公升。使用實體信用卡、綁卡台塑石油 PAY 或指定手機錢包。簽帳金融卡、LINE Pay 等第三方支付不適用。台塑石油 PAY 自助加油時請確認機台已選降價。</p>
+      <p class="estimate" data-estimate="card"></p>
+      <button class="action" data-brand="taiya" data-find="self">台亞自助</button>
+      <button class="action" data-brand="ftc" data-find="self">福懋自助</button>
+    </section>
+    <section class="offer" data-brands="fp">
+      <a href="https://www.fpcc.com.tw/tw/events/stations" target="_blank" rel="noopener">台塑石油 · 指定站查詢</a>
+      <h3>先確認站點支援台塑石油 APP</h3>
+      <p>指定站可用會員條碼或台塑石油 PAY 累積 F 幣。供油商相同不代表各站都能使用同一張券，請以台塑官方查詢結果為準。</p>
+      <button class="action" data-brand="fp">找台塑體系站點</button>
+    </section>
+    <section class="offer" data-brands="npc">
+      <a href="https://www.npcgas.com.tw/App/Faq/FaqMemberInfo" target="_blank" rel="noopener">全國加油站 · APP 會員</a>
+      <h3>付款前選擇行動券</h3>
+      <p>使用大利 PAY 時，加油前先在 APP 套用優惠券。加油幣可在點數商城或換禮中心使用。<a href="https://www.npcgas.com.tw/News/Member" target="_blank" rel="noopener">當期活動</a></p>
+      <button class="action" data-brand="npc">找全國加油站</button>
+    </section>
+    <section class="offer" data-brands="taiya">
+      <a href="https://www.formosaoil.com.tw/j2tk/cus/j2tks/tk_03.jsp" target="_blank" rel="noopener">台亞 · TK 會員</a>
+      <h3>持會員卡洗車享會員價</h3>
+      <p>洗車價格與服務時段請洽各站。<a href="https://www.formosaoil.com.tw/j2tk/cus/prom/Cc1p01.do" target="_blank" rel="noopener">台亞當期活動</a></p>
+      <button class="action" data-brand="taiya" data-find="wash">找台亞洗車站</button>
+    </section>
+    <section class="offer" data-brands="ftc">
+      <a href="https://www.ftc.com.tw/oil/promotion.php" target="_blank" rel="noopener">福懋 · 當期促銷</a>
+      <p>查詢福懋最新支付活動與適用站，或在地圖篩選有洗車服務的站點。</p>
+      <button class="action" data-brand="ftc" data-find="wash">找福懋洗車站</button>
+    </section>
+    <div class="offer" data-brands="cpc"><a href="https://vipmbr.cpc.com.tw/vipjieli/" target="_blank" rel="noopener">中油會員捷利卡</a>
+      <h3>自助加油每公升折 0.8 元</h3>
+      <p class="estimate" data-estimate="cpc"></p><button class="action" data-brand="cpc" data-find="self">找汽油自助站</button>
+    </div>
+    <div class="offer" data-brands="cpc"><a href="https://www.cpc.com.tw/CP/834" target="_blank" rel="noopener">中油會員點數</a>
+      <h3>洗車、快保或複合商店消費</h3>
+      <p>每 100 點可折 1 元，加油則每 5,000 點折 25 元。自助加油不適用會員點數折抵。</p><button class="action" data-brand="cpc" data-find="wash">找洗車站</button>
+    </div>
+    <div class="offer" data-brands="cpc" data-start="2026-12-01" data-end="2026-12-31">
+      <h3>信用卡比較 · 2026 年 12 月</h3>
+      <a href="https://www.esunbank.com/zh-tw/personal/credit-card/discount/shopInfo?sno=7032" target="_blank" rel="noopener">玉山信用卡</a>
+      <p>中油直營站當月加油累計滿 3,000 元且成功登錄，享 3% 玉山 e point，每戶上限 100 點。12/23 中午起至 12/31 登錄，限 2 萬名。</p>
+      <a href="https://www.ctbcbank.com/content/dam/minisite/long/creditcard/CPC/index.html" target="_blank" rel="noopener">中信中油聯名卡</a>
+      <p>至 12/31，綁定中油 Pay 使用聯名卡儲值或加油，依卡別最高享 3 倍中信紅利。線上儲值優惠限行動捷利卡。</p>
+      <button class="action" data-brand="cpc" data-find="direct">找直營站</button>
+    </div>
+    <p class="note">2026/12/19 整理。各方案適用站點、名額與支付限制不同，請點選官方連結確認，試算不合併優惠。</p>
+  </div>
+</dialog>
+<dialog id="detour" class="sheet" aria-label="繞路加油試算">
+  <div class="bar"><strong>多跑一趟，划算嗎？</strong><button class="close">關閉</button></div>
+  <div class="sheetContent">
+    <div class="miniBill" aria-live="polite">
+      <span id="routeGrade"></span><strong id="net"></strong>
+      <span id="breakEven"></span>
+    </div>
+    <div class="pair">
+      <label>加油量（公升）<input id="fillVolume" required type="number" inputmode="decimal" min="0.01" max="9999" step="any"></label>
+      <label>每公升便宜（元）<input id="discount" required type="number" value="0.8" min="0" step="0.01" inputmode="decimal"></label>
+      <label>來回多走（公里）<input id="extraKm" required type="number" min="0" max="9999" value="4" step="any" inputmode="decimal"></label>
+      <label>油耗（公里／公升）<input id="routeEff" required type="number" min="0.1" max="200" step="any" inputmode="decimal"></label>
+    </div>
+    <div id="routeCalc" class="note"></div>
+    <div class="pair">
+      <button id="findSelf" class="action">找自助加油站</button>
+      <button id="routeDeals">查看加油優惠</button>
+    </div>
+    <p class="note">預設折扣與繞路距離是試算範例。請填入兩站折扣後的單價差，以及相較原路線多開的來回里程。油耗可從車款試算帶入，僅比較燃油支出。</p>
+  </div>
+</dialog>
+<dialog id="journal" class="sheet" aria-label="加油紀錄">
+  <div class="bar"><strong>加油紀錄</strong><button class="close">關閉</button></div>
+  <div class="sheetContent">
+    <div class="chips" id="vehicles" role="group" aria-label="紀錄車輛">
+      <button data-vehicle="0" aria-pressed="true">我的汽車</button><button data-vehicle="1" aria-pressed="false">我的機車</button>
+    </div>
+    <div class="miniBill" id="stats"></div>
+    <form id="fillForm">
+      <div class="pair">
+        <label>加油日<input required id="logDate" type="date" min="1900-01-01"></label>
+        <label>累計里程（公里）<input required id="logKm" type="number" inputmode="decimal" min="0" max="9999999" step="0.1" placeholder="看儀表板總里程"></label>
+        <label>加油量（公升）<input required id="logVolume" type="number" inputmode="decimal" min="0.01" max="9999" step="0.01"></label>
+        <label>實付金額（元）<input required id="logPaid" type="number" inputmode="decimal" min="0" max="999999" step="0.01"></label>
+      </div>
+      <label class="check"><input id="logFull" type="checkbox" checked>這次有加滿油箱</label>
+      <p class="note" id="logHint"></p>
+      <div class="rowButtons"><button class="action" id="saveFill">儲存紀錄</button><button id="cancelFill" type="button" hidden>取消編輯</button><button type="button" id="exportLog">下載 CSV</button></div>
+    </form>
+    <p id="journalMsg" role="status"></p>
+    <div id="entries"></div>
+    <p class="note">資料只存在此瀏覽器，清除網站資料後會消失，建議定期下載備份。實測油耗以首次至最近一次加滿的里程差計算，包含中間未加滿的油量，不計首次加滿那一筆。</p>
+  </div>
+</dialog>
+<dialog id="poster" class="sheet" aria-label="分享油價圖">
+  <div class="bar"><strong>分享油價圖</strong><button class="close">關閉</button></div>
+  <div class="sheetContent">
+    <div class="switch" role="group" aria-label="分享圖風格" id="posterStyle">
+      <button type="button" aria-pressed="true" data-style="studio">銀色跑車</button>
+      <button type="button" aria-pressed="false" data-style="coast">海岸插畫</button>
+    </div>
+    <img id="preview" alt="本週各油品參考價和調價資訊" hidden>
+    <p id="posterMsg" class="note" role="status"></p>
+    <div class="rowButtons">
+      <a class="action" id="downloadPic" hidden>下載圖片</a>
+      <button id="sharePic" hidden>分享圖片</button>
+      <button type="button" id="copyQuote">複製文字</button>
+    </div>
+  </div>
+</dialog>
+<dialog id="remind" class="sheet" aria-label="油價提醒">
+  <div class="bar"><strong>每週油價提醒</strong><button class="close">關閉</button></div>
+  <div class="sheetContent">
       <svg class="stationScene" aria-hidden="true" viewBox="0 0 1120 268" width="1120" height="268" preserveAspectRatio="xMaxYMax slice" fill="none">
         <defs>
           <radialGradient id="halo"><stop stop-color="#fffada" stop-opacity=".82"/><stop offset="1" stop-color="#ffcf81" stop-opacity="0"/></radialGradient>
@@ -364,434 +670,6 @@
         <path d="M1014 268q49-19 68-11 10-24 38-21v32Z" fill="#162442"/>
         <path d="M1095 268q-21-31-42-25l19 13-29 1 49 11m-3-6q4-32 31-40l-14 22 14-3v27Z" fill="#203762"/>
       </svg>
-      <div class="lead">
-        <!-- BEGIN lead -->
-        <a id="newsTag" href="https://www.cpc.com.tw/News_Content/26/54779" target="_blank" rel="noopener">中油已公告 · 12/21 生效</a>
-        <h2 id="headline">下週油價<em>持平</em></h2>
-        <p id="difference" aria-live="polite">中油公告 95 無鉛每公升 32.7 元。</p>
-        <!-- END lead -->
-        <div class="heroActions">
-          <button class="finder" data-tool="stations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>找附近加油站</button>
-          <button data-tool="poster"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9.5" r="1.6"/><path d="m4 18 6-5 3 2 4-4 4 4"/></svg>分享油價圖</button>
-        </div>
-      </div>
-    </header>
-  </section>
-  <main>
-  <div id="status" role="status" class="disc" hidden></div>
-  <div class="dashboard" id="prices">
-    <section class="card board" aria-label="油價查詢">
-      <div class="sectionTitle">
-        <div class="boardHeading">
-          <h2 id="priceHeading">今日油價</h2>
-          <div class="meta"><span id="curDate">2026/12/14</span> 起 · 元／公升</div>
-        </div>
-        <div class="switch" id="suppliers" role="group" aria-label="供油商">
-          <button data-supplier="A" aria-pressed="true">中油</button>
-          <button data-supplier="B" aria-pressed="false" disabled>台塑</button>
-        </div>
-      </div>
-    <div class="grid cols-4 fuels" role="group" aria-label="油品">
-      <button class="card fuel" data-fuel="A92" aria-pressed="false"><span class="grade">92 無鉛</span><span class="price"><span id="c92">31.2</span></span><span class="muted change"></span></button>
-      <button class="card fuel" data-fuel="A95" aria-pressed="true"><span class="grade">95 無鉛</span><span class="price"><span id="c95">32.7</span></span><span class="muted change"></span></button>
-      <button class="card fuel" data-fuel="A98" aria-pressed="false"><span class="grade">98 無鉛</span><span class="price"><span id="c98">34.7</span></span><span class="muted change"></span></button>
-      <button class="card fuel" data-fuel="Ad" aria-pressed="false"><span class="grade">超級柴油</span><span class="price"><span id="cd">29.9</span></span><span class="muted change"></span></button>
-    </div>
-      <div class="calc">
-        <div class="switch" role="group" aria-label="試算方式">
-          <button id="byLiters" aria-pressed="true">按公升</button>
-          <button id="byCash" aria-pressed="false">按金額</button>
-        </div>
-        <label class="volume"><input id="liters" type="number" aria-label="加油公升數" inputmode="decimal" min="0.01" max="9999" step="0.01" value="40"><input id="cash" type="number" aria-label="加油金額" min="1" max="99999" step="1" value="500" inputmode="numeric" hidden><span id="unit">公升</span></label>
-        <div class="quick" role="group" aria-label="常用加油量">
-          <button class="tg" data-liters="5" data-cash="100">5 L</button>
-          <button class="tg" data-liters="25" data-cash="300">25 L</button>
-          <button class="tg" data-liters="40" data-cash="500">40 L</button>
-          <button class="tg" data-liters="50" data-cash="1000">50 L</button>
-        </div>
-      </div>
-      <noscript>請開啟 JavaScript 使用試算和地圖。</noscript>
-    </section>
-    <section class="card receipt" aria-label="加油費用試算">
-      <div class="sectionTitle">
-        <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V3l3 2 4-2 4 2 3-2v18l-3-2-4 2-4-2zM9 10h6m-6 4h4"/></svg>油費試算</h2>
-        <span id="billLabel"></span>
-      </div>
-      <output id="cost" for="liters cash" aria-live="polite"></output>
-      <p id="formula"></p>
-      <div class="tear"></div>
-      <p id="compare"></p>
-      <div class="billLinks"><button data-tool="journal" id="recordThis">記下這筆</button><button data-tool="detour">算繞路成本</button></div>
-    </section>
-  </div>
-    <nav aria-label="車主工具" class="shortcuts">
-      <button data-tool="stations">
-        <svg viewBox="0 0 56 50" aria-hidden="true">
-          <path d="m4 14 17-5 14 5 17-5v31l-17 5-14-5-17 5Z" fill="#afd6ff" stroke="#284e81" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="M21 10v29l14 5V15Z" fill="#649ce7"/>
-          <path d="m6 37 25-15 19 7" stroke="#fff" stroke-width="4" fill="none"/>
-          <path d="M20 12a11 11 0 0 1 22 0q0 7-11 18-11-11-11-18Z" fill="#f87348" stroke="#923f34" stroke-width="2"/>
-          <circle cx="31" cy="12" r="4" fill="#ffefd6"/>
-        </svg>
-        <span>加油站地圖<small>洗車、咖啡與自助</small></span>
-      </button>
-      <button data-tool="deals">
-        <svg viewBox="0 0 56 50" aria-hidden="true">
-          <g transform="rotate(-15 28 24)">
-            <path d="M5 10h46v10q-9 5 0 10v10H5V30q9-5 0-10Z" fill="#ff9c5f" stroke="#943e2b" stroke-width="2.5" stroke-linejoin="round"/>
-            <path d="M35 11v28" stroke="#ffecd6" stroke-dasharray="4 3" stroke-width="2.5"/>
-            <path d="m17 31 11-12" stroke="#713a35" stroke-width="3"/>
-            <circle cx="18" cy="20" r="2.6" fill="#fff"/><circle cx="27" cy="30" r="2.6" fill="#fff"/>
-          </g>
-        </svg>
-        <span>加油優惠<small>自助與刷卡</small></span>
-      </button>
-      <button data-tool="journal">
-        <svg viewBox="0 0 56 50" aria-hidden="true">
-          <rect x="11" y="5" width="32" height="40" rx="5" fill="#ffca66" stroke="#71472f" stroke-width="2.5"/>
-          <path stroke="#845339" stroke-width="3" stroke-linecap="round" d="M7 13h8m-8 8h8m-8 8h8m-8 8h8"/>
-          <path d="M21 14h15m-15 6h10m-10 6h7" stroke="#fff9d8" stroke-width="3"/>
-          <path d="m28 41 2-9 16-19 6 5-16 20Z" fill="#7aaaff" stroke="#254885" stroke-width="2.5"/>
-          <path d="m30 33 5 4-6 3Z" fill="#fff"/>
-        </svg>
-        <span>加油紀錄<small>實測油耗與花費</small></span>
-      </button>
-      <button data-tool="garage">
-        <svg viewBox="0 0 56 50" aria-hidden="true">
-          <g stroke="#203966" stroke-width="2.5" stroke-linejoin="round">
-            <path d="m10 23 6-14h24l6 14v13H10Z" fill="#e0f3ff"/><path d="M6 23h44v15H6Z" fill="#69a4fe"/>
-            <path d="M10 38v6h6v-6m24 0v6h6v-6" fill="#233e65"/><path d="M22 32h12"/>
-          </g>
-          <circle cx="14" cy="30" r="3.6" fill="#ffefa4"/><circle cx="42" cy="30" r="3.6" fill="#ffefa4"/>
-        </svg>
-        <span>車款油耗<small>汽機車月油費</small></span>
-      </button>
-      <button data-tool="remind">
-        <svg viewBox="0 0 56 50" aria-hidden="true">
-          <circle cx="28" cy="38" r="6" fill="#ff8050" stroke="#78402a" stroke-width="2.5"/>
-          <rect x="25" y="4" width="6" height="8" rx="3" fill="#ffde85" stroke="#734125" stroke-width="2.5"/>
-          <path d="M13 24a15 15 0 1 1 30 0v5l5 8H8l5-8Z" fill="#ffd15c" stroke="#724627" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="M20 24q0-6 5-8" stroke="#fff6cf" stroke-width="4" fill="none" stroke-linecap="round"/>
-          <path d="M11 8q-5 3-6 9M45 8q5 3 6 9" fill="none" stroke="#e39145" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-        <span>油價提醒<small>每週行事曆</small></span>
-      </button>
-    </nav>
-  <!-- BEGIN forecast -->
-  <section class="card weekly" id="prediction">
-  <div><h2>下週油價預測與中油公告</h2>
-  <p><strong>2026/12/21 起，中油公告 95 無鉛每公升 32.7 元，與前期持平。</strong>加 5 公升仍是 163.5 元，40 公升約 1,308 元。</p>
-  <p class="meta"><time datetime="2026-12-14">2026/12/14</time> 本站原預測 95 無鉛每公升 32.0 元。<time datetime="2026-12-19">2026/12/19</time> <a href="https://www.cpc.com.tw/News_Content/26/54779">中油公告</a>每公升 32.7 元，與原預測相差 0.7 元。</p>
-  <p class="resourceLinks"><a href="/method/">預測方法</a> <a href="/accuracy/">預測準確度</a> <a href="https://www2.moeaea.gov.tw/oil111/Gasoline/RetailPrice">能源署牌價</a></p></div>
-  <div class="priceScroll" tabindex="0" role="region" aria-label="2026/12/14 起參考牌價與下一期中油價格（元／公升）"><table class="priceTable">
-  <caption>2026/12/14 起參考牌價與下一期中油價格（元／公升）</caption>
-  <thead><tr><th scope="col">油品</th><th scope="col">中油</th><th scope="col">台塑</th><th scope="col">12/21 公告</th></tr></thead>
-  <tbody>
-  <tr><th scope="row">92 無鉛</th><td>31.2</td><td>31.2</td><td>31.2</td></tr>
-  <tr><th scope="row">95 無鉛</th><td>32.7</td><td>32.7</td><td>32.7</td></tr>
-  <tr><th scope="row">98 無鉛</th><td>34.7</td><td>34.7</td><td>34.7</td></tr>
-  <tr><th scope="row">超級柴油</th><td>29.9</td><td>29.7</td><td>29.9</td></tr>
-  </tbody></table></div>
-  </section>
-  <!-- END forecast -->
-  <section class="card history" id="history">
-    <div class="sectionTitle"><h2 id="chartTitle">中油歷史油價</h2>
-      <div class="switch" id="periods" role="group" aria-label="時間範圍">
-        <button data-months="3">3 個月</button><button data-months="12" aria-pressed="true">1 年</button>
-        <button data-months="60">5 年</button><button data-months="0">全部</button>
-      </div>
-    </div>
-    <div class="toggles" id="toggles">
-      <button class="tg on" data-k="p95">95 無鉛</button>
-      <button class="tg" data-k="p92">92 無鉛</button>
-      <button class="tg" data-k="p98">98 無鉛</button>
-      <button class="tg" data-k="pd">超級柴油</button>
-    </div>
-    <div id="chartSummary" class="meta"></div>
-    <div class="chartbox"><canvas id="histChart" aria-label="歷史油價走勢"></canvas></div>
-    <p class="archiveLink"><a href="/history/">查 2002 年起的中油與台塑歷年油價表</a></p>
-    <div class="historyLinks">
-      <label>查指定日期 <input type="date" id="pastDate" min="2002-06-01"></label>
-      <output id="pastQuote" for="pastDate"></output>
-      <button class="btn" id="downloadPrices">下載歷史牌價 CSV</button>
-    </div>
-  </section>
-
-  <div class="grid cols-2" style="margin-bottom:16px">
-    <div class="card">
-      <h2>近月國際原油價格（美元／桶）</h2>
-      <div class="minibox"><canvas id="crudeChart" aria-label="杜拜及北海布蘭特原油近期行情"></canvas></div>
-      <a href="https://www2.moeaea.gov.tw/oil111/CrudeOil/Price" class="note">能源署國際原油價格</a>
-    </div>
-    <!-- BEGIN math -->
-    <section class="card"><h2>95 無鉛油價預測怎麼算？</h2>
-    <div class="kv"><span>最近 7 筆原油均價（7D3B）</span><b>87.14 美元／桶</b></div>
-    <div class="kv"><span>前 7 筆原油均價（7D3B）</span><b>91.01 美元／桶</b></div>
-    <div class="kv"><span>均價變動</span><b>-3.87 美元／桶</b></div>
-    <div class="kv"><span>參考匯率</span><b>32.954 元／美元</b></div>
-    <div class="kv"><span>換算每公升成本變動</span><b>-0.802 元</b></div>
-    <div class="kv"><span>汽油調整反映比例</span><b>90%</b></div>
-    <div class="kv"><span>四捨五入前的預估變動</span><b>-0.72 元</b></div>
-    <p class="note">
-    <a href="/method/">查看 7D3B 公式、計算範例與限制</a></p></section>
-    <!-- END math -->
-  </div>
-  <!-- BEGIN review -->
-  <section class="card review" id="accuracy">
-  <div class="sectionTitle"><h2>95 無鉛油價預測準確度</h2><a href="/accuracy/">完整紀錄與誤差分析</a></div>
-  <p>已核對 24 期，漲跌方向命中 3 期（13%），每公升平均絕對誤差 1.06 元。同期實際持平 22 期。</p>
-  <details><summary>查看最近 8 期預測紀錄</summary><div class="priceScroll" tabindex="0" role="region" aria-label="中油 95 無鉛預測與實際牌價（元／公升）"><table class="priceTable" id="acc_table">
-  <caption>中油 95 無鉛預測與實際牌價（元／公升）</caption>
-  <thead><tr><th scope="col">生效日</th><th scope="col">前期</th><th scope="col">預測</th><th scope="col">實際</th><th scope="col">誤差</th><th scope="col">方向</th></tr></thead>
-  <tbody>
-  <tr><th scope="row"><time datetime="2026-12-21">2026/12/21</time></th><td>32.7</td><td>32.0</td><td>32.7</td><td>0.7</td><td>未中</td></tr>
-  <tr><th scope="row"><time datetime="2026-12-14">2026/12/14</time></th><td>32.7</td><td>33.1</td><td>32.7</td><td>0.4</td><td>未中</td></tr>
-  <tr><th scope="row"><time datetime="2026-12-07">2026/12/07</time></th><td>32.7</td><td>32.5</td><td>32.7</td><td>0.2</td><td>未中</td></tr>
-  <tr><th scope="row"><time datetime="2026-11-30">2026/11/30</time></th><td>32.7</td><td>31.7</td><td>32.7</td><td>1.0</td><td>未中</td></tr>
-  <tr><th scope="row"><time datetime="2026-11-23">2026/11/23</time></th><td>32.7</td><td>29.0</td><td>32.7</td><td>3.7</td><td>未中</td></tr>
-  <tr><th scope="row"><time datetime="2026-11-16">2026/11/16</time></th><td>32.7</td><td>30.3</td><td>32.7</td><td>2.4</td><td>未中</td></tr>
-  <tr><th scope="row"><time datetime="2026-11-09">2026/11/09</time></th><td>32.7</td><td>33.6</td><td>32.7</td><td>0.9</td><td>未中</td></tr>
-  <tr><th scope="row"><time datetime="2026-11-02">2026/11/02</time></th><td>32.7</td><td>32.8</td><td>32.7</td><td>0.1</td><td>未中</td></tr>
-  </tbody></table></div></details></section>
-  <!-- END review -->
-  <!-- BEGIN answers -->
-  <section class="card faq" style="margin-bottom:16px">
-  <h2>油價預測常見問題</h2>
-  <details open><summary>下週油價會漲還是跌？</summary><p>2026/12/21 起，中油公告 95 無鉛每公升 32.7 元，與前期持平。加 5 公升仍是 163.5 元，40 公升約 1,308 元。</p></details>
-  <details><summary>中油油價何時公告、何時生效？</summary><p>中油通常在週末公布下週價格，週一凌晨生效。本站週末核對新聞稿的生效日與四種油價，確認後才會標示「中油已公告」。</p></details>
-  <details><summary>台塑和中油每公升差多少？</summary><p>2026/12/14 起，95 系列同為每公升 32.7 元。超級柴油中油 29.9 元、台塑 29.7 元，加 40 公升相差 8 元。實際售價以站點為準。</p></details>
-  <details><summary>為什麼油價預測和公告不同？</summary><p>本站依原油和匯率試算，未完整計入平穩措施、亞鄰最低價及稅費。已核對的 24 期中，95 無鉛每公升平均絕對誤差為 1.06 元。<a href="/accuracy/">逐期查看預測與實際價格</a>。</p></details>
-  </section>
-  <!-- END answers -->
-
-  <div class="sharebar" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 2px 20px">
-    <span class="muted" style="margin-right:2px">分享油價</span>
-    <button class="btn" data-tool="poster">產生油價圖</button>
-    <button class="btn line" onclick="share('line')" aria-label="分享到 LINE">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 5.69 2 10.25c0 4.09 3.63 7.51 8.53 8.14.33.07.78.22.9.5.1.26.07.66.03.92l-.14.87c-.04.26-.2 1.02.9.55 1.1-.46 5.9-3.47 8.05-5.94C21.63 13.6 22 12 22 10.25 22 5.69 17.52 2 12 2ZM8.2 12.9H6.24c-.28 0-.51-.23-.51-.51V8.47c0-.28.23-.51.51-.51s.51.23.51.51v3.4H8.2c.28 0 .51.23.51.51s-.23.52-.51.52Zm2-.51c0 .28-.23.51-.51.51s-.51-.23-.51-.51V8.47c0-.28.23-.51.51-.51s.51.23.51.51v3.92Zm4.62 0c0 .22-.14.42-.36.49a.5.5 0 0 1-.56-.19l-2-2.72v2.42c0 .28-.23.51-.51.51s-.51-.23-.51-.51V8.47c0-.22.14-.42.36-.49.21-.07.45 0 .56.19l2.01 2.72V8.47c0-.28.23-.51.51-.51s.5.23.5.51v3.92Zm3.3-2.47c.28 0 .51.23.51.51s-.23.51-.51.51h-1.44v.93h1.44c.28 0 .51.23.51.51s-.23.52-.51.52h-1.95c-.28 0-.51-.23-.51-.52V8.47c0-.28.23-.51.51-.51h1.95c.28 0 .51.23.51.51s-.23.51-.51.51h-1.44v.93h1.44Z"/></svg>
-      LINE
-    </button>
-    <button class="btn fb" onclick="share('fb')" aria-label="分享到 Facebook">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.9 3.78-3.9 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.89h2.78l-.44 2.9h-2.34V22c4.78-.79 8.44-4.94 8.44-9.94Z"/></svg>
-      Facebook
-    </button>
-    <button class="btn x" onclick="share('x')" aria-label="分享到 X">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.24 2.25h3.31l-7.23 8.26L22.5 21.75h-6.66l-5.21-6.82-5.97 6.82H1.35l7.73-8.84L1.5 2.25h6.83l4.71 6.23 5.2-6.23Zm-1.16 17.52h1.83L7.01 4.13H5.05L17.08 19.77Z"/></svg>
-      X
-    </button>
-    <button class="btn" onclick="copyLink()" aria-label="複製連結">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-      複製連結
-    </button>
-  </div>
-
-  <div class="disc" id="disc"><strong>預測限制</strong>　本站依國際原油與匯率試算，未完整納入平穩措施、亞鄰最低價與稅費調整，實際價格請以各站公告為準。</div>
-
-  </main>
-  <div class="foot">
-    <div id="analytics" hidden><label><input type="checkbox" id="acceptStats">允許 Google Analytics 使用 Cookie 統計瀏覽和工具使用情況</label></div>
-    牌價取自<a href="https://www2.moeaea.gov.tw/oil111/Gasoline/RetailPrice">能源署油價資訊管理與分析系統</a>及<a href="https://www.cpc.com.tw/News2/26">中油新聞稿</a> · 原油行情由路透社提供 · 匯率取自中央銀行<br>
-    <a href="/method/">預測方法與資料來源</a> · <a href="/accuracy/">油價預測準確度</a> · <a href="/history/">歷史油價查詢</a><br>
-    <a href="https://sectools.tw/tools?utm_source=oil-price&amp;utm_medium=referral&amp;utm_campaign=crosslink" target="_blank" rel="noopener">更多免費工具 · SecTools.tw</a>
-    · <a href="https://github.com/stwater20/oil-price-predictor" target="_blank" rel="noopener">GitHub 原始碼</a>
-  </div>
-</div>
-
-<div class="toast" id="toast">已複製連結</div>
-
-<script>
-const SNAPSHOT=/*quote*/{"current":{"date":"2026/12/14","A92":31.2,"A95":32.7,"A98":34.7,"Ad":29.9,"B92":31.2,"B95":32.7,"B98":34.7,"Bd":29.7},"release":{"date":"2026/12/21","published":"2026-12-19","url":"https://www.cpc.com.tw/News_Content/26/54779","A92":31.2,"A95":32.7,"A98":34.7,"Ad":29.9},"pred":{"predDate":"2026/12/21","predictedA95":32}}/*endquote*/;
-</script>
-<script defer src="assets/fuel-math.js?v=a6109ef4ba"></script>
-<script defer src="assets/reading.js"></script>
-<script defer src="assets/board.js?v=1b836896fd"></script>
-<dialog id="stations" aria-label="加油站地圖">
-  <div class="mapGrid">
-    <div class="bar">
-      <strong>找加油站</strong>
-      <button id="locate" class="action">定位</button>
-      <button id="expand">放大</button>
-      <button class="close">關閉</button>
-    </div>
-    <div class="search">
-      <select id="brand" aria-label="加油站品牌或供油體系">
-        <option value="all">全部品牌</option><option value="cpc">中油體系</option>
-        <option value="fp">台塑體系</option><option value="npc">全國</option>
-        <option value="taiya">台亞</option><option value="ftc">福懋</option>
-      </select>
-      <input type="search" id="query" aria-label="站名、地址或地區" placeholder="站名、路名、地區" autocomplete="off"><button id="viewList">看列表</button></div>
-    <div id="filters" class="chips" role="group" aria-label="服務條件，可複選">
-      <button data-filter="all" aria-pressed="true">全部</button>
-      <button data-filter="open">營業中</button><button data-filter="grade" id="gradeFilter">95 無鉛</button>
-      <button data-filter="coffee">咖啡</button><button data-filter="wash">洗車</button>
-      <button data-filter="self">汽油自助</button><button data-filter="day">24 小時</button>
-      <button data-filter="direct">中油直營</button><button data-filter="saved">★ 收藏</button>
-      <button data-filter="dieselSelf">柴油自助</button><button data-filter="premium">98 無鉛</button>
-    </div>
-    <div id="mapPane">
-      <div id="stationMap"></div>
-      <button id="area">搜尋這一帶</button>
-      <div id="mapNote" role="status"></div>
-      <div id="results" hidden></div>
-    </div>
-    <div id="detail" aria-live="polite">載入站點中…</div>
-    <div class="credit"><span id="stamp"></span><a href="https://data.gov.tw/dataset/6065" target="_blank" rel="noopener">中油</a>、<a href="https://www2.moeaea.gov.tw/oil111/Dealer/GasStations" target="_blank" rel="noopener">能源署</a>與各品牌。營業中依表定時間篩選。點圖可設定起點，瀏覽範圍會傳至 OpenStreetMap。<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div>
-  </div>
-</dialog>
-<dialog id="garage" class="sheet" aria-label="車款油耗與月油費">
-  <div class="bar"><strong>車款油耗與月油費</strong><button class="close">關閉</button></div>
-  <div class="sheetContent">
-    <div class="chips" id="types"><button aria-pressed="true">汽車</button><button aria-pressed="false">機車</button></div>
-    <input type="search" id="model" placeholder="輸入車款，如 Corolla、勁戰、DRG" aria-label="搜尋車款">
-    <div id="models"></div>
-    <div class="muted" id="carInfo"></div>
-    <div class="fields">
-      <label>每月公里<input id="km" type="number" min="1" max="99999" value="1000" inputmode="numeric"></label>
-      <label>公里／公升<input id="eff" type="number" min="0.1" max="200" step="any" value="15" inputmode="decimal"></label>
-      <label>試算油品<select id="grade"><option value="c92">92 無鉛</option><option value="c95" selected>95 無鉛</option><option value="c98">98 無鉛</option><option value="cd">柴油</option></select></label>
-    </div>
-    <output id="budget"></output>
-    <p class="note">可直接填入自己的油耗。油品請依原廠建議選擇。月費只計燃油，不含充電成本。</p>
-    <p class="note">資料取自<a href="https://data.gov.tw/dataset/6032" target="_blank" rel="noopener">能源署車型耗能證明</a>，收錄部分 2022 年起核發的車型，日期為核發日。實驗室油耗可能與實際路況不同。</p>
-  </div>
-</dialog>
-<dialog id="deals" class="sheet" aria-label="加油優惠">
-  <div class="bar"><strong>加油優惠怎麼選？</strong><button class="close">關閉</button></div>
-  <div class="sheetContent">
-    <div id="dealBrands" class="chips" role="group" aria-label="優惠品牌">
-      <button data-deal="all" aria-pressed="true">全部</button>
-      <button data-deal="cpc">中油</button>
-      <button data-deal="fp">台塑</button>
-      <button data-deal="npc">全國</button>
-      <button data-deal="taiya">台亞</button>
-      <button data-deal="ftc">福懋</button>
-    </div>
-    <p class="note" id="dealIntro">依首頁加油量分別試算，不合併折扣。台塑體系各品牌方案不同，請確認適用站和付款方式。</p>
-    <section class="offer" data-brands="npc" data-start="2026-07-01" data-end="2026-12-31">
-      <a href="https://www.npcgas.com.tw/NewsDetail/a830bcf4b9a1c401" target="_blank" rel="noopener">全國加油站 · 週三爽加油</a>
-      <h3>週三汽油滿 25 公升折 15 元</h3>
-      <p>至 2026/12/31，單筆滿額、折扣後須超過 16 元。簽約、現銷、油券及零元發票不適用。一般機器洗車站另送 7 天內限原站使用的機洗券，不含手工、水刀或 360 度洗車。</p>
-      <p class="estimate" data-estimate="wed"></p>
-      <button class="action" data-brand="npc" data-find="wash">找全國洗車站</button>
-      <button data-brand="npc">找全國加油站</button>
-    </section>
-    <section class="offer" data-brands="fp taiya ftc" data-start="2026-07-01" data-end="2026-12-31">
-      <a href="https://www.esunbank.com/zh-tw/personal/credit-card/discount/shopinfo?sno=7013" target="_blank" rel="noopener">台塑石油 APP · 台亞、福懋</a>
-      <h3>週三用券加汽油滿 25 公升折 15 元</h3>
-      <p>至 2026/12/31。限參與活動的台亞、福懋站，結帳前出示 APP 內的週三加油券，單筆計算。選擇 OPENPOINT 回饋時不適用。</p>
-      <p class="estimate" data-estimate="wed"></p>
-      <button class="action" data-brand="taiya">找台亞</button>
-      <button class="action" data-brand="ftc">找福懋</button>
-    </section>
-    <section class="offer" data-brands="fp taiya ftc" data-start="2026-07-01" data-end="2026-12-31">
-      <a href="https://www.esunbank.com/zh-tw/personal/credit-card/discount/shopinfo?sno=7013" target="_blank" rel="noopener">台亞、福懋 · 玉山信用卡</a>
-      <h3>汽油自助每公升折 1 元，人工折 0.7 元</h3>
-      <p>至 2026/12/31，單車滿 1 公升。使用實體信用卡、綁卡台塑石油 PAY 或指定手機錢包。簽帳金融卡、LINE Pay 等第三方支付不適用。台塑石油 PAY 自助加油時請確認機台已選降價。</p>
-      <p class="estimate" data-estimate="card"></p>
-      <button class="action" data-brand="taiya" data-find="self">台亞自助</button>
-      <button class="action" data-brand="ftc" data-find="self">福懋自助</button>
-    </section>
-    <section class="offer" data-brands="fp">
-      <a href="https://www.fpcc.com.tw/tw/events/stations" target="_blank" rel="noopener">台塑石油 · 指定站查詢</a>
-      <h3>先確認站點支援台塑石油 APP</h3>
-      <p>指定站可用會員條碼或台塑石油 PAY 累積 F 幣。供油商相同不代表各站都能使用同一張券，請以台塑官方查詢結果為準。</p>
-      <button class="action" data-brand="fp">找台塑體系站點</button>
-    </section>
-    <section class="offer" data-brands="npc">
-      <a href="https://www.npcgas.com.tw/App/Faq/FaqMemberInfo" target="_blank" rel="noopener">全國加油站 · APP 會員</a>
-      <h3>付款前選擇行動券</h3>
-      <p>使用大利 PAY 時，加油前先在 APP 套用優惠券。加油幣可在點數商城或換禮中心使用。<a href="https://www.npcgas.com.tw/News/Member" target="_blank" rel="noopener">當期活動</a></p>
-      <button class="action" data-brand="npc">找全國加油站</button>
-    </section>
-    <section class="offer" data-brands="taiya">
-      <a href="https://www.formosaoil.com.tw/j2tk/cus/j2tks/tk_03.jsp" target="_blank" rel="noopener">台亞 · TK 會員</a>
-      <h3>持會員卡洗車享會員價</h3>
-      <p>洗車價格與服務時段請洽各站。<a href="https://www.formosaoil.com.tw/j2tk/cus/prom/Cc1p01.do" target="_blank" rel="noopener">台亞當期活動</a></p>
-      <button class="action" data-brand="taiya" data-find="wash">找台亞洗車站</button>
-    </section>
-    <section class="offer" data-brands="ftc">
-      <a href="https://www.ftc.com.tw/oil/promotion.php" target="_blank" rel="noopener">福懋 · 當期促銷</a>
-      <p>查詢福懋最新支付活動與適用站，或在地圖篩選有洗車服務的站點。</p>
-      <button class="action" data-brand="ftc" data-find="wash">找福懋洗車站</button>
-    </section>
-    <div class="offer" data-brands="cpc"><a href="https://vipmbr.cpc.com.tw/vipjieli/" target="_blank" rel="noopener">中油會員捷利卡</a>
-      <h3>自助加油每公升折 0.8 元</h3>
-      <p class="estimate" data-estimate="cpc"></p><button class="action" data-brand="cpc" data-find="self">找汽油自助站</button>
-    </div>
-    <div class="offer" data-brands="cpc"><a href="https://www.cpc.com.tw/CP/834" target="_blank" rel="noopener">中油會員點數</a>
-      <h3>洗車、快保或複合商店消費</h3>
-      <p>每 100 點可折 1 元，加油則每 5,000 點折 25 元。自助加油不適用會員點數折抵。</p><button class="action" data-brand="cpc" data-find="wash">找洗車站</button>
-    </div>
-    <div class="offer" data-brands="cpc" data-start="2026-12-01" data-end="2026-12-31">
-      <h3>信用卡比較 · 2026 年 12 月</h3>
-      <a href="https://www.esunbank.com/zh-tw/personal/credit-card/discount/shopInfo?sno=7032" target="_blank" rel="noopener">玉山信用卡</a>
-      <p>中油直營站當月加油累計滿 3,000 元且成功登錄，享 3% 玉山 e point，每戶上限 100 點。12/23 中午起至 12/31 登錄，限 2 萬名。</p>
-      <a href="https://www.ctbcbank.com/content/dam/minisite/long/creditcard/CPC/index.html" target="_blank" rel="noopener">中信中油聯名卡</a>
-      <p>至 12/31，綁定中油 Pay 使用聯名卡儲值或加油，依卡別最高享 3 倍中信紅利。線上儲值優惠限行動捷利卡。</p>
-      <button class="action" data-brand="cpc" data-find="direct">找直營站</button>
-    </div>
-    <p class="note">2026/12/19 整理。各方案適用站點、名額與支付限制不同，請點選官方連結確認，試算不合併優惠。</p>
-  </div>
-</dialog>
-<dialog id="detour" class="sheet" aria-label="繞路加油試算">
-  <div class="bar"><strong>多跑一趟，划算嗎？</strong><button class="close">關閉</button></div>
-  <div class="sheetContent">
-    <div class="miniBill" aria-live="polite">
-      <span id="routeGrade"></span><strong id="net"></strong>
-      <span id="breakEven"></span>
-    </div>
-    <div class="pair">
-      <label>加油量（公升）<input id="fillVolume" required type="number" inputmode="decimal" min="0.01" max="9999" step="any"></label>
-      <label>每公升便宜（元）<input id="discount" required type="number" value="0.8" min="0" step="0.01" inputmode="decimal"></label>
-      <label>來回多走（公里）<input id="extraKm" required type="number" min="0" max="9999" value="4" step="any" inputmode="decimal"></label>
-      <label>油耗（公里／公升）<input id="routeEff" required type="number" min="0.1" max="200" step="any" inputmode="decimal"></label>
-    </div>
-    <div id="routeCalc" class="note"></div>
-    <div class="pair">
-      <button id="findSelf" class="action">找自助加油站</button>
-      <button id="routeDeals">查看加油優惠</button>
-    </div>
-    <p class="note">預設折扣與繞路距離是試算範例。請填入兩站折扣後的單價差，以及相較原路線多開的來回里程。油耗可從車款試算帶入，僅比較燃油支出。</p>
-  </div>
-</dialog>
-<dialog id="journal" class="sheet" aria-label="加油紀錄">
-  <div class="bar"><strong>加油紀錄</strong><button class="close">關閉</button></div>
-  <div class="sheetContent">
-    <div class="chips" id="vehicles" role="group" aria-label="紀錄車輛">
-      <button data-vehicle="0" aria-pressed="true">我的汽車</button><button data-vehicle="1" aria-pressed="false">我的機車</button>
-    </div>
-    <div class="miniBill" id="stats"></div>
-    <form id="fillForm">
-      <div class="pair">
-        <label>加油日<input required id="logDate" type="date" min="1900-01-01"></label>
-        <label>累計里程（公里）<input required id="logKm" type="number" inputmode="decimal" min="0" max="9999999" step="0.1" placeholder="看儀表板總里程"></label>
-        <label>加油量（公升）<input required id="logVolume" type="number" inputmode="decimal" min="0.01" max="9999" step="0.01"></label>
-        <label>實付金額（元）<input required id="logPaid" type="number" inputmode="decimal" min="0" max="999999" step="0.01"></label>
-      </div>
-      <label class="check"><input id="logFull" type="checkbox" checked>這次有加滿油箱</label>
-      <p class="note" id="logHint"></p>
-      <div class="rowButtons"><button class="action" id="saveFill">儲存紀錄</button><button id="cancelFill" type="button" hidden>取消編輯</button><button type="button" id="exportLog">下載 CSV</button></div>
-    </form>
-    <p id="journalMsg" role="status"></p>
-    <div id="entries"></div>
-    <p class="note">資料只存在此瀏覽器，清除網站資料後會消失，建議定期下載備份。實測油耗以首次至最近一次加滿的里程差計算，包含中間未加滿的油量，不計首次加滿那一筆。</p>
-  </div>
-</dialog>
-<dialog id="poster" class="sheet" aria-label="分享油價圖">
-  <div class="bar"><strong>分享油價圖</strong><button class="close">關閉</button></div>
-  <div class="sheetContent">
-    <img id="preview" alt="本週各油品參考價和調價資訊" hidden>
-    <p id="posterMsg" class="note" role="status"></p>
-    <div class="rowButtons">
-      <a class="action" id="downloadPic" hidden>下載圖片</a>
-      <button id="sharePic" hidden>分享圖片</button>
-      <button type="button" id="copyQuote">複製文字</button>
-    </div>
-  </div>
-</dialog>
-<dialog id="remind" class="sheet" aria-label="油價提醒">
-  <div class="bar"><strong>每週油價提醒</strong><button class="close">關閉</button></div>
-  <div class="sheetContent">
     <p>週日晚上 7 點提醒你查看中油公告，安排下週加油時間。</p>
     <a class="action" href="weekly.ics" download>下載行事曆提醒</a>
     <p class="note">下載後請匯入行事曆並開啟通知。提醒會附上查詢連結，實際油價請以中油公告為準。</p>
@@ -799,7 +677,7 @@ const SNAPSHOT=/*quote*/{"current":{"date":"2026/12/14","A92":31.2,"A95":32.7,"A
     <div id="lineFollow"></div>
   </div>
 </dialog>
-<script defer src="assets/driving.js?v=7ffd0af51a"></script>
+<script defer src="assets/driving.js?v=02c6187a96"></script>
 <script defer src="assets/streets.js"></script>
 <script defer src="assets/tools.js?v=c52dc0931a"></script>
 </body>

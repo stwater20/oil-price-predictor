@@ -233,3 +233,25 @@ test('the weekly job creates a new forecast, preserves it on retry and rebuilds 
   run(generate);
   assert.equal(read('sitemap.xml'),before);
 });
+
+test('cover, vehicle, and home screen icons are local and have the declared dimensions',()=>{
+  const html=readFileSync('index.html','utf8');
+  const pngSize=file=>{
+    const data=readFileSync(file);
+    assert.equal(data.toString('ascii',1,4),'PNG');
+    return [data.readUInt32BE(16),data.readUInt32BE(20)];
+  };
+  for(const icon of JSON.parse(readFileSync('site.webmanifest','utf8')).icons){
+    assert.equal(pngSize(icon.src.split('?')[0]).join('x'),icon.sizes);
+  }
+  assert.deepEqual(pngSize('og.png'),[1200,630]);
+  const [,src,width,height]=html.match(/id="coupe" src="(assets\/[^"]+)" width="(\d+)" height="(\d+)"/);
+  const photo=readFileSync(src);
+  assert.equal(photo.toString('ascii',8,12),'WEBP');
+  // A transparent WebP has an extended header with 24-bit canvas dimensions.
+  assert.equal(photo.toString('ascii',12,16),'VP8X');
+  assert.ok(photo[20]&16);
+  assert.deepEqual([photo.readUIntLE(24,3)+1,photo.readUIntLE(27,3)+1],[+width,+height]);
+  assert.ok(html.includes('class="stationScene"'));
+  assert.deepEqual([...html.matchAll(/data-style="([^"]+)"/g)].map(m=>m[1]),['studio','coast']);
+});

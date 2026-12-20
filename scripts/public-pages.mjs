@@ -22,7 +22,7 @@ const link=(url,title)=>`<a href="${url}">${title}</a>`;
 
 function masthead(home){
   const root=home?'':'/';
-  const mark=`<a class="wordmark" href="/"><img src="/assets/icon.svg?v=shiba" width="48" height="48" alt=""><span>台灣油價<b>預測</b></span></a>`;
+  const mark=`<a class="wordmark" href="/"><img src="/assets/icon.svg?v=studio" width="34" height="34" alt=""><span>台灣油價預測</span></a>`;
   return `<header class="${home?'topbar':'mast'}">
   ${home?'<h1 class="brand">'+mark+'</h1>':mark}
   <nav class="jump" aria-label="主要導覽">
@@ -41,7 +41,7 @@ function masthead(home){
 
 function metadata(path,title,description,crumbs=[]){
   const url=site+path;
-  const image=site+'og.png?v=shiba';
+  const image=site+'og.png?v=studio';
   const graph=path?[{'@type':'BreadcrumbList',itemListElement:crumbs.map(([name,p],i)=>({
     '@type':'ListItem',position:i+1,name,item:site+p
   }))}]:[
@@ -150,7 +150,7 @@ export function homeSections(data,history){
     metadata:metadata('',title,description),
     masthead:masthead(true),
     lead:`<a id="newsTag" href="${r?r.url:'#prediction'}"${r?' target="_blank" rel="noopener"':''}>${label} · ${shortDate} 生效</a>
-<h2 id="headline">${headline}<em>${delta(change)}</em></h2>
+<h2 id="headline"${(headline+delta(change)).length>7?' class="long"':''}>${headline}<em>${delta(change)}</em></h2>
 <p id="difference" aria-live="polite">${r?'中油公告':'本站預估'} 95 無鉛每公升 ${one(target)} 元。</p>`,
     forecast:`<section class="card weekly" id="prediction">
 <div><h2>下週油價預測${r?'與中油公告':''}</h2>
@@ -180,10 +180,10 @@ function article({path,title,summary,heading,body,trail=[]}){
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="index,follow,max-image-preview:large">
 ${metadata(path,title,summary,crumbs)}
-<link rel="icon" href="/assets/icon.svg?v=shiba" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/icon-192.png?v=shiba">
-<link rel="stylesheet" href="/assets/reading.css">
-<script defer src="/assets/reading.js"></script>
+<link rel="icon" href="/assets/icon.svg?v=studio" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-192.png?v=studio">
+<link rel="stylesheet" href="/assets/reading.css?v=studio">
+<script defer src="/assets/reading.js?v=studio"></script>
 </head>
 <body>
 ${masthead(false)}
