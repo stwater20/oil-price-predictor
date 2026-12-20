@@ -94,6 +94,7 @@ body{overflow-x:clip}
 .receipt{display:flex;flex-direction:column}
 .receipt .sectionTitle{min-height:40px}
 #cost{display:block;margin:22px 0 7px;font-size:19px;font-weight:500;letter-spacing:-.02em;line-height:1.2;overflow-wrap:anywhere}
+#cost:empty::before{content:"";display:inline-block;width:7em;height:2em;vertical-align:middle;border-radius:10px;background:var(--card2)}
 #cost strong{font-size:clamp(39px,4vw,52px);font-weight:600;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
 .receipt p{color:var(--sub);font-size:14px;margin:2px 0}
 .billLinks{margin-top:auto;padding-top:22px;gap:10px}
@@ -112,6 +113,7 @@ body{overflow-x:clip}
 .toggles{margin:18px 0 14px}
 .chartbox{position:relative;height:260px;margin-top:16px}
 .minibox{height:230px;position:relative}
+.chartbox canvas,.minibox canvas{display:block;max-width:100%}
 .historyLinks{margin-top:12px;border-top:1px solid var(--line);padding-top:16px}
 .historyLinks input{font:inherit;background:var(--card2);color:var(--ink);border:0;border-radius:10px;margin-left:6px;padding:8px}
 .historyLinks button{margin-left:auto}
