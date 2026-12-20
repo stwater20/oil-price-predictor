@@ -160,7 +160,9 @@ const Driving = (()=>{
     const shade=ctx.createLinearGradient(0,0,720,0);
     shade.addColorStop(0,'#102d55');shade.addColorStop(.48,'#102d55ef');shade.addColorStop(1,'#102d5500');
     ctx.fillStyle=shade;ctx.fillRect(0,0,720,288);
-    label(cover?'台灣油價預測':el('newsTag').textContent,50,75,31,'#ffd08a');
+    const icon=document.querySelector('.wordmark img');
+    if(icon.complete&&icon.naturalWidth)ctx.drawImage(icon,45,24,66,66);
+    label(cover?'台灣油價預測':el('newsTag').textContent,119,70,32,'#ffd08a');
     const title=cover?'今天加油多少錢？':el('headline').textContent;
     label(title,47,163,title.length>8?50:64,'#fff',850);
     label(cover?'中油、台塑牌價與下週調價資訊':'台灣油價預測',50,231,31,'#e2edff',500);

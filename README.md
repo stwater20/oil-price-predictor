@@ -1,8 +1,8 @@
 # ⛽ 台灣油價預測｜下週中油汽柴油漲跌試算
 
-> 想知道**下週油價會漲還是跌**?這是一個免費的台灣油價預測工具,依台灣中油「浮動油價機制」的 **7D3B 指標**（70% 杜拜原油 ＋ 30% 北海布蘭特，取一週平均），以最新國際原油與匯率，試算下週 **95 無鉛**的調價金額，並公開追蹤每一次預測的準確度。
+查詢[下週油價預測與中油公告](https://oil-price.sectools.tw/)、比較中油和台塑牌價，並依加油量或預算試算。地圖可找附近提供洗車、咖啡、自助加油的站點。
 
-**🔗 線上網站：** https://oil-price.sectools.tw/
+[歷史油價查詢](https://oil-price.sectools.tw/history/) · [預測準確度](https://oil-price.sectools.tw/accuracy/) · [7D3B 計算範例與限制](https://oil-price.sectools.tw/method/)
 
 ---
 
@@ -23,7 +23,7 @@
 
 ## 🔄 每週自動更新
 
-`.github/workflows/update-data.yml` 每週一自動執行 `fetch-data.mjs`：重抓最新資料、回填上週預測的實際牌價、附加本週最新預測，執行 `node snapshot.mjs` 更新首頁靜態牌價與 sitemap 日期，並提交回 repo，GitHub Pages 隨即更新。也可在 **Actions** 分頁手動觸發（Run workflow）。
+`.github/workflows/update-data.yml` 每週一自動執行 `fetch-data.mjs`：重抓最新資料、回填上週預測的實際牌價、附加本週最新預測，執行 `node snapshot.mjs` 產生靜態頁面與網站地圖，測試通過且有變動時才推送並要求 GitHub Pages 重新建置。也可在 **Actions** 分頁手動觸發（Run workflow）。
 
 `.github/workflows/announcement.yml` 在台灣時間週六、日 15:21 與 20:21 嘗試讀取[中油新聞稿](https://www.cpc.com.tw/News2/26)。執行 `node scripts/bulletin.mjs`、`node snapshot.mjs` 和 `node --test scripts/check.test.mjs` 可在本機重現。無法核對日期或價格時保留預測標示，週一若只有中油公告則暫停台塑試算，直到能源署新一期資料到齊。
 
@@ -44,17 +44,21 @@
 
 | 檔案 | 說明 |
 |------|------|
-| `index.html` | 網站主體（讀取 `data.json`、`history.json`） |
+| `index.html` | 首頁與試算工具，靜態內容由下方腳本同步 |
 | `data.json` | 最新油價、國際原油與預測資料 |
 | `history.json` | 歷次預測與驗證紀錄 |
 | `fetch-data.mjs` | 每週資料更新與預測腳本 |
-| `snapshot.mjs` | 將 data.json 牌價和日期同步到首頁與 sitemap |
+| `snapshot.mjs` | 同步首頁、各年度油價、準確度、方法和網站地圖 |
+| `scripts/public-pages.mjs` | 產生靜態內容、各頁標題、摘要、主要網址和結構化資料 |
+| `history/`、`accuracy/`、`method/` | 由腳本建立並隨資料更新發布的 HTML |
 | `og.png` | 社群分享預覽圖 |
 | `.github/workflows/update-data.yml` | 每週自動更新排程 |
 
-## 🔎 關鍵字
+## 維護公開頁面
 
-油價、油價預測、下週油價、油價查詢、中油油價、95 無鉛油價、92 無鉛、98 無鉛、柴油價格、油價漲跌、浮動油價、汽油價格。
+在專案根目錄執行 `node snapshot.mjs` 和 `node --test scripts/check.test.mjs`。首頁的 `BEGIN`、`END` 註解之間與三個資料目錄的內容由腳本產生。改版時請編輯 `scripts/public-pages.mjs`，並一併提交更新的 HTML、`sitemap.xml`。各頁只在內容變動時更新日期。資料更新時，週末公告與週一預測共用同一個產生流程。
+
+歷年均價按每次牌價適用的日數加權，跨年沿用上一期牌價。統計區間截至最後收錄的牌價日期。預測紀錄保存首次試算，公告後先用當期中油新聞稿比對，週一再回填能源署牌價。測試會核對各頁網址、站內連結及結構化資料，也會離線模擬新增一期預測和再次執行。
 
 ## ⚠️ 免責聲明
 

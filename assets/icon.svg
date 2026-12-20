@@ -1,5 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-        <rect width="32" height="32" rx="10" fill="#234f9c"/>
-        <path d="M16 4C13 9 7 14 7 19a9 9 0 0 0 18 0c0-5-6-10-9-15" fill="#ffbd63"/>
-        <path d="M16 12c6 8-5 7-4 15l6 1c-4-6 5-8-2-16" fill="#234f9c"/>
-      </svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 104">
+  <title>台灣油價預測</title>
+  <defs>
+    <linearGradient id="pump" x2=".25" y2="1">
+      <stop stop-color="#398aff"/><stop offset="1" stop-color="#2050ba"/>
+    </linearGradient>
+    <linearGradient id="fur" x2="0" y2="1">
+      <stop stop-color="#ffbc43"/><stop offset=".85" stop-color="#f78428"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M73 52c20 0 4 27 16 27 6 0 7-5 7-10V42L83 28" fill="none" stroke="#fff8ed" stroke-width="13"/>
+    <path d="M73 52c20 0 4 27 16 27 6 0 7-5 7-10V42L83 28" fill="none" stroke="#14294d" stroke-width="7.5"/>
+    <path d="m92 36 6 7v9h-4q-5 0-5-6v-7Z" stroke="#14294d" stroke-width="4" fill="#ffac39"/>
+    <path d="M9 92h68m-64-3V42L17 9q1-4 6 0l11 9q9-3 18 0l12-9q5-4 6 1l4 32v47" fill="#fff8ed" stroke="#fff8ed" stroke-width="16"/>
+    <path d="M12 92V40h62v52Z" fill="url(#pump)" stroke="#14294d" stroke-width="5"/>
+    <path d="M9 92h68" stroke="#14294d" stroke-width="9"/>
+    <path d="M19 61h48" stroke="#89bcff" stroke-width="3"/>
+    <path d="M43 64c-3 4-9 10-9 14a9 9 0 0 0 18 0c0-4-6-10-9-14" fill="#fff5d7" transform="translate(5.2 8) scale(.88)"/>
+    <path d="M19 54q-13-5-7-21l4-22q1-6 6-3l13 10q8-2 16 0L64 8q5-3 6 3l4 22q6 16-7 21-8 4-24 4t-24-4" fill="url(#fur)" stroke="#14294d" stroke-width="5"/>
+    <path d="m20 29 2-13 9 7zm46 0-2-13-9 7z" fill="#a7442b"/>
+    <path d="M13 40q9-1 17 5 13-15 26 0 8-6 17-5-1 16-30 16T13 40" fill="#fff7e3"/>
+    <path d="M28 35v2m30-2v2" stroke="#14294d" stroke-width="6.5"/>
+    <path d="m28 28 4-1m26 1-4-1" stroke="#fff5ce" stroke-width="3.5"/>
+    <path d="M39 39q-2 0-1 3l3 3q2 2 4 0l3-3q1-3-1-3Z" fill="#14294d"/>
+    <path d="M36 47q3 5 7-2 4 7 7 2" stroke="#14294d" stroke-width="3" fill="none"/>
+  </g>
+</svg>

@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  pages: write
 concurrency: weekend-bulletin
 jobs:
   check:
@@ -22,8 +23,16 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data.json index.html
+          git add data.json index.html sitemap.xml history/ method/ accuracy/
           if ! git diff --cached --quiet; then
             git commit -m "更新中油週末公告"
             git push
+          fi
+      # Pushes made with GITHUB_TOKEN do not trigger branch-based Pages builds.
+      - name: Publish updated pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(git rev-parse HEAD)" != "$GITHUB_SHA" ]; then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
           fi

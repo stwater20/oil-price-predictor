@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  pages: write
 
 jobs:
   update:
@@ -42,12 +43,20 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data.json history.json index.html sitemap.xml stations.json formosa.json vehicles.json
+          git add data.json history.json index.html sitemap.xml history/ method/ accuracy/ stations.json formosa.json vehicles.json
           if git diff --staged --quiet; then
             echo "No changes."
           else
             git commit -m "chore: weekly data & prediction update"
             git push
+          fi
+      # Pushes made with GITHUB_TOKEN do not trigger branch-based Pages builds.
+      - name: Publish updated pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(git rev-parse HEAD)" != "$GITHUB_SHA" ]; then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
           fi
       - name: Notify subscribers of the dedicated oil price account
         if: github.event_name == 'schedule' && vars.LINE_ENABLED == 'true' && vars.LINE_URL != ''

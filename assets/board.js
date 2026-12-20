@@ -6,24 +6,7 @@ const cssv=n=>getComputedStyle(document.body).getPropertyValue(n).trim();
 function fmtDate(y){return '20'+y.slice(0,2)+'/'+y.slice(2,4)+'/'+y.slice(4,6);}
 let DATA, histChart, crudeChart;
 
-/* ---------- theme ---------- */
-function applyTheme(t){
-  document.documentElement.setAttribute('data-theme',t);
-  const button=document.getElementById('themeBtn');
-  button.textContent=t==='dark'?'淺色模式':'深色模式';
-  button.setAttribute('aria-label','切換至'+button.textContent);
-  if(histChart) recolorCharts();
-}
-(function initTheme(){
-  let t=null;
-  try{t=localStorage.getItem('theme');}catch(e){}
-  if(!t) t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
-  applyTheme(t);
-})();
-document.getElementById('themeBtn').addEventListener('click',()=>{
-  const t=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
-  applyTheme(t); try{localStorage.setItem('theme',t);}catch(e){}
-});
+document.addEventListener('themechange',recolorCharts);
 
 /* ---------- share ---------- */
 function share(kind){
@@ -80,11 +63,11 @@ function headline(){
   tag.href='https://www2.moeaea.gov.tw/oil111/Gasoline/RetailPrice';
   if(next){
     const delta=+(next['A'+focus]-rates['A'+focus]).toFixed(1);
-    label=(verified?'中油已公告':'中油 95 · 本站預估')+' · '+next.date.slice(5)+' 起';
-    tag.href=verified?next.url:'#accuracy';
+    label=(verified?'中油已公告':'中油 95 · 本站預估')+' · '+next.date.slice(5)+' 生效';
+    tag.href=verified?next.url:'#prediction';
     tag.target=verified?'_blank':'_self';
     const flat=verified&&fuels.every(b=>next[b.dataset.fuel]===rates[b.dataset.fuel]);
-    text=flat?'下週油價':verified?'下週'+(focus==='d'?'柴油':focus+' '):'下週預估';
+    text=flat?'下週油價':verified?'下週 '+(focus==='d'?'柴油':focus+' '):'下週預估';
     mark=formatChange(delta);
   }else{
     label=rates.date.slice(5)+' 起 · '+(stale?'最近一期':'中油已公告');
@@ -131,7 +114,7 @@ function calculate(){
     const change=byCash?amount/nextPrice-volume:(nextPrice-price)*volume;
     const prefix=byCash?money.format(amount)+' 元加'+grade:grade+'加 '+volume+' 公升';
     const context=verified?'':'預估';
-    const conclusion=change===0?'兩週一樣，約 '+money.format(byCash?volume:amount)+(byCash?' 公升':' 元'):
+    const conclusion=change===0?'兩週都約 '+money.format(byCash?volume:amount)+(byCash?' 公升':' 元'):
       (byCash?(change>0?'多加 ':'少加 '):(change>0?'多付 ':'少付 '))+money.format(Math.abs(change))+(byCash?' 公升':' 元');
     diff.textContent=prefix+'，'+(change===0?'':'下週')+context+conclusion+'。';
   }else if(!stale&&supplier==='B'){
@@ -148,8 +131,16 @@ function selectFuel(button){
   if(DATA)updateHistory('p'+button.dataset.fuel.slice(1));
 }
 function applyPrices(d){
-  book=FuelMath.prices(d,taipeiDate().replaceAll('-','/'));
+  const today=taipeiDate().replaceAll('-','/');
+  book=FuelMath.prices(d,today);
   const {rates,stale}=book;
+  // The archived comparison remains dated while we wait for Monday's new series.
+  if(today>=SNAPSHOT.pred.predDate){
+    const date=SNAPSHOT.pred.predDate;
+    document.querySelector('#prediction h2').textContent=date+' 油價預測'+(SNAPSHOT.release?'與中油公告':'');
+    document.querySelector('.faq summary').textContent=date+' 的油價漲跌如何？';
+    document.querySelector('.jump a[href="#prediction"]').textContent='油價預測';
+  }
   const available=!!rates.B95;
   if(!available)supplier='A';
   byId('priceHeading').textContent=stale?'最近牌價':'今日油價';
@@ -200,10 +191,6 @@ async function loadJson(path){
   if(!response.ok) throw Error(path);
   return response.json();
 }
-loadJson('./history.json').then(renderAccuracy).catch(()=>{
-  byId('acc_note').textContent='暫時無法取得歷史紀錄。';
-  byId('accBtn').hidden=true;
-});
 loadJson('./data.json').then(d=>{
   if(d.current.date<SNAPSHOT.current.date||!d.b95)throw Error('Older data');
   if(!d.release&&d.pred.predDate===SNAPSHOT.release?.date)d.release=SNAPSHOT.release;
@@ -211,48 +198,35 @@ loadJson('./data.json').then(d=>{
   init(d);
 }).catch(()=>{
   warn('無法更新資料。試算使用上方日期的牌價，請稍後重新整理。');
-  byId('predTitle').textContent='95 無鉛預測暫無資料';
-  byId('forecast').style.display='none';
+  byId('crudeChart').parentNode.textContent='圖表暫時無法載入。';
   byId('history').hidden=true;
   calculate();
 });
 
 function init(d){
-  const p=d.pred, c=d.current, dv=p.predDelta;
   wireToggles();
   applyPrices(d);
-  const expired=!book.next;
-  byId('predTitle').textContent=(book.verified?'原始預測':expired?'歷次預測':'下週預測')+' · 中油 95 無鉛 · '+p.predDate;
-  byId('predNum').textContent=p.predictedA95.toFixed(1);
-  const delta=+(p.predictedA95-c.A95).toFixed(1);
-  if(book.verified)byId('reality').textContent='中油已公告 '+d.release.A95.toFixed(1)+' 元，與原預測相差 '+Math.abs(d.release.A95-p.predictedA95).toFixed(1)+' 元。';
-  byId('predDelta').className='delta '+(delta>0?'up':delta<0?'down':'flat');
-  byId('predDelta').textContent=delta===0?'持平':(delta>0?'漲 ':'跌 ')+Math.abs(delta).toFixed(1)+' 元';
-  byId('predExplain').textContent=d.generated+' 試算，未完整納入平穩措施，實際價格以中油公告為準。';
-  const fx=p.fx||d.fx;
-  document.getElementById('k_tw').textContent=p.thisWeek7D3B.toFixed(2)+' US$';
-  document.getElementById('k_lw').textContent=p.lastWeek7D3B.toFixed(2)+' US$';
-  document.getElementById('k_dusd').textContent=(p.dUSD>=0?'+':'')+p.dUSD.toFixed(2)+' US$';
-  document.getElementById('k_fx').textContent=fx.toFixed(3);
-  document.getElementById('k_dtwd').textContent=(p.dTWDL>=0?'+':'')+p.dTWDL.toFixed(3)+' 元/公升';
-  document.getElementById('k_pass').textContent='× '+p.passthrough.toFixed(2);
-  if(p.rawDelta!=null) byId('adjust').textContent='原始變動 '+p.rawDelta.toFixed(2)+' 元。上漲時分段緩漲，近 8 期有 '+p.unchanged+' 期持平，本次保留變動的 '+(100*p.weight)+'%。';
-  document.getElementById('k_delta').textContent=(dv>=0?'+':'')+dv.toFixed(2)+' 元/公升';
-
-  document.getElementById('gen').textContent=d.generated;
-  document.getElementById('disc').innerHTML='<strong>預測限制</strong>　本站依國際原油與匯率簡化試算，未完整納入平穩措施、亞鄰最低價與稅費調整。實際油價請以官方公告為準。';
-
-  const script=document.createElement('script');
-  script.src='https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js';
-  script.onload=()=>{buildHist(d);buildCrude(d);};
-  script.onerror=()=>{
-
-    for(const box of document.querySelectorAll('.chartbox,.minibox')){
-      box.style.height='auto';
-      box.textContent='圖表暫時無法載入。';
-    }
+  const drawCharts=()=>{
+    const script=document.createElement('script');
+    script.src='https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js';
+    script.onload=()=>{buildHist(d);buildCrude(d);};
+    script.onerror=()=>{
+      for(const box of document.querySelectorAll('.chartbox,.minibox')){
+        box.style.height='auto';
+        box.textContent='圖表暫時無法載入。';
+      }
+    };
+    document.head.appendChild(script);
   };
-  document.head.appendChild(script);
+  if('IntersectionObserver' in window){
+    const whenNear=new IntersectionObserver(entries=>{
+      if(!entries.some(entry=>entry.isIntersecting))return;
+      whenNear.disconnect();
+      drawCharts();
+    },{rootMargin:'700px'});
+    whenNear.observe(byId('history'));
+    whenNear.observe(byId('crudeChart'));
+  }else drawCharts();
 }
 
 function axisOpts(unitY){
@@ -367,40 +341,4 @@ function recolorCharts(){
     crudeChart.options.plugins.legend.labels.color=cssv('--sub');
     crudeChart.options.scales=axisOpts(''); crudeChart.update('none');
   }
-}
-/* ---------- accuracy ---------- */
-function dir(x){return x>0.049?1:(x<-0.049?-1:0);}
-function dirWord(d){return d>0?'漲':d<0?'跌':'平';}
-function renderAccuracy(h){
-  const entries=(h&&h.entries)||[];
-  const release=SNAPSHOT.release;
-  if(release){
-    const match=entries.find(e=>e.predDate===release.date);
-    if(match&&match.actual==null)match.actual=release.A95;
-  }
-  const resolved=entries.filter(e=>e.actual!=null), pending=entries.filter(e=>e.actual==null);
-  let hits=0,se=0;
-  resolved.forEach(e=>{const pd=dir(e.predicted-e.basedOn),ad=dir(e.actual-e.basedOn);e._hit=pd===ad;if(e._hit)hits++;e._err=Math.abs(e.predicted-e.actual);se+=e._err;});
-  const n=resolved.length;
-  if(n) byId('track').textContent='方向命中 '+hits+' / '+n+'（'+Math.round(hits/n*100)+'%）';
-  document.getElementById('acc_n').textContent=n;
-  document.getElementById('acc_hit').textContent=n?Math.round(hits/n*100)+'%':'–';
-  document.getElementById('acc_mae').textContent=n?(se/n).toFixed(2):'–';
-  document.getElementById('acc_pend').textContent=pending.length;
-  const note=document.getElementById('acc_note');
-  note.innerHTML=n===0
-    ? '本追蹤採<strong>客觀比對</strong>:每週記錄預測值,下週以中油官方實際牌價自動驗證,累積命中率與平均誤差。目前有 '+pending.length+' 筆預測待下週驗證,尚無已驗證紀錄——資料會隨每週更新自動增加。'
-    : '方向命中率＝預測的漲/跌/平方向與實際相符的比例;平均誤差＝預測牌價與實際牌價的平均差距(元/公升)。共 '+n+' 筆已驗證,'+pending.length+' 筆待驗證。';
-  if(n) note.textContent+=' 同期有 '+resolved.filter(e=>e.basedOn===e.actual).length+' 週實際持平。';
-  if(release) note.textContent+=' '+release.date+' 已按中油公告核對。';
-  const rowsAll=[...pending,...resolved].sort((a,b)=>b.predDate.localeCompare(a.predDate));
-  let html='<thead><tr><th>生效週</th><th>前一週</th><th>預測</th><th>實際</th><th>誤差</th><th>方向</th><th>結果</th></tr></thead><tbody>';
-  rowsAll.forEach(e=>{const pend=e.actual==null;const pd=dir(e.predicted-e.basedOn);const ad=pend?null:dir(e.actual-e.basedOn);
-    const res=pend?'<span class="pend">待驗證</span>':(e._hit?'<span class="hit">✓ 命中</span>':'<span class="miss">✗ 未中</span>');
-    html+='<tr><td>'+e.predDate+(e.model===2?' · 新版':'')+'</td><td>'+e.basedOn.toFixed(1)+'</td><td>'+e.predicted.toFixed(1)+' <span class="muted">('+dirWord(pd)+')</span></td><td>'+(pend?'—':e.actual.toFixed(1)+' <span class="muted">('+dirWord(ad)+')</span>')+'</td><td>'+(pend?'—':e._err.toFixed(2))+'</td><td>'+dirWord(pd)+'</td><td>'+res+'</td></tr>';});
-  html+='</tbody>';
-  document.getElementById('acc_table').innerHTML=html;
-  const box=document.getElementById('acc_tablebox'), btn=document.getElementById('accBtn');
-  let open=false;
-  btn.onclick=()=>{open=!open;box.style.display=open?'block':'none';btn.textContent=open?'隱藏每筆紀錄':'查看每筆紀錄';btn.classList.toggle('on',open);};
 }

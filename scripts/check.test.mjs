@@ -1,6 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {annualSeries,extraPages,homeSections,audit,site} from './public-pages.mjs';
 import {forecast} from './forecast.mjs';
 import {retailSeries} from './retail.mjs';
 import {announcement} from './bulletin.mjs';
@@ -114,4 +118,118 @@ test('detour costs and Taiwan opening hours support crossing midnight',()=>{
   assert.equal(math.openAt('05:00-01:00',45),true);
   assert.equal(math.openAt('05:00-01:00',65),false);
   assert.equal(math.openAt('',600),null);
+});
+
+test('annual means use days in effect and carry the last price across New Year',()=>{
+  const data={dates:['231230','240103','240105'],p95:[300,350,400],b95:[300,340,350],pd:[260,260,260]};
+  const [latest,previous]=annualSeries(data);
+  assert.deepEqual(latest.spans.map(s=>s.days),[2,2,1]);
+  assert.equal(latest.cpc.mean,34);
+  assert.equal(latest.cpc.low,'2024-01-01');
+  assert.equal(latest.cpc.high,'2024-01-05');
+  assert.equal(latest.fp.mean,32.6);
+  assert.equal(previous.cpc.mean,30);
+  assert.equal(previous.end-previous.start,2);
+});
+
+test('announcement changes the conclusion but keeps the initial prediction for the audit',()=>{
+  const d=load('data'),h=load('history');
+  const date=d.pred.predDate,quote=d.pred.predictedA95;
+  const entry=h.entries.find(r=>r.predDate===date);
+  const before=homeSections({...d,release:undefined},h);
+  assert.match(before.lead,/本站預估/);
+  assert.doesNotMatch(before.metadata,/中油已公告/);
+  assert.ok(before.forecast.includes(quote.toFixed(1)));
+  const release={...d.current,date,published:'2026-01-03',A95:quote+1,url:'https://www.cpc.com.tw/News_Content/26/12345'};
+  const after=homeSections({...d,release},h);
+  assert.match(after.lead,/中油已公告/);
+  assert.ok(after.forecast.includes('與原預測相差 1.0 元'));
+  const pending={...entry,actual:null};
+  assert.equal(audit([pending]).n,0);
+  assert.equal(audit([pending],release).mae,'1.00');
+  assert.equal(pending.actual,null);
+});
+
+test('sitemap includes every article with one canonical, distinct title, crawlable links and breadcrumb data',()=>{
+  const d=load('data'),h=load('history');
+  const pages=new Map([['',readFileSync('index.html','utf8')],...extraPages(d,h)]);
+  const xml=readFileSync('sitemap.xml','utf8');
+  const urls=[...xml.matchAll(/<loc>([^<]+)<\/loc><lastmod>\d{4}-\d\d-\d\d<\/lastmod>/g)].map(m=>m[1]);
+  assert.deepEqual(urls,[...pages.keys()].map(path=>site+path));
+  assert.ok(readFileSync('robots.txt','utf8').includes('Sitemap: '+site+'sitemap.xml'));
+  const titles=new Set(),summaries=new Set(),reached=new Set(['']);
+  for(const [path,html] of pages){
+    const url=site+path;
+    if(path)assert.equal(readFileSync(path+'index.html','utf8'),html);
+    assert.equal((html.match(/<h1\b/g)||[]).length,1,url);
+    assert.deepEqual([...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map(m=>m[1]),[url]);
+    const title=html.match(/<title>([^<]+)<\/title>/)[1];
+    const summary=html.match(/<meta name="description" content="([^"]+)"/)[1];
+    assert.ok(!titles.has(title)&&!summaries.has(summary),path);
+    titles.add(title);summaries.add(summary);
+    assert.ok(html.includes('<meta property="og:url" content="'+url+'">'));
+    const graph=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+    assert.ok(graph.some(item=>item.url===url&&item.name===title&&item.description===summary));
+    if(path){
+      const trail=graph.find(item=>item['@type']==='BreadcrumbList').itemListElement;
+      assert.equal(trail.at(-1).item,url);
+      assert.equal(trail[0].item,site);
+    }else{
+      assert.ok(title.startsWith('油價預測'));
+      assert.ok(summary.includes(d.pred.predDate));
+    }
+    const header=html.slice(0,html.indexOf('<main'));
+    assert.match(header,/id="themeBtn"[\s\S]*?href="https:\/\/sectools\.tw\/support"[^>]*>小額贊助<\/a>/);
+    assert.doesNotMatch(header,/github\.com/i);
+    assert.match(header,/class="wordmark"[^>]*><img src="\/assets\/icon\.svg/);
+    const theme=header.match(/<button [^>]*id="themeBtn"[^>]*>([\s\S]*?)<\/button>/)[1];
+    assert.equal(theme.replace(/<[^>]+>/g,'').trim(),'');
+    assert.match(theme,/class="moon"/);
+    assert.match(theme,/class="sun"/);
+    assert.match(html.slice(html.indexOf('</main>')),/GitHub 原始碼/);
+    for(const [,href] of html.matchAll(/<a [^>]*?href="([/#][^"]*)"/g)){
+      const target=new URL(href,url);
+      const key=target.pathname.slice(1);
+      assert.ok(pages.has(key),url+' links to '+href);
+      if(target.hash)assert.ok(pages.get(key).includes('id="'+target.hash.slice(1)+'"'),url+' '+href);
+      if(reached.has(path))reached.add(key);
+    }
+  }
+  assert.equal(reached.size,pages.size);
+});
+
+test('the weekly job creates a new forecast, preserves it on retry and rebuilds stable pages',t=>{
+  const cwd=mkdtempSync(join(tmpdir(),'oil-forecast-'));
+  t.after(()=>rmSync(cwd,{recursive:true,force:true}));
+  for(const name of ['index.html','sitemap.xml'])writeFileSync(join(cwd,name),readFileSync(name));
+  const run=(code)=>execFileSync(process.execPath,['--input-type=module','-e',code],{cwd});
+  const update=new URL('../fetch-data.mjs',import.meta.url).href;
+  const snapshot=new URL('../snapshot.mjs',import.meta.url).href;
+  const d=load('data');
+  // Simulate an energy administration response without writing to the repository.
+  const mock=`
+    const d=JSON.parse((await import('node:fs')).readFileSync(new URL('${new URL('../data.json',import.meta.url).href}'),'utf8'));
+    const gasoline=d.dates.map((s,i)=>({Date:'20'+s.slice(0,2)+'/'+s.slice(2,4)+'/'+s.slice(4),
+      A92:d.p92[i]/10,A95:d.p95[i]/10,A98:d.p98[i]/10,Achai:d.pd[i]/10,
+      B92:d.b92[i]/10,B95:d.b95[i]/10,B98:d.b98[i]/10,Bchai:d.bd[i]/10}));
+    const crudeoil=Array.from({length:14},(_,i)=>({Dubit:85+i,Burant:80+i,Trade:33,SurDate:'2026/01/01'}));
+    globalThis.fetch=async()=>({ok:true,json:async()=>({data:{gasoline,crudeoil}})});
+    Intl.DateTimeFormat=class { format(){return d.current.date} };
+    await import(${JSON.stringify(update)});
+  `;
+  const read=name=>readFileSync(join(cwd,name),'utf8');
+  run(mock);
+  const first=JSON.parse(read('history.json')).entries;
+  assert.equal(first.length,1);
+  assert.equal(first[0].predDate,d.pred.predDate);
+  assert.equal(first[0].predicted,JSON.parse(read('data.json')).pred.predictedA95);
+  run(mock.replace('85+i','100-i'));
+  assert.deepEqual(JSON.parse(read('history.json')).entries,first);
+  assert.equal(JSON.parse(read('data.json')).pred.predictedA95,first[0].predicted);
+  const generate=`import '${snapshot}'`;
+  run(generate);
+  const before=read('sitemap.xml').replaceAll(/<lastmod>[^<]+/g,'<lastmod>2001-01-01');
+  writeFileSync(join(cwd,'sitemap.xml'),before);
+  run(generate);
+  assert.equal(read('sitemap.xml'),before);
 });

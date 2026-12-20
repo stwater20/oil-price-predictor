@@ -57,7 +57,8 @@ async function main() {
   const estimate = forecast(series.p95.map(v=>v/10), +(dTWDL * PASSTHROUGH).toFixed(2));
 
   const predDate = nextMonday(cur.date);
-  if (predDate<=today || (existsSync('data.json') && JSON.parse(readFileSync('data.json','utf8')).current.date>cur.date))
+  const previous=existsSync('data.json')?JSON.parse(readFileSync('data.json','utf8')):null;
+  if (predDate<=today || previous?.current.date>cur.date)
     throw Error('Outdated retail prices');
 
   // 4) 寫 data.json
@@ -86,15 +87,14 @@ async function main() {
       e.correct = sgn(e.predicted - e.basedOn) === sgn(e.actual - e.basedOn);
     }
   }
-  // 附加本週最新預測（若尚未存在）
-  if (!hist.entries.some(e => e.predDate === predDate)) {
-    hist.entries.push({ model: 2, predDate, madeOn: today, basedOn: cur.A95, predicted: predictedA95, actual: null, correct: null });
-  }
   // Keep a published forecast consistent with the record on a same-week retry.
-  const previous=existsSync('data.json') && JSON.parse(readFileSync('data.json','utf8'));
   if(previous?.pred.predDate===predDate){
     data.pred=previous.pred;
     if(previous.release?.date===predDate)data.release=previous.release;
+  }
+  // 附加本週最新預測（若尚未存在）
+  if (!hist.entries.some(e => e.predDate === predDate)) {
+    hist.entries.push({ model: 2, predDate, madeOn: today, basedOn: cur.A95, predicted: data.pred.predictedA95, actual: null, correct: null });
   }
   writeFileSync('data.json',JSON.stringify(data));
   hist.updated = today;
