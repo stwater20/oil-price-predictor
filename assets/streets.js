@@ -43,22 +43,22 @@
             if (line) { ctx.strokeStyle = line; ctx.lineWidth = width; ctx.stroke(p); }
           };
           if (kind === "park") {
-            path("M-7-5v-12M6-5v-9", null, "#975a29", 2.6);
-            path("M-15-16c0-6 3-13 8-13s8 7 8 13c0 8-16 8-16 0", "#d4874a");
+            path("M-7-5v-12M6-5v-9", null, "#936320", 2.6);
+            path("M-15-16c0-6 3-13 8-13s8 7 8 13c0 8-16 8-16 0", "#e3ac38");
             path("M-11-18q0-4 3-6", null, "#ffd99a", 2);
             path("M0-14a7 7 0 1 0 14 0 7 7 0 1 0-14 0", "#f0aa55");
           } else if (kind === "station") {
-            path("M-9-8l-3 4M9-8l3 4", null, "#723f28", 2);
-            path("M-12-12v-10q0-5 5-5H7q5 0 5 5v10q0 5-5 5H-7q-5 0-5-5", "#aa5030", "#fffcf2", 2);
+            path("M-9-8l-3 4M9-8l3 4", null, "#4d3650", 2);
+            path("M-12-12v-10q0-5 5-5H7q5 0 5 5v10q0 5-5 5H-7q-5 0-5-5", "#883d98", "#fffcf2", 2);
             path("M-8-23h7v7h-7zM1-23h7v7H1zM-8-13h3v3h-3zM5-13h3v3H5z", "#fff8da");
           } else if (kind === "shop") {
-            path("M-14-4v-17h28v17z", "#ffedcf", "#b58460", 1);
-            path("M-10-15h6v11h-6zM0-15h10v8H0z", "#ad7863");
-            path("M-13-25h26l4 9q-2 4-6 0-3 4-6 0-3 4-5 0-3 4-6 0-3 4-6 0-3 4-5 0z", "#cd7950");
+            path("M-14-4v-17h28v17z", "#ffedcf", "#b39657", 1);
+            path("M-10-15h6v11h-6zM0-15h10v8H0z", "#995599");
+            path("M-13-25h26l4 9q-2 4-6 0-3 4-6 0-3 4-5 0-3 4-6 0-3 4-6 0-3 4-5 0z", "#e9ab36");
             path("M-9-25h4l-1 9q-3 4-6 0zM0-25h4l1 9q-3 4-5 0zM9-25h4l4 9q-2 4-6 0z", "#ffe8b8");
           } else {
             path("M-15-4v-15h30v15", "#ffefd3", "#b99169", 1);
-            path("M-18-18l4-6h28l4 6z", "#da8658");
+            path("M-18-18l4-6h28l4 6z", "#e6b455");
             path("M-11-15h4v4h-4zM-3-15h6v11h-6zM7-15h4v4H7z", "#745140");
             path("M-4-19v-7l4-3 4 3v7", "#fff2ce", "#b99169", 1);
           }
@@ -98,7 +98,7 @@
       c.setTransform(scale, 0, 0, scale, x, y);
       c.fillStyle = "#b48655";
       c.fillRect(-1, -8, 2, 8);
-      c.fillStyle = scale === .75 ? "#f5bc74" : "#dd995f";
+      c.fillStyle = scale === .75 ? "#f5bc74" : "#e5b454";
       c.beginPath();
       c.ellipse(0, -12, 7, 9, 0, 0, Math.PI * 2);
       c.fill();
@@ -111,7 +111,7 @@
       area("land", "#f6e3c7", grass), area("sites", "#f8dbb3", park),
       area("land", "#f8dbb3", park), area("sites", "#f4e3cc", school),
       { dataLayer: "land", filter: park, minzoom: 15, symbolizer: new P.PolygonSymbolizer({ pattern: grove }) },
-      area("sites", "#f9ecd8", grass), area("sites", "#f7dfd6", kind("hospital")),
+      area("sites", "#f9ecd8", grass), area("sites", "#f4e4f5", kind("hospital")),
       area("ocean", "#d0cbca"), area("water_polygons", "#d0cbca"),
       line("water_lines", null, "#d0cbca", z => size(z, 3)),
       area("buildings", "#e2ddcd", null, 15),
@@ -133,9 +133,9 @@
       { dataLayer: "place_labels", maxzoom: 14,
         filter: (z, f) => ["city", "town", "suburb"].includes(f.props.kind) ||
           (z >= 13 && ["village", "quarter", "neighbourhood"].includes(f.props.kind)),
-        symbolizer: new P.Padding(14, new P.CenteredTextSymbolizer(label(14, "#4d3835"))) },
+        symbolizer: new P.Padding(14, new P.CenteredTextSymbolizer(label(14, "#443747"))) },
       { dataLayer: "public_transport", minzoom: 14, filter: kind("station"),
-        symbolizer: landmark("station", "#75351f") },
+        symbolizer: landmark("station", "#65336d") },
       { dataLayer: "street_labels", minzoom: 13, filter: major,
         symbolizer: new P.LineLabelSymbolizer(label(13, "#655e50")) },
       { dataLayer: "pois", minzoom: 15, filter: (_, f) => f.props.leisure === "park",

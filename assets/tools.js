@@ -299,7 +299,7 @@
     el('locate').textContent=autoLocate?'定位':'選點';
     position=point;
     here?.remove();
-    here=L.circleMarker(position,{radius:8,color:'white',weight:3,fillColor:'#d5420b',fillOpacity:1,interactive:false}).addTo(map);
+    here=L.circleMarker(position,{radius:8,color:'white',weight:3,fillColor:'#ba268e',fillOpacity:1,interactive:false}).addTo(map);
     area=null;el('query').value='';note('');
     map.setView(position,Math.max(14,map.getZoom()),{animate:false});
     refresh();

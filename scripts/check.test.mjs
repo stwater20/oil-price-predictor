@@ -184,6 +184,7 @@ test('sitemap includes every article with one canonical, distinct title, crawlab
     // The same files must resolve on the public site and below a local project folder.
     const mark=header.match(/class="wordmark"[^>]*><img src="([^"]+)"/)[1];
     assert.equal(mark,header.match(/rel="icon" href="([^"]+)"/)[1]);
+    assert.match(header,/class="roadLight"[^>]*viewBox="0 0 64 64"/);
     for(const base of [site,'file:///preview/project/']){
       const document=new URL(path+'index.html',base);
       assert.equal(new URL(mark,document).pathname,new URL('assets/icon.svg',base).pathname);
@@ -262,10 +263,21 @@ test('cover, vehicle, and home screen icons are local and have the declared dime
   assert.deepEqual([photo.readUIntLE(24,3)+1,photo.readUIntLE(27,3)+1],[+width,+height]);
   const lighting=html.match(/<svg class="lighting"[\s\S]*?<\/svg>/)[0];
   assert.ok(lighting.includes(`viewBox="0 0 ${width} ${height}"`));
-  for(const [,id] of lighting.matchAll(/(?:url\(#|href="#)([\w-]+)/g)){
-    assert.ok(lighting.includes(`id="${id}"`),'Missing lighting element '+id);
-    assert.equal(html.split(`id="${id}"`).length,2,'Duplicate SVG ID '+id);
-  }
   assert.ok(html.includes('class="stationScene"'));
   assert.deepEqual([...html.matchAll(/data-style="([^"]+)"/g)].map(m=>m[1]),['studio','coast']);
+});
+
+test('animated logo, car lights and shareable illustrations resolve their own SVG references',()=>{
+  const html=readFileSync('index.html','utf8');
+  const scenes=[...html.matchAll(/<svg class="(roadLight|lighting|refueling|stationScene)"[\s\S]*?<\/svg>/g)];
+  assert.deepEqual(scenes.map(([,name])=>name),['roadLight','lighting','refueling','stationScene']);
+  for(const [svg,name] of scenes){
+    for(const [,id] of svg.matchAll(/(?:url\(#|href="#)([\w-]+)/g)){
+      assert.ok(svg.includes(`id="${id}"`),name+' is missing '+id);
+      assert.equal(html.split(`id="${id}"`).length,2,'Duplicate SVG ID '+id);
+    }
+  }
+  const pump=scenes.find(([,name])=>name==='refueling')[0];
+  assert.match(pump,/id="pumpGrade"[^>]*>95<\/text>/);
+  assert.match(pump,/class="flow" href="#feedLine"/);
 });

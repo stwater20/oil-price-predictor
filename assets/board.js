@@ -12,7 +12,7 @@ document.addEventListener('themechange',recolorCharts);
 const coupe=document.getElementById('coupe');
 function lightStudio(){
   if(!coupe.naturalWidth)return;
-  const studio=coupe.parentElement;
+  const studio=coupe.closest('.studio');
   studio.classList.add('ready');
   if('IntersectionObserver' in window){
     new IntersectionObserver(([entry])=>studio.classList.toggle('away',!entry.isIntersecting)).observe(studio);
@@ -138,11 +138,15 @@ function calculate(){
 }
 function selectFuel(button){
   selected=button;
+  const key=button.dataset.fuel.slice(1);
+  const pump=byId('pumpGrade');
+  pump.textContent=key==='d'?'柴油':key==='95'&&supplier==='B'?'95+':key;
+  pump.setAttribute('font-size',key==='d'?92:pump.textContent.length===3?106:134);
   for(const el of fuels)el.setAttribute('aria-pressed',el===button);
   memo('fuel',button.dataset.fuel);
   headline();
   calculate();
-  if(DATA)updateHistory('p'+button.dataset.fuel.slice(1));
+  if(DATA)updateHistory('p'+key);
 }
 function applyPrices(d){
   const today=taipeiDate().replaceAll('-','/');

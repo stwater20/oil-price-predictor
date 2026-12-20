@@ -136,15 +136,16 @@ const Driving = (()=>{
 
   // Paint a static copy of the same SVG into the share card. No maps, personal
   // records or external resources are embedded in the exported image.
-  async function coastArtwork(){
-    const scene=document.querySelector('.stationScene');
+  async function artwork(scene){
     const svg=scene.cloneNode(true);
     svg.setAttribute('xmlns','http://www.w3.org/2000/svg');
-    const colors=getComputedStyle(scene);
-    for(const key of ['sky','haze','sunset','ridge','far','near','sea','deep','street','glass','beam'])
-      svg.style.setProperty('--'+key,colors.getPropertyValue('--'+key));
-    const mode=document.documentElement.dataset.theme;
-    svg.querySelectorAll(mode==='dark'?'.day':'.night').forEach(n=>n.remove());
+    if(scene.classList.contains('stationScene')){
+      const colors=getComputedStyle(scene);
+      for(const key of ['sky','haze','sunset','ridge','far','near','sea','deep','street','glass','beam'])
+        svg.style.setProperty('--'+key,colors.getPropertyValue('--'+key));
+      const mode=document.documentElement.dataset.theme;
+      svg.querySelectorAll(mode==='dark'?'.day':'.night').forEach(n=>n.remove());
+    }
     const image=new Image();
     image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg));
     await image.decode();
@@ -164,26 +165,34 @@ const Driving = (()=>{
     const icon=document.querySelector('.wordmark img');
     const title=cover?'下週油價怎麼走？':el('headline').textContent;
     if(!cover&&style==='coast'){
-      ctx.drawImage(await coastArtwork(),0,0,1200,288);
+      ctx.drawImage(await artwork(document.querySelector('.stationScene')),0,0,1200,288);
       const shade=ctx.createLinearGradient(0,0,720,0);
-      shade.addColorStop(0,'#341b18');shade.addColorStop(.48,'#341b18ef');shade.addColorStop(1,'#341b1800');
+      shade.addColorStop(0,'#311837');shade.addColorStop(.48,'#311837ef');shade.addColorStop(1,'#31183700');
       ctx.fillStyle=shade;ctx.fillRect(0,0,720,288);
       label(el('newsTag').textContent,112,70,32,'#ffd08a');
       label(title,45,163,title.length>8?50:64,'#fff',800);
-      label('台灣油價預測',46,231,31,'#ffead4',500);
+      label('台灣油價預測',46,231,31,'#ffecff',500);
     }else{
       const bg=ctx.createLinearGradient(0,0,0,canvas.height);
-      bg.addColorStop(0,dark?'#080808':'#fff');
-      bg.addColorStop(.38,dark?'#362c27':'#faf1e8');
+      bg.addColorStop(0,dark?'#110c12':'#fff');
+      bg.addColorStop(.38,dark?'#3a2340':'#f7eafa');
       bg.addColorStop(1,cssv('--bg'));
       ctx.fillStyle=bg;ctx.fillRect(0,0,1200,cover?630:288);
       const coupe=el('coupe');
+      const dispenser=document.querySelector('.refueling');
+      const {width,height}=dispenser.viewBox.baseVal;
+      const scale=(cover?733:645)/width;
+      ctx.save();
       try{
         await coupe.decode();
+        ctx.translate(cover?455:538,cover?137:25);
+        ctx.scale(scale,scale);
         ctx.filter=getComputedStyle(coupe).filter;
-        ctx.drawImage(coupe,cover?455:538,cover?130:14,cover?733:645,cover?293:258);
-      }catch{/* Keep the dated prices legible even when the photo is unavailable. */}
-      finally{ctx.filter='none';}
+        ctx.drawImage(coupe,0,height*.1,coupe.naturalWidth,coupe.naturalHeight);
+        ctx.filter='none';
+        ctx.drawImage(await artwork(dispenser),0,0,width,height);
+      }catch{/* Keep the dated prices legible even when the artwork is unavailable. */}
+      finally{ctx.restore();}
       label('台灣油價預測',111,70,34,ink);
       label(title,45,cover?235:165,title.length>8?44:56,ink);
       label(cover?'中油與台塑汽柴油牌價':el('newsTag').textContent,47,cover?305:225,32,accent,600);
@@ -196,7 +205,8 @@ const Driving = (()=>{
       label(book.rates.date+' 起各油品參考牌價',45,370,39,ink);
       label('元／公升',1015,369,29,sub,500);
       const cols=[45,287,522,755,969];
-      ['','92 無鉛','95 系列','98 無鉛','超級柴油'].forEach((t,i)=>label(t,cols[i],452,33,sub,500));
+      const colors=[sub,cssv('--g92'),cssv('--g95'),cssv('--g98'),cssv('--gd')];
+      ['','92 無鉛','95 系列','98 無鉛','超級柴油'].forEach((t,i)=>label(t,cols[i],452,33,colors[i],600));
       for(const [prefix,y] of [['A',544],['B',647]]){
         label(suppliers[prefix],45,y,41,ink);
         ['92','95','98','d'].forEach((k,i)=>label(book.rates[prefix+k]?.toFixed(1)??'—',cols[i+1],y,55,ink,600));

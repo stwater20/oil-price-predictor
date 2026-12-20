@@ -24,7 +24,14 @@ const link=(url,title)=>`<a href="${url}">${title}</a>`;
 function masthead(prefix=''){
   const home=!prefix;
   const root=home?'':'/';
-  const mark=`<a class="wordmark" href="${home?'#top':'/'}"><img src="${prefix}assets/icon.svg?v=ember" width="34" height="34" alt=""><span>台灣油價預測</span></a>`;
+  const mark=`<a class="wordmark" href="${home?'#top':'/'}"><img src="${prefix}assets/icon.svg?v=roadlight" width="38" height="38" alt="">
+    <svg class="roadLight" aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke-linecap="round">
+      <path id="centerline" pathLength="100" d="M25.5 60C17.8 44.6 36.4 43 39.8 33C41.8 27.3 39.3 23.2 34 18"/>
+      <use href="#centerline" stroke="#ffb900" stroke-opacity=".65" stroke-width="10" style="--trail:23px"/>
+      <use href="#centerline" stroke="#ffe262" stroke-width="5" style="--trail:14px"/>
+      <use href="#centerline" stroke="white" stroke-width="7" style="--trail:3px"/>
+    </svg>
+    <span>台灣油價預測</span></a>`;
   return `<header class="${home?'topbar':'mast'}">
   ${home?'<h1 class="brand">'+mark+'</h1>':mark}
   <nav class="jump" aria-label="主要導覽">
@@ -43,7 +50,7 @@ function masthead(prefix=''){
 
 function metadata(path,title,description,crumbs=[]){
   const url=site+path;
-  const image=site+'og.png?v=ember';
+  const image=site+'og.png?v=roadlight';
   const graph=path?[{'@type':'BreadcrumbList',itemListElement:crumbs.map(([name,p],i)=>({
     '@type':'ListItem',position:i+1,name,item:site+p
   }))}]:[
@@ -183,10 +190,10 @@ function article({path,title,summary,heading,body,trail=[]}){
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="index,follow,max-image-preview:large">
 ${metadata(path,title,summary,crumbs)}
-<link rel="icon" href="${prefix}assets/icon.svg?v=ember" type="image/svg+xml">
-<link rel="apple-touch-icon" href="${prefix}assets/icon-192.png?v=ember">
-<link rel="stylesheet" href="${prefix}assets/reading.css?v=ember">
-<script defer src="${prefix}assets/reading.js?v=ember"></script>
+<link rel="icon" href="${prefix}assets/icon.svg?v=roadlight" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${prefix}assets/icon-192.png?v=roadlight">
+<link rel="stylesheet" href="${prefix}assets/reading.css?v=roadlight">
+<script defer src="${prefix}assets/reading.js?v=roadlight"></script>
 </head>
 <body>
 ${masthead(prefix)}

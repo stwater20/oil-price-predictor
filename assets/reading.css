@@ -1,16 +1,18 @@
 /* Type, colors and navigation shared across the dashboard and its guides. */
 :root{
   color-scheme:light;
-  --bg:#f6f5f3;--card:#fff;--card2:#f6f5f3;--track:#eeece9;--thumb:#fff;--line:#e3dfdb;
-  --ink:#211f1e;--sub:#65615d;--brand:#bd390d;--action:#c13b0c;--wash:#fff3eb;
-  --tick:#6c655f;--grid:#00000012;--g92:#a76711;--g95:#ca430f;--g98:#933a59;--gd:#56514b;
-  --edge:0 2px 4px #24160802,0 8px 28px #24160805
+  --bg:#f7f5f8;--card:#fff;--card2:#f6f4f7;--track:#efecf1;--thumb:#fff;--line:#e6e0e8;
+  --ink:#211d24;--sub:#655e68;--brand:#8025b4;--action:#8626bb;--wash:#f4eaff;
+  --tick:#746778;--grid:#00000012;--g92:#a45100;--g95:#8025b4;--g98:#a51f83;--gd:#795b00;
+  --t92:#fff0dc;--t95:#f3e7ff;--t98:#ffeaf8;--td:#fff5c5;
+  --edge:0 2px 4px #38134a02,0 8px 28px #38134a06
 }
 :root[data-theme=dark]{
   color-scheme:dark;
-  --bg:#101010;--card:#1e1d1c;--card2:#292827;--track:#33312f;--thumb:#5b5754;--line:#3f3c39;
-  --ink:#faf8f5;--sub:#bfbab5;--brand:#ff925d;--action:#c13b0c;--wash:#402319;
-  --tick:#bbb6af;--grid:#ffffff15;--g92:#ffcf7b;--g95:#ff925d;--g98:#ff96b7;--gd:#dcd6cd;
+  --bg:#110f13;--card:#201d22;--card2:#2a262d;--track:#342f37;--thumb:#5d5363;--line:#443e48;
+  --ink:#fcf8fd;--sub:#c3bac8;--brand:#dba2ff;--action:#912dbe;--wash:#382345;
+  --tick:#bfb6c4;--grid:#ffffff15;--g92:#ffba6c;--g95:#dba2ff;--g98:#ff9add;--gd:#ffda56;
+  --t92:#412c1c;--t95:#3f2453;--t98:#452039;--td:#3b3215;
   --edge:0 8px 24px #0001
 }
 *{box-sizing:border-box}
@@ -31,10 +33,23 @@ a{color:var(--brand);text-decoration:none}
 .topbar,.mast{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;white-space:nowrap;position:relative;z-index:1}
 .brand{margin:0;font-size:inherit}
 .topbar .wordmark,.mast .wordmark{
-  display:flex;align-items:center;gap:7px;font-size:20px;letter-spacing:-.55px;
+  position:relative;display:flex;align-items:center;gap:7px;font-size:20px;letter-spacing:-.55px;
   color:var(--ink);text-decoration:none;font-weight:700;line-height:1.2
 }
-.wordmark img{width:34px;height:34px;flex:none}
+.wordmark{--logo:38px}
+.wordmark img,.roadLight{width:var(--logo);height:var(--logo);flex:none}
+.roadLight{position:absolute;left:0;top:0;pointer-events:none;display:none}
+@media(prefers-reduced-motion:no-preference){
+  .roadLight{display:block}
+  .roadLight use{stroke-dasharray:var(--trail) 150px;animation:roadTravel 4s cubic-bezier(.32,.05,.55,1) infinite}
+  .roadLight use:first-of-type{filter:blur(1.6px)}
+}
+@keyframes roadTravel{
+  0%,5%{stroke-dashoffset:var(--trail);opacity:0}
+  16%,47%{opacity:1}
+  63%{opacity:0}
+  73%,100%{stroke-dashoffset:calc(var(--trail) - 118px);opacity:0}
+}
 .jump,.utilities,.actions{display:flex;align-items:center;gap:12px}
 .jump{gap:clamp(24px,3.6vw,50px);font-size:14px}
 .jump a,.mast .jump a{color:var(--ink);padding:12px 0;text-decoration:none;font-weight:500}
@@ -52,7 +67,7 @@ a{color:var(--brand);text-decoration:none}
 @media(max-width:640px){
   .topbar,.mast{min-height:58px;gap:6px}
   .topbar .wordmark,.mast .wordmark{gap:4px;font-size:18px}
-  .wordmark img{width:30px;height:30px}
+  .wordmark{--logo:33px}
   .utilities,.actions{gap:4px}
   .utilities .support,.actions .support{font-size:13px;padding-inline:13px;min-height:35px}
 }

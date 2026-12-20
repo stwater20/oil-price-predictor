@@ -2,17 +2,18 @@
 
 ## 首頁與圖示
 
-- [油滴公路標誌](assets/icon.svg)用 SVG 畫出橙紅色油滴、彎道與車道線。網站頁首與瀏覽器分頁使用這份向量檔。[192 像素](assets/icon-192.png)及 [512 像素](assets/icon-512.png) 的手機圖示由同一份 SVG 輸出。
+- [油滴公路標誌](assets/icon.svg)用 SVG 畫出金黃色油滴、彎道與車道線。[共用頁首](scripts/public-pages.mjs)在標誌上疊加一條沿著彎道中心的路徑，用三道不同長度的光線畫出移動的車燈。瀏覽器分頁與[192 像素](assets/icon-192.png)及 [512 像素](assets/icon-512.png) 的手機圖示保留靜態標誌。
 - [首頁](index.html)裡的地圖、優惠券、紀錄本、車輛、提醒與日夜切換圖示使用行內 SVG。字體由裝置的系統字型提供。
 - [銀色跑車](assets/silver-coupe.webp)由 OpenAI 內建圖片生成工具依下方文字描述產生，輸入只有文字，未提供參考圖。透明 PNG 以原始尺寸 1983 × 793 轉為 WebP，保留透明度。車輛為示意圖，不代表特定廠牌或車款。
 - [首頁](index.html)的 `lighting` SVG 依跑車原圖的座標繪製。車頭燈條、近燈與尾燈分別控制亮度，反光沿引擎蓋、車窗和車門的輪廓移動。更換車圖時，需要一併對齊 SVG 的燈具與裁切路徑。
+- 加油機、油管、油槍和車身加油口以 `refueling` SVG 繪製。金色光線從加油機沿油管移向車身，顯示窗會隨選擇的供油商與油品變化。進度條是動畫示意。
 - [coast.css](assets/coast.css) 設定車身銀色調、8 秒的光影循環與減少動態效果時的靜態燈光。[board.js](assets/board.js) 在跑車圖片載入後啟動燈光，畫面捲離時暫停。[reading.css](assets/reading.css) 定義全站深淺配色。
 
 ## 插畫與分享圖
 
 「油價提醒」沿用本站的日夜海岸插畫。車窗裡的柴犬、燈塔、海面、加油站與機車由 [index.html](index.html) 裡的 `stationScene` SVG 組成。
 
-[driving.js](assets/driving.js) 的 `drawCard` 使用 Canvas 排版，預設畫銀色跑車版，也可以選海岸插畫版。分享圖使用公開牌價，沒有個人定位或加油紀錄。[社群預覽圖](og.png) 由 `Driving.drawCard(true)` 產生，尺寸為 1200 × 630，不含會過期的數字。
+[driving.js](assets/driving.js) 的 `drawCard` 使用 Canvas 排版，預設畫跑車加油版，也可以選海岸插畫版。分享圖使用公開牌價，沒有個人定位或加油紀錄。[社群預覽圖](og.png) 由 `Driving.drawCard(true)` 產生，尺寸為 1200 × 630，不含會過期的牌價。
 
 地圖使用第三方圖資和函式庫，來源與授權見 [README](README.md)、[街圖元件授權](assets/streets.LICENSE) 及 [vendor](assets/vendor/)。
 
