@@ -1,0 +1,29 @@
+name: Check weekend CPC bulletin
+on:
+  schedule:
+    # Saturday and Sunday afternoon / evening, Taiwan time
+    - cron: '21 7,12 * * 6,0'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: weekend-bulletin
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/bulletin.mjs
+      - run: node snapshot.mjs
+      - run: node --test scripts/check.test.mjs
+      - name: Publish verified bulletin
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data.json index.html
+          if ! git diff --cached --quiet; then
+            git commit -m "更新中油週末公告"
+            git push
+          fi

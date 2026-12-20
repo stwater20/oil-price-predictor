@@ -1,0 +1,18 @@
+{
+  "name": "台灣油價預測與加油站地圖",
+  "short_name": "台灣油價",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#142c52",
+  "theme_color": "#142c52",
+  "icons": [
+    {"src":"assets/icon-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"assets/icon-512.png","sizes":"512x512","type":"image/png"}
+  ],
+  "shortcuts": [
+    {"name":"找附近加油站","url":"./#stations"},
+    {"name":"加油優惠","url":"./#deals"},
+    {"name":"加油紀錄","url":"./#journal"}
+  ]
+}

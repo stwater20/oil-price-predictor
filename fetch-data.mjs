@@ -1,6 +1,7 @@
 // 每週自動更新：重抓中油零售油價與國際原油，重算 7D3B 預測，
 // 產出 data.json 並更新 history.json（回填實際牌價、附加最新預測）。
 // 由 GitHub Action 執行；Node 18+ 內建 fetch / FormData。
+import { retailSeries } from './scripts/retail.mjs';
 import { forecast } from './scripts/forecast.mjs';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 
@@ -30,13 +31,13 @@ async function post(path, obj) {
 }
 
 async function main() {
-  const today = ymd(new Date());
+  const today = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei'}).format(new Date()).replaceAll('-','/');
 
-  // 1) 零售油價（週）2019 至今
-  const rj = await post('/Gasoline/RetailPrice/load', { start: '2019/01/01', end: today });
-  const retail = [...rj.data.gasoline].reverse()          // 由舊到新
-    .map(r => ({ date: r.Date, A92: r.A92, A95: r.A95, A98: r.A98, Ad: r.Achai }));
-  const cur = retail[retail.length - 1];
+  // 1) 零售油價（週）2002 至今
+  const rj = await post('/Gasoline/RetailPrice/load', { start: '2002/01/01', end: today });
+  const series = retailSeries(rj.data.gasoline,today);
+  if(series.dates.length<950)throw Error('Incomplete retail history');
+  const cur = series.current;
 
   // 2) 國際原油（日）：杜拜/布蘭特/匯率
   const cj = await post('/CrudeOil/CrudeOil/load', { unit: 'day' });
@@ -53,14 +54,13 @@ async function main() {
   const dUSD = a1 - a0;
   const dTWDL = dUSD * fx / BARREL_L;
   if (n<14 || !Number.isFinite(fx) || fx<=0) throw Error('Invalid crude data');
-  const estimate = forecast(retail.map(r=>r.A95), +(dTWDL * PASSTHROUGH).toFixed(2));
-  const {predictedA95, predDelta} = estimate;
+  const estimate = forecast(series.p95.map(v=>v/10), +(dTWDL * PASSTHROUGH).toFixed(2));
+
   const predDate = nextMonday(cur.date);
   if (predDate<=today || (existsSync('data.json') && JSON.parse(readFileSync('data.json','utf8')).current.date>cur.date))
     throw Error('Outdated retail prices');
 
   // 4) 寫 data.json
-  const enc = v => Math.round(v * 10);
   const data = {
     generated: today, fx: +fx.toFixed(3),
     pred: {
@@ -68,16 +68,13 @@ async function main() {
       thisWeek7D3B: +a1.toFixed(2), lastWeek7D3B: +a0.toFixed(2), dUSD: +dUSD.toFixed(2),
       dTWDL: +dTWDL.toFixed(3), passthrough: PASSTHROUGH, fx: +fx.toFixed(3),
     },
-    current: { date: cur.date, A92: cur.A92, A95: cur.A95, A98: cur.A98, Ad: cur.Ad },
+    ...series,
     crudeDaily: dyAll.map(d => [d.SurDate.slice(5).replace('/', ''), d.Dubit, d.Burant]),
-    dates: retail.map(r => r.date.slice(2).replace(/\//g, '')),
-    p92: retail.map(r => enc(r.A92)), p95: retail.map(r => enc(r.A95)),
-    p98: retail.map(r => enc(r.A98)), pd: retail.map(r => enc(r.Ad)),
   };
 
 
   // 5) 更新 history.json
-  const retailByDate = new Map(retail.map(r => [r.date, r.A95]));
+  const retailByDate = new Map(series.dates.map((d,i)=>['20'+d.slice(0,2)+'/'+d.slice(2,4)+'/'+d.slice(4),series.p95[i]/10]));
   let hist = { updated: today, note: '每週由 GitHub Action 自動更新。', entries: [] };
   if (existsSync('history.json')) hist = JSON.parse(readFileSync('history.json', 'utf8'));
 
@@ -95,11 +92,15 @@ async function main() {
   }
   // Keep a published forecast consistent with the record on a same-week retry.
   const previous=existsSync('data.json') && JSON.parse(readFileSync('data.json','utf8'));
-  if(previous?.pred.predDate===predDate) data.pred=previous.pred;
+  if(previous?.pred.predDate===predDate){
+    data.pred=previous.pred;
+    if(previous.release?.date===predDate)data.release=previous.release;
+  }
   writeFileSync('data.json',JSON.stringify(data));
   hist.updated = today;
   writeFileSync('history.json', JSON.stringify(hist, null, 2));
 
+  const {predictedA95,predDelta}=data.pred;
   console.log(`OK: ${cur.date} 95=${cur.A95} -> ${predDate} 預測 ${predictedA95} (${predDelta >= 0 ? '+' : ''}${predDelta})`);
 }
 
