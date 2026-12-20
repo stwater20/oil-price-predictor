@@ -24,7 +24,7 @@ const link=(url,title)=>`<a href="${url}">${title}</a>`;
 function masthead(prefix=''){
   const home=!prefix;
   const root=home?'':'/';
-  const mark=`<a class="wordmark" href="${home?'#top':'/'}"><img src="${prefix}assets/icon.svg?v=roadlight" width="38" height="38" alt="">
+  const mark=`<a class="wordmark" href="${home?'#top':'/'}"><img src="${prefix}assets/icon.svg?v=ride" width="38" height="38" alt="">
     <svg class="roadLight" aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke-linecap="round">
       <path id="centerline" pathLength="100" d="M25.5 60C17.8 44.6 36.4 43 39.8 33C41.8 27.3 39.3 23.2 34 18"/>
       <use href="#centerline" stroke="#ffb900" stroke-opacity=".65" stroke-width="10" style="--trail:23px"/>
@@ -50,7 +50,7 @@ function masthead(prefix=''){
 
 function metadata(path,title,description,crumbs=[]){
   const url=site+path;
-  const image=site+'og.png?v=roadlight';
+  const image=site+'og.png?v=ride';
   const graph=path?[{'@type':'BreadcrumbList',itemListElement:crumbs.map(([name,p],i)=>({
     '@type':'ListItem',position:i+1,name,item:site+p
   }))}]:[
@@ -190,10 +190,10 @@ function article({path,title,summary,heading,body,trail=[]}){
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="index,follow,max-image-preview:large">
 ${metadata(path,title,summary,crumbs)}
-<link rel="icon" href="${prefix}assets/icon.svg?v=roadlight" type="image/svg+xml">
-<link rel="apple-touch-icon" href="${prefix}assets/icon-192.png?v=roadlight">
-<link rel="stylesheet" href="${prefix}assets/reading.css?v=roadlight">
-<script defer src="${prefix}assets/reading.js?v=roadlight"></script>
+<link rel="icon" href="${prefix}assets/icon.svg?v=ride" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${prefix}assets/icon-192.png?v=ride">
+<link rel="stylesheet" href="${prefix}assets/reading.css?v=ride">
+<script defer src="${prefix}assets/reading.js?v=ride"></script>
 </head>
 <body>
 ${masthead(prefix)}

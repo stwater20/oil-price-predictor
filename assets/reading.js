@@ -7,7 +7,7 @@
   function apply(){
     document.documentElement.dataset.theme=theme;
     const tint=document.querySelector('meta[name="theme-color"]');
-    if(tint)tint.content=theme==='dark'?'#110f13':'#f7f5f8';
+    if(tint)tint.content=theme==='dark'?'#10100f':'#f7f6f3';
     button.title=theme==='dark'?'切換至淺色模式':'切換至深色模式';
     button.setAttribute('aria-label',button.title);
     button.hidden=false;

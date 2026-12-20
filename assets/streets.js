@@ -48,12 +48,12 @@
             path("M-11-18q0-4 3-6", null, "#ffd99a", 2);
             path("M0-14a7 7 0 1 0 14 0 7 7 0 1 0-14 0", "#f0aa55");
           } else if (kind === "station") {
-            path("M-9-8l-3 4M9-8l3 4", null, "#4d3650", 2);
-            path("M-12-12v-10q0-5 5-5H7q5 0 5 5v10q0 5-5 5H-7q-5 0-5-5", "#883d98", "#fffcf2", 2);
+            path("M-9-8l-3 4M9-8l3 4", null, "#4d3d31", 2);
+            path("M-12-12v-10q0-5 5-5H7q5 0 5 5v10q0 5-5 5H-7q-5 0-5-5", "#925509", "#fffcf2", 2);
             path("M-8-23h7v7h-7zM1-23h7v7H1zM-8-13h3v3h-3zM5-13h3v3H5z", "#fff8da");
           } else if (kind === "shop") {
             path("M-14-4v-17h28v17z", "#ffedcf", "#b39657", 1);
-            path("M-10-15h6v11h-6zM0-15h10v8H0z", "#995599");
+            path("M-10-15h6v11h-6zM0-15h10v8H0z", "#a76922");
             path("M-13-25h26l4 9q-2 4-6 0-3 4-6 0-3 4-5 0-3 4-6 0-3 4-6 0-3 4-5 0z", "#e9ab36");
             path("M-9-25h4l-1 9q-3 4-6 0zM0-25h4l1 9q-3 4-5 0zM9-25h4l4 9q-2 4-6 0z", "#ffe8b8");
           } else {
@@ -111,7 +111,7 @@
       area("land", "#f6e3c7", grass), area("sites", "#f8dbb3", park),
       area("land", "#f8dbb3", park), area("sites", "#f4e3cc", school),
       { dataLayer: "land", filter: park, minzoom: 15, symbolizer: new P.PolygonSymbolizer({ pattern: grove }) },
-      area("sites", "#f9ecd8", grass), area("sites", "#f4e4f5", kind("hospital")),
+      area("sites", "#f9ecd8", grass), area("sites", "#f4e6d0", kind("hospital")),
       area("ocean", "#d0cbca"), area("water_polygons", "#d0cbca"),
       line("water_lines", null, "#d0cbca", z => size(z, 3)),
       area("buildings", "#e2ddcd", null, 15),
@@ -133,9 +133,9 @@
       { dataLayer: "place_labels", maxzoom: 14,
         filter: (z, f) => ["city", "town", "suburb"].includes(f.props.kind) ||
           (z >= 13 && ["village", "quarter", "neighbourhood"].includes(f.props.kind)),
-        symbolizer: new P.Padding(14, new P.CenteredTextSymbolizer(label(14, "#443747"))) },
+        symbolizer: new P.Padding(14, new P.CenteredTextSymbolizer(label(14, "#443c32"))) },
       { dataLayer: "public_transport", minzoom: 14, filter: kind("station"),
-        symbolizer: landmark("station", "#65336d") },
+        symbolizer: landmark("station", "#654218") },
       { dataLayer: "street_labels", minzoom: 13, filter: major,
         symbolizer: new P.LineLabelSymbolizer(label(13, "#655e50")) },
       { dataLayer: "pois", minzoom: 15, filter: (_, f) => f.props.leisure === "park",
@@ -145,7 +145,7 @@
       { dataLayer: "street_labels", minzoom: 16, filter: local,
         symbolizer: new P.LineLabelSymbolizer(label(11.5, "#706e60")) },
       { dataLayer: "water_polygons_labels", minzoom: 12,
-        symbolizer: new P.CenteredTextSymbolizer(label(12, "#63585d")) },
+        symbolizer: new P.CenteredTextSymbolizer(label(12, "#635e58")) },
       { dataLayer: "pois", minzoom: 16, filter: (z, f) => ["supermarket", "bakery"].includes(f.props.shop)
           || (z >= 17 && f.props.shop === "convenience"),
         symbolizer: new P.Padding(8, landmark("shop", "#7a5737")) }

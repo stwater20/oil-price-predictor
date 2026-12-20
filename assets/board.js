@@ -8,19 +8,6 @@ let DATA, histChart, crudeChart;
 
 document.addEventListener('themechange',recolorCharts);
 
-// Start the lamps only once the car is present. Pause the scene below the fold.
-const coupe=document.getElementById('coupe');
-function lightStudio(){
-  if(!coupe.naturalWidth)return;
-  const studio=coupe.closest('.studio');
-  studio.classList.add('ready');
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(([entry])=>studio.classList.toggle('away',!entry.isIntersecting)).observe(studio);
-  }
-}
-if(coupe.complete)lightStudio();
-else coupe.addEventListener('load',lightStudio,{once:true});
-
 /* ---------- share ---------- */
 function share(kind){
   const u=encodeURIComponent(SHARE_URL), t=encodeURIComponent(SHARE_TEXT);
@@ -48,11 +35,63 @@ const taipeiDate=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei'}).f
 const suppliers={A:'中油',B:'台塑'};
 const gradeName=(key,supplier)=>key==='95'&&supplier==='B'?'95+ 無鉛':FUEL['p'+key].n;
 let book,selected=fuels[1],supplier='A',byCash=false,period=12;
+const unsaved=new Map();
 function memo(k,value){
+  if(value===undefined&&unsaved.has(k))return unsaved.get(k);
   try{
     if(value===undefined)return localStorage.getItem('oil.'+k);
     localStorage.setItem('oil.'+k,value);
-  }catch{}
+    unsaved.delete(k);
+  }catch{
+    if(value!==undefined)unsaved.set(k,String(value));
+  }
+}
+
+/* ---------- vehicle, pump and calculator ---------- */
+const studio=document.querySelector('.studio');
+const rideChoice=document.querySelector('.rideChoice');
+const rides={
+  car:{photo:byId('coupe'),bounds:[0,90,1983,793],pumpX:0,liters:[5,25,40,50],cash:[100,300,500,1000],preset:2},
+  bike:{photo:byId('motorbike'),bounds:[290,18,1224,816],pumpX:-292,liters:[3,5,8,12],cash:[100,150,200,300],preset:1}
+};
+let ride=memo('ride')==='bike'?'bike':'car';
+function rideMemo(key,value){
+  // Keep existing car preferences intact.
+  return memo((ride==='bike'?'bike.':'')+key,value);
+}
+function positionPump(svg,mode){
+  svg.querySelector('.cabinet').setAttribute('transform','translate('+rides[mode].pumpX+' 0)');
+  for(const hose of svg.querySelectorAll('[data-scene]')){
+    hose.setAttribute('display',hose.dataset.scene===mode?'inline':'none');
+  }
+}
+function lightStudio(){
+  const {photo}=rides[ride];
+  studio.classList.toggle('ready',photo.complete&&photo.naturalWidth>0);
+}
+for(const {photo} of Object.values(rides))photo.addEventListener('load',lightStudio,{once:true});
+if('IntersectionObserver' in window){
+  new IntersectionObserver(([entry])=>studio.classList.toggle('away',!entry.isIntersecting)).observe(studio);
+}
+function loadRide(){
+  const config=rides[ride];
+  config.photo.loading='eager';
+  studio.dataset.ride=ride;
+  for(const {photo} of Object.values(rides))photo.parentElement.hidden=photo!==config.photo;
+  positionPump(studio.querySelector('.refueling'),ride);
+  lightStudio();
+  for(const button of rideChoice.children)button.setAttribute('aria-pressed',button.dataset.ride===ride);
+  const style=ride==='bike'?'bike':'studio';
+  for(const button of byId('posterStyle').children)button.setAttribute('aria-pressed',button.dataset.style===style);
+  document.querySelectorAll('[data-liters]').forEach((button,i)=>{
+    button.dataset.liters=config.liters[i];
+    button.dataset.cash=config.cash[i];
+  });
+  byCash=rideMemo('mode')==='cash';
+  liters.value=rideMemo('liters')||config.liters[config.preset];
+  cash.value=rideMemo('cash')||config.cash[config.preset];
+  const fuel=rideMemo('fuel');
+  selected=fuels.find(el=>el.dataset.fuel===fuel)||fuels[1];
 }
 function order(){
   const key=selected.dataset.fuel.slice(1);
@@ -134,7 +173,7 @@ function calculate(){
   }else if(!stale&&supplier==='B'){
     diff.textContent='台塑'+grade+'每公升 '+price.toFixed(1)+' 元，調價以台塑公告為準。';
   }
-  memo(byCash?'cash':'liters',byCash?amount:volume);
+  rideMemo(byCash?'cash':'liters',byCash?amount:volume);
 }
 function selectFuel(button){
   selected=button;
@@ -143,7 +182,7 @@ function selectFuel(button){
   pump.textContent=key==='d'?'柴油':key==='95'&&supplier==='B'?'95+':key;
   pump.setAttribute('font-size',key==='d'?92:pump.textContent.length===3?106:134);
   for(const el of fuels)el.setAttribute('aria-pressed',el===button);
-  memo('fuel',button.dataset.fuel);
+  rideMemo('fuel',button.dataset.fuel);
   headline();
   calculate();
   if(DATA)updateHistory('p'+key);
@@ -181,18 +220,23 @@ function applyPrices(d){
   selectFuel(selected);
 }
 supplier=memo('supplier')==='B'?'B':'A';
-byCash=memo('mode')==='cash';
-liters.value=memo('liters')||40;
-cash.value=memo('cash')||500;
-selected=fuels.find(el=>el.dataset.fuel===memo('fuel'))||selected;
+loadRide();
+rideChoice.hidden=false;
+for(const button of rideChoice.children)button.onclick=()=>{
+  if(button.dataset.ride===ride)return;
+  ride=button.dataset.ride;
+  memo('ride',ride);
+  loadRide();
+  selectFuel(selected);
+};
 fuels.forEach(el=>el.onclick=()=>selectFuel(el));
 for(const b of byId('suppliers').children)b.onclick=()=>{
   supplier=b.dataset.supplier;
   memo('supplier',supplier);
   applyPrices(DATA||SNAPSHOT);
 };
-byId('byLiters').onclick=()=>{byCash=false;memo('mode','liters');calculate();};
-byId('byCash').onclick=()=>{byCash=true;memo('mode','cash');calculate();};
+byId('byLiters').onclick=()=>{byCash=false;rideMemo('mode','liters');calculate();};
+byId('byCash').onclick=()=>{byCash=true;rideMemo('mode','cash');calculate();};
 liters.oninput=cash.oninput=calculate;
 document.querySelectorAll('[data-liters]').forEach(el=>el.onclick=()=>{
   if(byCash)cash.value=el.dataset.cash;

@@ -299,7 +299,7 @@
     el('locate').textContent=autoLocate?'定位':'選點';
     position=point;
     here?.remove();
-    here=L.circleMarker(position,{radius:8,color:'white',weight:3,fillColor:'#ba268e',fillOpacity:1,interactive:false}).addTo(map);
+    here=L.circleMarker(position,{radius:8,color:'white',weight:3,fillColor:'#f57a00',fillOpacity:1,interactive:false}).addTo(map);
     area=null;el('query').value='';note('');
     map.setView(position,Math.max(14,map.getZoom()),{animate:false});
     refresh();
@@ -402,11 +402,15 @@
     el('deals').scrollTop=0;
   }
   on('dealBrands',e=>{if(e.target.dataset.deal)showOffers(e.target.dataset.deal);});
-  async function openTool(key,group='all'){
+  async function openTool(key,group='all',fromBill=false){
     event('open_'+key);
     if(key==='stations')return openMap();
     el(key).showModal();
     if(key==='garage'){
+      if(memo('ride')&&bike!==Number(ride==='bike')){
+        bike=Number(ride==='bike');
+        el('model').value='';
+      }
       vehicleInfo();
       if(!models)el('models').textContent='載入車款中…';
       try{
@@ -415,14 +419,15 @@
       }catch{el('models').textContent='無法取得車款，仍可手動輸入油耗。';}
     }
     if(key==='deals')showOffers(group);
-    if(['detour','journal','poster'].includes(key))Driving[key]();
+    if(key==='journal')Driving.journal(fromBill);
+    if(['detour','poster'].includes(key))Driving[key]();
   }
   on('findSelf',()=>{
     el('detour').close();
     openMap(order().key==='d'?'dieselSelf':'self','all',true);
   });
   on('routeDeals',()=>{el('detour').close();openTool('deals');});
-  document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>openTool(b.dataset.tool));
+  document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>openTool(b.dataset.tool,'all',b.id==='recordThis'));
   document.querySelectorAll('#deals [data-brand]').forEach(b=>b.onclick=()=>{
     el('deals').close();openMap(b.dataset.find,b.dataset.brand);
   });

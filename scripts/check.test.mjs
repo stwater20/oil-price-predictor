@@ -243,7 +243,7 @@ test('the weekly job creates a new forecast, preserves it on retry and rebuilds 
   assert.equal(read('sitemap.xml'),before);
 });
 
-test('cover, vehicle, and home screen icons are local and have the declared dimensions',()=>{
+test('cover, vehicles and home screen icons are local and have the declared dimensions',()=>{
   const html=readFileSync('index.html','utf8');
   const pngSize=file=>{
     const data=readFileSync(file);
@@ -254,23 +254,27 @@ test('cover, vehicle, and home screen icons are local and have the declared dime
     assert.equal(pngSize(icon.src.split('?')[0]).join('x'),icon.sizes);
   }
   assert.deepEqual(pngSize('og.png'),[1200,630]);
-  const [,src,width,height]=html.match(/id="coupe" src="(assets\/[^"]+)" width="(\d+)" height="(\d+)"/);
-  const photo=readFileSync(src);
-  assert.equal(photo.toString('ascii',8,12),'WEBP');
-  // A transparent WebP has an extended header with 24-bit canvas dimensions.
-  assert.equal(photo.toString('ascii',12,16),'VP8X');
-  assert.ok(photo[20]&16);
-  assert.deepEqual([photo.readUIntLE(24,3)+1,photo.readUIntLE(27,3)+1],[+width,+height]);
-  const lighting=html.match(/<svg class="lighting"[\s\S]*?<\/svg>/)[0];
-  assert.ok(lighting.includes(`viewBox="0 0 ${width} ${height}"`));
+  const vehicles=[...html.matchAll(/<img id="(coupe|motorbike)" src="(assets\/[^"]+)" width="(\d+)" height="(\d+)"/g)];
+  assert.deepEqual(vehicles.map(([,id])=>id),['coupe','motorbike']);
+  for(const [,id,src,width,height] of vehicles){
+    const photo=readFileSync(src);
+    assert.equal(photo.toString('ascii',8,12),'WEBP');
+    // A transparent WebP has an extended header with 24-bit canvas dimensions.
+    assert.equal(photo.toString('ascii',12,16),'VP8X');
+    assert.ok(photo[20]&16);
+    assert.deepEqual([photo.readUIntLE(24,3)+1,photo.readUIntLE(27,3)+1],[+width,+height]);
+    const lighting=id==='coupe'?'lighting':'bikeLighting';
+    assert.ok(html.includes(`<svg class="${lighting}" viewBox="0 0 ${width} ${height}"`));
+  }
   assert.ok(html.includes('class="stationScene"'));
-  assert.deepEqual([...html.matchAll(/data-style="([^"]+)"/g)].map(m=>m[1]),['studio','coast']);
+  assert.deepEqual([...html.matchAll(/<button [^>]*data-ride="([^"]+)"/g)].map(m=>m[1]),['car','bike']);
+  assert.deepEqual([...html.matchAll(/data-style="([^"]+)"/g)].map(m=>m[1]),['studio','bike','coast']);
 });
 
-test('animated logo, car lights and shareable illustrations resolve their own SVG references',()=>{
+test('animated logo, vehicle lights and shareable illustrations resolve their own SVG references',()=>{
   const html=readFileSync('index.html','utf8');
-  const scenes=[...html.matchAll(/<svg class="(roadLight|lighting|refueling|stationScene)"[\s\S]*?<\/svg>/g)];
-  assert.deepEqual(scenes.map(([,name])=>name),['roadLight','lighting','refueling','stationScene']);
+  const scenes=[...html.matchAll(/<svg class="(roadLight|lighting|bikeLighting|refueling|stationScene)"[\s\S]*?<\/svg>/g)];
+  assert.deepEqual(scenes.map(([,name])=>name),['roadLight','lighting','bikeLighting','refueling','stationScene']);
   for(const [svg,name] of scenes){
     for(const [,id] of svg.matchAll(/(?:url\(#|href="#)([\w-]+)/g)){
       assert.ok(svg.includes(`id="${id}"`),name+' is missing '+id);
@@ -280,4 +284,5 @@ test('animated logo, car lights and shareable illustrations resolve their own SV
   const pump=scenes.find(([,name])=>name==='refueling')[0];
   assert.match(pump,/id="pumpGrade"[^>]*>95<\/text>/);
   assert.match(pump,/class="flow" href="#feedLine"/);
+  assert.match(pump,/class="flow" href="#bikeLine"/);
 });

@@ -2,13 +2,13 @@
   <title>台灣油價預測</title>
   <defs>
     <linearGradient id="glass" x1=".25" y1="0" x2=".63" y2="1">
-      <stop stop-color="#fff08d"/><stop offset=".47" stop-color="#ffcb18"/><stop offset="1" stop-color="#e99900"/>
+      <stop stop-color="#fff08d"/><stop offset=".47" stop-color="#ffb415"/><stop offset="1" stop-color="#ed8500"/>
     </linearGradient>
     <linearGradient id="bend" x1=".12" y1=".1" x2="1" y2=".76">
       <stop stop-color="#db8900"/><stop offset=".55" stop-color="#ffb700"/><stop offset="1" stop-color="#ffef66"/>
     </linearGradient>
     <linearGradient id="lane" x1=".2" y1=".2" x2=".2" y2="1">
-      <stop stop-color="#513452"/><stop offset="1" stop-color="#19131e"/>
+      <stop stop-color="#514539"/><stop offset="1" stop-color="#191712"/>
     </linearGradient>
   </defs>
   <path d="M32 2C27 2 8 26 8 39a24 24 0 0 0 48 0C56 26 37 2 32 2Z" fill="url(#glass)"/>

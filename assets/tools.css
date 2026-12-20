@@ -4,7 +4,7 @@
 dialog svg,.finder svg{width:20px;height:20px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;fill:none}
 dialog button:hover,.action:hover{filter:brightness(.95)}
 html:has(dialog[open]){overflow:hidden}
-dialog{border:0;padding:0;box-shadow:0 14px 90px #28172a40;border-radius:26px;background:var(--paper);color:var(--pen);width:min(1080px,94vw);max-width:none;max-height:none;font-size:15px;line-height:1.5;overscroll-behavior:contain}
+dialog{border:0;padding:0;box-shadow:0 14px 90px #28211640;border-radius:26px;background:var(--paper);color:var(--pen);width:min(1080px,94vw);max-width:none;max-height:none;font-size:15px;line-height:1.5;overscroll-behavior:contain}
 dialog::backdrop{background:#150e096b;backdrop-filter:blur(8px)}
 dialog a{color:var(--accent);font-weight:650;text-decoration:underline;text-underline-offset:3px}
 dialog .muted,dialog .note{color:var(--sub)}
@@ -24,20 +24,20 @@ dialog input,dialog select{background:var(--paper);color:var(--pen);border:1px s
 #stationMap,#results{position:absolute;inset:0}
 #stationMap{z-index:0;background:#f1eee2}
 #stationMap .leaflet-control-attribution{font-size:10px}
-#stationMap .leaflet-control-attribution a{color:#502654}
+#stationMap .leaflet-control-attribution a{color:#583000}
 #stationMap img.leaflet-tile{filter:grayscale(1) sepia(.18)}
-#area,#mapNote{position:absolute;left:50%;transform:translateX(-50%);box-shadow:0 2px 9px #28172a36;background:var(--paper);top:10px}
+#area,#mapNote{position:absolute;left:50%;transform:translateX(-50%);box-shadow:0 2px 9px #28211636;background:var(--paper);top:10px}
 #mapNote{top:auto;bottom:18px;width:max-content;max-width:80%;border-radius:12px;padding:6px 12px;font-size:13px}
 #mapNote:empty{display:none}
 #results{overflow:auto;background:var(--card2);padding:10px;z-index:2}
 #results button,#models button{width:100%;display:flex;text-align:left;justify-content:space-between;white-space:normal;background:var(--paper);color:var(--pen);margin:0 0 5px;line-height:1.5}
 #results small,#models small{display:block;font-weight:400;color:var(--sub)}
 #results button b,#models button b{white-space:nowrap}
-.pin{border:2px solid white;color:#342238;background:#ffffff;box-shadow:0 2px 5px #24150d4d;border-radius:11px;display:flex;align-items:center;justify-content:center;font:700 13px system-ui;text-align:center}
+.pin{border:2px solid white;color:#342b21;background:#ffffff;box-shadow:0 2px 5px #24150d4d;border-radius:11px;display:flex;align-items:center;justify-content:center;font:700 13px system-ui;text-align:center}
 .pin.selectedPin,.pin.group{color:white;background:var(--action)}
-.pin.selectedPin{background:#3f1c4c;box-shadow:0 0 0 4px #ffbf1a70,0 2px 6px #0003}
+.pin.selectedPin{background:#482900;box-shadow:0 0 0 4px #ffbf1a70,0 2px 6px #0003}
 .pin span{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
-.pin:after{content:'';position:absolute;bottom:-8px;border-top:7px solid #342238;border-inline:5px solid transparent}
+.pin:after{content:'';position:absolute;bottom:-8px;border-top:7px solid #342b21;border-inline:5px solid transparent}
 #detail{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px 6px;max-height:32dvh;overflow:auto}
 #detail strong{font-size:18px}
 #detail p{font-size:14px;margin:2px 0}

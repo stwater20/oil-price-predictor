@@ -1,4 +1,4 @@
-/* The hero uses a transparent car so the studio lighting can follow the page theme. */
+/* Vehicle placement uses the same 2440 × 900 coordinates as the pump and share cards. */
 .wrap{margin:0 auto;padding:0 32px 56px;max-width:1184px}
 body{overflow-x:clip}
 .road{position:relative;isolation:isolate}
@@ -6,33 +6,50 @@ body{overflow-x:clip}
   content:"";position:absolute;inset:-80px calc(50% - 50vw) 0;z-index:-2;
   mask-image:linear-gradient(black 85%,transparent);
   background:radial-gradient(ellipse 37% 39% at 87% 56%,#ffe2a6a6,transparent),
-    radial-gradient(ellipse 45% 55% at 63% 57%,#efd3ff,transparent),
-    radial-gradient(ellipse 32% 38% at 27% 83%,#ffe7f59e,transparent),
+    radial-gradient(ellipse 45% 55% at 63% 57%,#ffdfb1,transparent),
+    radial-gradient(ellipse 32% 38% at 27% 83%,#ffebca9e,transparent),
     linear-gradient(#fff 0%,#fffcfa 62%,var(--bg) 96%)
 }
 [data-theme=dark] .road:before{
   background:radial-gradient(ellipse 30% 41% at 88% 57%,#a7782470,transparent),
-    radial-gradient(ellipse 46% 50% at 65% 59%,#4e225e,transparent),
-    radial-gradient(ellipse 32% 43% at 24% 87%,#501e414a,transparent),
-    linear-gradient(#0d0b0e 0%,#18121a 65%,var(--bg) 96%)
+    radial-gradient(ellipse 46% 50% at 65% 59%,#593614,transparent),
+    radial-gradient(ellipse 32% 43% at 24% 87%,#5533104a,transparent),
+    linear-gradient(#0d0c0b 0%,#181511 65%,var(--bg) 96%)
 }
-.coast{display:grid;grid-template-columns:43% 57%;align-items:center;min-height:clamp(284px,25vw,332px);padding:16px 0 33px}
-.studio{position:relative;isolation:isolate;pointer-events:none;margin:0 -3% 0 -6%;justify-self:stretch;aspect-ratio:2440/900;--cycle:8s}
+.coast{display:grid;grid-template-columns:43% 57%;align-items:center;min-height:clamp(284px,25vw,332px);padding:6px 0 20px}
+.studio{grid-column:2;grid-row:1;position:relative;isolation:isolate;pointer-events:none;margin:0 -3% 0 -6%;justify-self:stretch;aspect-ratio:2440/900;--cycle:8s}
 .vehicle{position:absolute;left:0;top:10%;width:calc(100% * 1983 / 2440)}
+.motorcycle{position:absolute;left:calc(100% * 290 / 2440);top:2%;width:calc(100% * 1224 / 2440)}
 .refueling{position:absolute;inset:0;width:100%;height:100%}
 .studio:before{content:"";position:absolute;inset:-13% 10% 18%;z-index:-1;
   background:radial-gradient(ellipse at 55% 60%,#fff 0%,#ffffff50 38%,transparent 68%);filter:blur(12px)}
 [data-theme=dark] .studio:before{opacity:.23}
 .studio:after{content:"";position:absolute;inset:75% 3% 6% 4%;background:#261b1047;filter:blur(13px);border-radius:50%;z-index:-1}
+.studio[data-ride=bike]:after{inset:84% 13% 7% 14%}
 [data-theme=dark] .studio:after{background:#000c}
+#motorbike{display:block;width:100%;height:auto}
+.studio[data-ride=bike]:not(.ready) .refueling [data-scene=bike]{display:none}
 #coupe{width:100%;height:auto;display:block;position:relative;filter:grayscale(1) sepia(.07)}
 [data-theme=dark] #coupe{filter:grayscale(1) sepia(.1) brightness(.8) contrast(1.06)}
-.lighting{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:none}
-.studio.ready .lighting{display:block}
-.paintPass,.glassPass,.unlit{opacity:0}
+.lighting,.bikeLighting{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:none}
+.studio.ready :is(.lighting,.bikeLighting){display:block}
+.paintPass,.glassPass,.tankPass,.unlit{opacity:0}
 .headlights{opacity:.58}
 .taillight{opacity:.87}
-.lead{position:relative;z-index:1;padding-left:8px}
+.rideChoice{
+  grid-column:2;grid-row:2;justify-self:center;display:flex;gap:3px;padding:3px;border-radius:99px;
+  background:color-mix(in srgb,var(--card) 83%,transparent);box-shadow:0 2px 12px #4727060c,inset 0 0 0 1px var(--line)
+}
+.rideChoice button{
+  display:flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:4px 18px;
+  font-size:14px;font-weight:600;border-radius:99px;color:var(--sub)
+}
+.rideChoice button:hover{color:var(--brand)}
+.rideChoice [aria-pressed=true],.rideChoice [aria-pressed=true]:hover{
+  background:linear-gradient(115deg,#ffb239,var(--orange));color:#291908;box-shadow:0 1px 5px #ab520021
+}
+.rideChoice svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.lead{grid-column:1;grid-row:1/3;position:relative;z-index:1;padding-left:8px}
 #newsTag{color:var(--sub);font-weight:500;font-size:14px;display:inline-flex;align-items:center;gap:9px}
 #newsTag:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#f5b516;box-shadow:0 0 0 4px #ffc23733}
 #newsTag:hover{color:var(--brand)}
@@ -42,7 +59,8 @@ body{overflow-x:clip}
 }
 #headline em{font-style:normal;white-space:nowrap;color:var(--brand);margin-left:.08em}
 @supports (background-clip:text){
-  #headline em{background:linear-gradient(110deg,var(--brand),var(--g98));background-clip:text;color:transparent}
+  #headline em{background:linear-gradient(110deg,var(--brand),#cd6100);background-clip:text;color:transparent}
+  [data-theme=dark] #headline em{background-image:linear-gradient(110deg,#ffbb4f,#ff922a)}
 }
 @media(forced-colors:active){#headline em{background:none;color:CanvasText}}
 #headline.long{font-size:clamp(31px,3.8vw,48px)}
@@ -53,22 +71,24 @@ body{overflow-x:clip}
   border-radius:999px;padding:9px 19px;font-size:15px;font-weight:550;line-height:1.3;
   color:var(--brand);background:color-mix(in srgb,var(--ink) 5%,transparent);white-space:nowrap
 }
-.heroActions .finder{background:linear-gradient(115deg,var(--action),#a02099);box-shadow:0 5px 14px #8422a526;color:#fff}
+.heroActions .finder{background:linear-gradient(115deg,#ffae32,#ff8615);box-shadow:0 5px 14px #f88f1826;color:#291908}
 .heroActions button:hover,.billLinks button:hover,.btn:hover{filter:brightness(1.08)}
 .heroActions svg,.shortcuts svg{width:19px;height:19px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;fill:none}
 .heroActions button:last-child{background:none;padding-inline:8px}
 .heroActions button:last-child:hover{text-decoration:underline;text-underline-offset:4px}
 @media(prefers-reduced-motion:no-preference){
   .studio:before{animation:lightShift 11s ease-in-out infinite alternate}
-  .lighting .unlit{animation:lampShade var(--cycle) ease infinite}
-  .lighting .running{stroke-dasharray:100 100;animation:lampTrace var(--cycle) ease-in-out infinite}
-  .lighting .headlights{animation:ignition var(--cycle) ease-in-out infinite}
-  .lighting .taillight{animation:rearLamp var(--cycle) ease-in-out infinite}
+  .studio .unlit{animation:lampShade var(--cycle) ease infinite}
+  .studio .running{stroke-dasharray:100 100;animation:lampTrace var(--cycle) ease-in-out infinite}
+  .studio .headlights{animation:ignition var(--cycle) ease-in-out infinite}
+  .studio .taillight{animation:rearLamp var(--cycle) ease-in-out infinite}
+  .studio .tankPass{animation:tankLightPass var(--cycle) ease-in-out infinite}
+  .studio [data-scene]{animation:switchRide .28s ease-out}
   .lighting .paintPass{animation:paintLight var(--cycle) cubic-bezier(.31,.12,.69,.88) infinite}
   .lighting .glassPass{animation:windowLight var(--cycle) ease-in-out infinite}
-  .studio.ready .flow{animation:deliver 2s ease-in-out infinite}
+  .studio.ready :where([display=inline]) .flow{animation:deliver 2s ease-in-out infinite}
   .studio.ready .meter{animation:fillGauge 4s ease-in-out infinite}
-  .studio.away:before,.studio.ready.away svg *{animation-play-state:paused}
+  .studio.away:before,.studio.away [data-scene],.studio.ready.away svg *{animation-play-state:paused}
   .lead{animation:reveal .52s ease-out}
   .heroActions button,.billLinks button,.fuel,.shortcuts button,.tg{transition:background-color .2s ease,transform .2s ease,box-shadow .2s ease}
   .heroActions button:active,.billLinks button:active,.fuel:active,.shortcuts button:active,.tg:active{transform:scale(.97)}
@@ -76,6 +96,7 @@ body{overflow-x:clip}
   .sheet[open]{animation:reveal .2s ease-out}
 }
 @keyframes reveal{from{opacity:.12;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes switchRide{from{opacity:0}to{opacity:1}}
 @keyframes lightShift{from{transform:translateX(-11%)}to{transform:translateX(8%)}}
 @keyframes deliver{
   0%{stroke-dashoffset:22;opacity:0}
@@ -87,7 +108,12 @@ body{overflow-x:clip}
 @keyframes lampTrace{0%,3%,100%{stroke-dashoffset:100;opacity:0}5%{opacity:1}12%,88%{stroke-dashoffset:0;opacity:1}}
 @keyframes ignition{0%,7%,100%{opacity:0}14%{opacity:1}24%,75%{opacity:.56}54%{opacity:.75}90%{opacity:.38}}
 @keyframes rearLamp{0%,100%{opacity:.58}13%,69%{opacity:1}32%,85%{opacity:.8}}
-/* Translations are in the car's viewBox units so highlights stay aligned on mobile. */
+/* Translations are in each vehicle's viewBox units. */
+@keyframes tankLightPass{
+  0%,8%{transform:translateX(105px);opacity:0}
+  32%,65%{opacity:1}
+  86%,100%{transform:translateX(1390px);opacity:0}
+}
 @keyframes paintLight{
   0%,7%{transform:translateX(-480px);opacity:0}
   22%,66%{opacity:1}
@@ -229,8 +255,8 @@ body{overflow-x:clip}
 @media(max-width:640px){
   html{scroll-padding-bottom:calc(95px + env(safe-area-inset-bottom))}
   .wrap{padding-bottom:calc(118px + env(safe-area-inset-bottom))}
-  .road:before{background:radial-gradient(ellipse 50% 26% at 85% 72%,#ffe5a4bb,transparent),radial-gradient(ellipse 75% 31% at 36% 74%,#ebd2ff,transparent),linear-gradient(white,#fffbff 66%,var(--bg) 96%)}
-  [data-theme=dark] .road:before{background:radial-gradient(ellipse 54% 28% at 89% 72%,#784d1a99,transparent),radial-gradient(ellipse 75% 31% at 35% 74%,#4d1e5b,transparent),linear-gradient(#0b090c,#1a121e 66%,var(--bg) 96%)}
+  .road:before{background:radial-gradient(ellipse 50% 26% at 85% 72%,#ffe5a4bb,transparent),radial-gradient(ellipse 75% 31% at 36% 74%,#ffdbac,transparent),linear-gradient(white,#fffbf5 66%,var(--bg) 96%)}
+  [data-theme=dark] .road:before{background:radial-gradient(ellipse 54% 28% at 89% 72%,#784d1a99,transparent),radial-gradient(ellipse 75% 31% at 35% 74%,#593714,transparent),linear-gradient(#0b0a09,#1a1712 66%,var(--bg) 96%)}
   .coast{display:flex;flex-direction:column;gap:9px;min-height:0;padding:18px 0 15px}
   .lead{width:100%;text-align:center}
   #newsTag{font-size:12px;gap:7px}
@@ -278,7 +304,7 @@ body{overflow-x:clip}
     content:"";position:fixed;z-index:4;pointer-events:none;inset:auto 0 0;
     height:calc(88px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 87%)
   }
-  [data-theme=dark] .shortcuts{border-color:#ffffff1f;background:#322b36e6}
+  [data-theme=dark] .shortcuts{border-color:#ffffff1f;background:#322f2be6}
   .shortcuts button svg{stroke-width:1.85;width:30px;height:30px;padding:4px;box-shadow:none;border-radius:10px}
   .toast{bottom:calc(90px + env(safe-area-inset-bottom))}
   .dashboard,.history{margin-bottom:14px}
@@ -324,7 +350,15 @@ body{overflow-x:clip}
   .board .fuel{padding-block:10px}
   .calc{gap:9px;padding-top:12px}
 }
-@media(max-width:640px) and (max-height:770px){
+@media(min-width:360px) and (max-width:640px){
+  .board .fuels{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-block:10px}
+  .board .fuel{display:flex;align-items:center;padding:8px 2px;gap:1px}
+  .board .grade{font-size:clamp(12px,3.4vw,14px)}
+  .board .price{font-size:clamp(23px,6.7vw,31px)}
+  .board .change{font-size:11px}
+  .dashboard .receipt{padding-top:10px}
+}
+@media(max-width:640px) and (max-height:830px),(max-width:359px){
   .shortcuts{position:relative;inset:auto;margin:12px 0 18px}
   .wrap:after{display:none}
   .wrap{padding-bottom:32px}
@@ -349,13 +383,13 @@ body{overflow-x:clip}
 @keyframes roll{from{transform:rotate(-535deg)}to{transform:rotate(0)}}
 @keyframes brake{45%{transform:rotate(1.6deg) translateY(.7px)}}
 .stationScene{
-  --sky:#c99ce7;--haze:#ffdb9c;--sunset:#ffe6ad;--ridge:#cc93b8;--far:#94548f;--near:#4e2756;
-  --sea:#ffe389;--deep:#bf7cad;--street:#635557;--glass:#d9a8db;--beam:#fffce6;
+  --sky:#ffc458;--haze:#ffdb9c;--sunset:#ffe6ad;--ridge:#d69c53;--far:#9e6c35;--near:#5c3f1e;
+  --sea:#ffe389;--deep:#c4894f;--street:#635b55;--glass:#dbc29c;--beam:#fffce6;
   display:block;width:100%;height:auto;min-height:126px;pointer-events:none;border-radius:16px;stroke:none;stroke-width:1;stroke-linejoin:miter;stroke-linecap:butt
 }
 [data-theme=dark] .stationScene{
-  --sky:#211325;--haze:#68387e;--sunset:#ffb547;--ridge:#8b4d99;--far:#522664;--near:#311a37;
-  --sea:#9b6199;--deep:#421f55;--street:#382b2d;--glass:#83508c;--beam:#ffe29a
+  --sky:#211f1c;--haze:#684728;--sunset:#ffb547;--ridge:#8b613e;--far:#523820;--near:#31251a;
+  --sea:#9b7647;--deep:#423321;--street:#38332b;--glass:#836a49;--beam:#ffe29a
 }
 .stationScene .night,[data-theme=dark] .stationScene .day{opacity:0}
 [data-theme=dark] .stationScene .night{opacity:1}
@@ -392,6 +426,6 @@ body{overflow-x:clip}
 
 dialog input::placeholder{color:var(--sub)}
 #posterStyle{display:flex;margin-bottom:16px}
-#posterStyle button{flex:1;min-height:38px}
+#posterStyle button{flex:1;min-height:38px;padding-inline:4px;font-size:clamp(12px,3.7vw,14px)}
 #posterStyle [aria-pressed=true]{background:var(--thumb);color:var(--ink)}
 #poster img{border:1px solid var(--line)}

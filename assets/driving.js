@@ -70,8 +70,8 @@ const Driving = (()=>{
       item.append(info,edit,del);list.append(item);
     }
   }
-  function journal(){
-    vehicle=Number(memo('logVehicle'))===1?1:0;
+  function journal(fromBill=false){
+    vehicle=(fromBill||memo('ride'))?Number(ride==='bike'):Number(memo('logVehicle')==='1');
     put('journalMsg','');
     try{
       const data=JSON.parse(localStorage.getItem(logKey)||'[]');
@@ -136,16 +136,16 @@ const Driving = (()=>{
 
   // Paint a static copy of the same SVG into the share card. No maps, personal
   // records or external resources are embedded in the exported image.
-  async function artwork(scene){
+  async function artwork(scene,mode){
     const svg=scene.cloneNode(true);
     svg.setAttribute('xmlns','http://www.w3.org/2000/svg');
     if(scene.classList.contains('stationScene')){
       const colors=getComputedStyle(scene);
       for(const key of ['sky','haze','sunset','ridge','far','near','sea','deep','street','glass','beam'])
         svg.style.setProperty('--'+key,colors.getPropertyValue('--'+key));
-      const mode=document.documentElement.dataset.theme;
-      svg.querySelectorAll(mode==='dark'?'.day':'.night').forEach(n=>n.remove());
-    }
+      const theme=document.documentElement.dataset.theme;
+      svg.querySelectorAll(theme==='dark'?'.day':'.night').forEach(n=>n.remove());
+    }else positionPump(svg,mode);
     const image=new Image();
     image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg));
     await image.decode();
@@ -167,30 +167,32 @@ const Driving = (()=>{
     if(!cover&&style==='coast'){
       ctx.drawImage(await artwork(document.querySelector('.stationScene')),0,0,1200,288);
       const shade=ctx.createLinearGradient(0,0,720,0);
-      shade.addColorStop(0,'#311837');shade.addColorStop(.48,'#311837ef');shade.addColorStop(1,'#31183700');
+      shade.addColorStop(0,'#312213');shade.addColorStop(.48,'#312213ef');shade.addColorStop(1,'#31221300');
       ctx.fillStyle=shade;ctx.fillRect(0,0,720,288);
       label(el('newsTag').textContent,112,70,32,'#ffd08a');
       label(title,45,163,title.length>8?50:64,'#fff',800);
-      label('台灣油價預測',46,231,31,'#ffecff',500);
+      label('台灣油價預測',46,231,31,'#fff2dc',500);
     }else{
       const bg=ctx.createLinearGradient(0,0,0,canvas.height);
-      bg.addColorStop(0,dark?'#110c12':'#fff');
-      bg.addColorStop(.38,dark?'#3a2340':'#f7eafa');
+      bg.addColorStop(0,dark?'#100f0e':'#fff');
+      bg.addColorStop(.38,dark?'#382b1f':'#fff1dd');
       bg.addColorStop(1,cssv('--bg'));
       ctx.fillStyle=bg;ctx.fillRect(0,0,1200,cover?630:288);
-      const coupe=el('coupe');
+      const mode=style==='bike'?'bike':'car';
+      const {photo,bounds}=rides[mode];
       const dispenser=document.querySelector('.refueling');
       const {width,height}=dispenser.viewBox.baseVal;
       const scale=(cover?733:645)/width;
       ctx.save();
       try{
-        await coupe.decode();
+        photo.loading='eager';
+        await photo.decode();
         ctx.translate(cover?455:538,cover?137:25);
         ctx.scale(scale,scale);
-        ctx.filter=getComputedStyle(coupe).filter;
-        ctx.drawImage(coupe,0,height*.1,coupe.naturalWidth,coupe.naturalHeight);
+        ctx.filter=getComputedStyle(photo).filter;
+        ctx.drawImage(photo,...bounds);
         ctx.filter='none';
-        ctx.drawImage(await artwork(dispenser),0,0,width,height);
+        ctx.drawImage(await artwork(dispenser,mode),0,0,width,height);
       }catch{/* Keep the dated prices legible even when the artwork is unavailable. */}
       finally{ctx.restore();}
       label('台灣油價預測',111,70,34,ink);
