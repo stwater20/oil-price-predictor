@@ -38,6 +38,18 @@ const FuelMath = (() => {
     if(start===end)return null;
     return start<end?minute>=start&&minute<end:minute>=start||minute<end;
   }
-  return {prices,detour,logStats,openAt};
+  // Great-circle distance for local station results, without loading map tiles.
+  function metersBetween([lat,lon],[toLat,toLon]){
+    const radians=Math.PI/180;
+    const a=Math.sin((toLat-lat)*radians/2)**2+
+      Math.cos(lat*radians)*Math.cos(toLat*radians)*Math.sin((toLon-lon)*radians/2)**2;
+    return 12742000*Math.asin(Math.min(1,Math.sqrt(a)));
+  }
+  function timing({next},supplier,key,price,volume,amount,byCash){
+    const future=next?.[supplier+key];
+    if(!Number.isFinite(future))return null;
+    return {future,gap:byCash?amount/future-volume:(price-future)*volume};
+  }
+  return {prices,detour,logStats,openAt,metersBetween,timing};
 })();
 if(typeof module!=='undefined')module.exports=FuelMath;

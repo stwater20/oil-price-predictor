@@ -4,21 +4,25 @@
 
 - [油滴公路標誌](assets/icon.svg)用 SVG 畫出金黃色油滴、彎道與車道線。[共用頁首](scripts/public-pages.mjs)在標誌上疊加一條沿著彎道中心的路徑，用三道不同長度的光線畫出移動的車燈。瀏覽器分頁與[192 像素](assets/icon-192.png)及 [512 像素](assets/icon-512.png) 的手機圖示保留靜態標誌。
 - [首頁](index.html)裡的地圖、優惠券、紀錄本、車輛、提醒與日夜切換圖示使用行內 SVG。字體由裝置的系統字型提供。
-- [銀色跑車](assets/silver-coupe.webp)由 OpenAI 內建圖片生成工具依下方文字描述產生，輸入只有文字，未提供參考圖。透明 PNG 以原始尺寸 1983 × 793 轉為 WebP，保留透明度。車輛為示意圖，不代表特定廠牌或車款。
-- [首頁](index.html)的 `lighting` SVG 依跑車原圖的座標繪製。車頭燈條、近燈與尾燈分別控制亮度，反光沿引擎蓋、車窗和車門的輪廓移動。更換車圖時，需要一併對齊 SVG 的燈具與裁切路徑。
-- [橘色機車](assets/orange-motorcycle.webp)由 OpenAI 內建圖片生成工具依下方文字描述產生，未使用參考圖。透明 PNG 以 1536 × 1024 原始尺寸轉為 WebP。機車為示意圖，沒有指定廠牌或車款。`bikeLighting` SVG 沿著頭燈外圈點亮燈條，反光依序滑過前土除與油箱。
-- 加油機、油管、油槍和加油口以 `refueling` SVG 繪製。汽車油槍斜接車側，機車油槍彎向油箱上方的加油口。金色光線從加油機沿油管移向車身，顯示窗會隨選擇的供油商與油品變化。進度條是動畫示意。
-- [coast.css](assets/coast.css) 設定車輛位置、8 秒的光影循環與減少動態效果時的靜態燈光。[board.js](assets/board.js) 在選取的車輛圖片載入後啟動燈光，畫面捲離時暫停。[reading.css](assets/reading.css) 定義全站深淺配色。
+- 首頁加油站以行內 `forecourt` SVG 繪製。營業亭、雨棚、加油機、公路與招牌共用同一組座標。白天有日出和遠山，深色模式改為彎月和星光。招牌數字由 [board.js](assets/board.js) 依牌價和油品更新，無 JavaScript 時由 [snapshot.mjs](snapshot.mjs) 預填中油 95。
+- [coast.css](assets/coast.css) 設定雲朵、頂篷和燈光動畫。畫面捲離時暫停，裝置選擇減少動態效果時保留靜態場景。[reading.css](assets/reading.css) 定義全站深淺配色。
 
 ## 插畫與分享圖
 
 「油價提醒」沿用本站的日夜海岸插畫。車窗裡的柴犬、燈塔、海面、加油站與機車由 [index.html](index.html) 裡的 `stationScene` SVG 組成。
 
-[driving.js](assets/driving.js) 的 `drawCard` 使用 Canvas 排版。分享圖依首頁選擇帶入跑車或機車，也可以選海岸插畫。圖片使用公開牌價，沒有個人定位或加油紀錄。[社群預覽圖](og.png) 由 `Driving.drawCard(true)` 產生，尺寸為 1200 × 630，不含會過期的牌價。
+[driving.js](assets/driving.js) 的 `drawCard` 使用 Canvas 排版。分享圖預設使用首頁加油站，顯示選定的油品及每公升牌價，也可以選海岸插畫。圖片使用公開牌價，沒有個人定位或加油紀錄。[社群預覽圖](og.png) 由 `Driving.drawCard(true)` 產生，尺寸為 1200 × 630，不含會過期的牌價。
 
 地圖使用第三方圖資和函式庫，來源與授權見 [README](README.md)、[街圖元件授權](assets/streets.LICENSE) 及 [vendor](assets/vendor/)。
 
-## 橘色機車生成提示詞
+## 舊版車輛素材
+
+保留原始素材的製作紀錄，現行首頁不下載這兩張車圖。
+
+- [銀色跑車](assets/silver-coupe.webp)由 OpenAI 內建圖片生成工具依下方文字描述產生，輸入只有文字，未提供參考圖。透明 PNG 以原始尺寸 1983 × 793 轉為 WebP，保留透明度。車輛為示意圖，不代表特定廠牌或車款。
+- [橘色機車](assets/orange-motorcycle.webp)由 OpenAI 內建圖片生成工具依下方文字描述產生，未使用參考圖。透明 PNG 以 1536 × 1024 原始尺寸轉為 WebP。機車為示意圖，沒有指定廠牌或車款。
+
+### 橘色機車生成提示詞
 
 ```text
 Use case: product-mockup
@@ -27,7 +31,7 @@ Create an exquisite studio product photograph of just ONE original modern petrol
 Bike facing to the LEFT. Nearly side profile with a slight front three-quarter view, so the front wheel is on the left, back wheel on right and front headlight and side of fuel tank both visible. Camera just above the tank, subtle view of the fuel cap so a nozzle can be drawn onto it later. Eye-level product shot, 85mm lens, both wheels straight on same horizontal baseline, bike standing upright on its side stand. No people, no rider, no helmet, no fuel nozzle, no gas pump, no hoses. No backdrop, no scene, no text, no floor. Transparent clear alpha all around, very soft contact shadow beneath tires. Wide landscape composition, whole bike centered and taking almost the entire frame, nothing cut off, very narrow margin on all sides. Realistic premium studio light, sharp, photorealistic, isolated.
 ```
 
-## 銀色跑車生成提示詞
+### 銀色跑車生成提示詞
 
 ```text
 Use case: product-mockup

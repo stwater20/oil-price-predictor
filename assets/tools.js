@@ -2,7 +2,7 @@
   const el=id=>document.getElementById(id);
   const on=(id,handler)=>el(id).addEventListener('click',handler);
   const escape=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-  const normalize=s=>s.toLowerCase().replaceAll('臺','台').replace(/[\s-]/g,'');
+  const normalize=s=>s.normalize('NFKC').toLowerCase().replaceAll('臺','台').replace(/[\s-]/g,'');
   const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem('oil.'+key))??fallback;}catch{return fallback;}};
   const save=(key,value)=>{try{localStorage.setItem('oil.'+key,JSON.stringify(value));}catch{}};
   const event=name=>window.gtag?.('event',name);
@@ -40,10 +40,17 @@
   }
   const dialog=el('stations');
   const filters=new Set();
-  const favorites=new Set(read('favorites',[]));
+  const savedIds=read('favorites',[]);
+  const favorites=new Set(Array.isArray(savedIds)?savedIds:[]);
+  const homeBrand=el('homeBrand');
+  const homeQuery=el('homeQuery');
+  const services=el('services');
+  const homeFilters=new Set(['grade']);
+  let homeOrigin,stationLoad,catalogNote='',request=0,locationRequest=0;
   const center=[25.036,121.55];
   let map, layer, here, chosen, stations, results=[], position, area, list=false, loading=false;
   const brand=el('brand');
+  homeBrand.append(...Array.from(brand.children,option=>option.cloneNode(true)));
   const names={cpc:'中油',npc:'全國',taiya:'台亞',ftc:'福懋',other:'台塑體系'};
   const stationUrl=s=>({
     cpc:'https://vipmbr.cpc.com.tw/mbwebs/service_store.aspx?StnID='+encodeURIComponent(s.id),
@@ -59,7 +66,11 @@
     const label=brandName(s);
     return (s.name.startsWith(label)?'':label+' · ')+s.name;
   }
-  async function loadStations(){
+  function loadStations(){
+    if(stations)return Promise.resolve();
+    return stationLoad??=readStations().finally(()=>{stationLoad=null;});
+  }
+  async function readStations(){
     const [cpc,fp]=await Promise.all(['stations.json','formosa.json'].map(path=>loadJson(path).catch(()=>null)));
     if(!cpc&&!fp)throw Error('Station data unavailable');
     const oil=(cpc?.rows||[]).map(s=>({...s,brand:'cpc'}));
@@ -74,10 +85,11 @@
     }
     stations=[...oil.filter(s=>!s.replaced),...extra];
     stations.forEach(s=>{
-      s.search=normalize([s.name,s.address,brandName(s),s.brand==='cpc'?'中油':'台塑石化 台塑石油'].join(' '));
+      s.search=normalize([s.name,s.address,brandName(s),s.brand==='cpc'?'中油':'台塑石化 台塑石油',tags(s),s.phone].join(' '));
     });
     const dates=[cpc?.updated,fp?.updated].filter(Boolean).sort();
-    const status=!fp?'台塑體系資料暫缺':!cpc?'中油資料暫缺':dates[0]===dates[1]?dates[0]:dates.join(' 至 ');
+    catalogNote=!fp?'台塑體系資料暫缺。':!cpc?'中油資料暫缺。':'';
+    const status=catalogNote||(dates[0]===dates[1]?dates[0]:dates.join(' 至 '));
     const missing=stations.filter(s=>!s.coords).length;
     el('stamp').textContent=status+' · 共 '+stations.length.toLocaleString('zh-TW')+' 站'+(missing?'，其中 '+missing+' 站僅列地址':'')+'。';
   }
@@ -92,17 +104,30 @@
   const clock=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Taipei',hourCycle:'h23'});
   const minute=()=>{const [h,m]=clock.format(new Date()).split(':').map(Number);return 60*h+m;};
   const stocked=(s,key)=>s.fuels.some(f=>f.includes(key==='d'?'柴':key));
-  let now,grade;
-  const matches={
-    open:s=>FuelMath.openAt(s.hours,now),grade:s=>stocked(s,grade),
-    coffee:s=>s.coffee, wash:s=>s.wash, self:s=>s.self, day:s=>s.hours==='00:00-24:00',
-    direct:s=>s.direct, dieselSelf:s=>s.dieselSelf, saved:s=>favorites.has(s.id), premium:s=>s.fuels.includes('無鉛98')
-  };
+  // Reuse the same service and fuel checks for the homepage, map and full list.
+  function searchStations(text,group,keys,origin,bounds){
+    const now=minute(),grade=order().key;
+    const matches={
+      open:s=>FuelMath.openAt(s.hours,now),grade:s=>stocked(s,grade),
+      coffee:s=>s.coffee, wash:s=>s.wash, self:s=>s.self, day:s=>s.hours==='00:00-24:00',
+      direct:s=>s.direct, dieselSelf:s=>s.dieselSelf, saved:s=>favorites.has(s.id), premium:s=>s.fuels.includes('無鉛98')
+    };
+    const words=text.trim().split(/\s+/).map(normalize);
+    const tests=[...keys].map(key=>matches[key]);
+    const rows=stations.filter(s=>(!bounds||(s.coords&&bounds.contains(s.coords)))&&
+      (group==='all'||(group==='fp'?s.brand!=='cpc':group===s.brand))&&
+      words.every(word=>s.search.includes(word))&&tests.every(test=>test(s)));
+    if(!origin)return rows;
+    const distances=new Map(rows.map(s=>[s,s.coords?FuelMath.metersBetween(origin,s.coords):Infinity]));
+    return rows.sort((a,b)=>distances.get(a)-distances.get(b));
+  }
+  const destination=s=>'https://www.google.com/maps/dir/?api=1&destination='+
+    (s.coords?s.coords.join(','):encodeURIComponent(s.address));
+  const formatMeters=meters=>meters<1000?Math.round(meters)+' m':(meters/1000).toFixed(1)+' km';
   function distance(s){
     if(!s.coords)return '地址導航';
     if(!position)return '';
-    const meters=position.distanceTo(s.coords);
-    return meters<1000?Math.round(meters)+' m':(meters/1000).toFixed(1)+' km';
+    return formatMeters(position.distanceTo(s.coords));
   }
   function note(message){el('mapNote').textContent=message;}
   function showDetail(){
@@ -111,7 +136,6 @@
       box.textContent='沒有符合的站點，請移動地圖、換個關鍵字或清除條件。';
       return;
     }
-    const coords=s.coords?s.coords.join(','):encodeURIComponent(s.address);
     const {key,valid,volume,amount}=order();
     const prefix=s.brand==='cpc'?'A':'B';
     const rate=book.rates[prefix+key];
@@ -128,7 +152,7 @@
       ${estimate?'<div class="stationCost">'+estimate+'</div>':''}
       <div class="note">${escape(s.fuels.join('、')||'油品與服務請洽站方')} · <a href="${stationUrl(s)}" target="_blank" rel="noopener">站點資料</a><button class="brandDeal" id="stationDeal">${names[s.brand]}優惠</button></div></div>
       <div class="links"><button id="starStation" aria-pressed="${favorites.has(s.id)}">${favorites.has(s.id)?'★ 已收藏':'☆ 收藏'}</button>
-      <a class="action" href="https://www.google.com/maps/dir/?api=1&destination=${coords}" target="_blank" rel="noopener" id="navigate">導航</a></div>`;
+      <a class="action" href="${destination(s)}" target="_blank" rel="noopener" id="navigate">導航</a></div>`;
     box.scrollTop=0;
     on('stationDeal',()=>{
       dialog.close();
@@ -136,9 +160,7 @@
     });
     on('navigate',()=>event('station_navigate'));
     on('starStation',()=>{
-      if(favorites.has(s.id)) favorites.delete(s.id);
-      else favorites.add(s.id);
-      save('favorites',[...favorites]);
+      toggleSaved(s);
       if(filters.has('saved')) refresh(true);
       else {showDetail();if(list) renderList();}
     });
@@ -181,7 +203,7 @@
     const box=el('results');
     box.replaceChildren();
     const heading=document.createElement('p');
-    heading.textContent=results.length+' 站 · '+(position?'依直線距離排序':'依地圖中心距離排序');
+    heading.textContent=results.length+' 站'+(position?' · 依直線距離排序':'');
     box.append(heading);
     let shown=0;
     const more=document.createElement('button');
@@ -208,30 +230,24 @@
     if(list) renderList();
     else draw();
   }
-  function refresh(focus=false){
-    now=minute();
-    grade=order().key;
-    el('gradeFilter').textContent=grade==='d'?'柴油':grade+' 無鉛';
+  function refresh(focus=false,fromList=false){
+    const grade=order().key;
+    el('gradeFilter').textContent=grade==='d'?'柴油':grade==='95'?'95 系列':grade+' 無鉛';
+    el('filters').querySelector('[data-filter=premium]').hidden=grade==='98'&&!filters.has('premium');
     for(const btn of el('filters').children){
       const key=btn.dataset.filter;
       btn.setAttribute('aria-pressed',key==='all'?!filters.size:filters.has(key));
     }
     if(!stations) return;
-    const words=el('query').value.trim().split(/\s+/).map(normalize);
-    const origin=position||map?.getCenter();
-    results=stations.filter(s=>(!area||(s.coords&&area.contains(s.coords)))&&
-      (brand.value==='all'||(brand.value==='fp'?s.brand!=='cpc':brand.value===s.brand))&&
-      words.every(word=>s.search.includes(word))&&
-      [...filters].every(key=>matches[key](s)));
-    const rank=s=>s.coords?(origin?origin.distanceTo(s.coords):0):Infinity;
-    results.sort((a,b)=>rank(a)-rank(b));
+    const origin=position||(!fromList&&map?.getCenter());
+    results=searchStations(el('query').value,brand.value,filters,origin&&[origin.lat,origin.lng],area);
     chosen=results[0];
     if(focus&&chosen?.coords&&map) map.setView(chosen.coords,14,{animate:false});
     showDetail();
     el('area').textContent=area?'這一帶 '+results.length+' 站 · 重新搜尋':'搜尋這一帶';
     toggleList(list||Boolean(chosen&&!chosen.coords));
   }
-  async function openMap(filter,group,withGrade=false){
+  async function openMap(filter,group,withGrade=false,home){
     dialog.showModal();
     if(group){
       brand.value=group;
@@ -261,13 +277,29 @@
           list=true;
         }
       }
+      if(!dialog.open)return;
       map?.invalidateSize();
-      refresh(true);
+      if(home&&map){
+        here?.remove();
+        position=null;
+        if(home.origin){
+          position=L.latLng(...home.origin);
+          markOrigin();
+          map.setView(position,14,{animate:false});
+        }
+      }
+      refresh(!home?.origin,Boolean(home&&list));
+      if(home?.station&&results.includes(home.station)){
+        if(map&&home.station.coords)choose(home.station);
+        else {chosen=home.station;showDetail();toggleList(true);}
+      }
+      if(!position&&map&&!list&&!el('query').value)note('尚未定位，依地圖中心找站。');
     }catch(error){
       console.error(error);
       el('detail').innerHTML='站點載入失敗，請重新開啟或使用 <a href="https://vipmbr.cpc.com.tw/mbwebs/service_search.aspx?Mode=coffee">中油查詢</a>。';
     }finally{loading=false;}
   }
+  dialog.addEventListener('close',()=>{picking=false;note('');el('locate').textContent=autoLocate?'定位':'選點';});
   on('expand',()=>{el('expand').textContent=dialog.classList.toggle('expanded')?'縮小':'放大';});
   on('viewList',()=>toggleList(!list));
   on('area',()=>{
@@ -279,7 +311,7 @@
   on('filters',e=>{
     const k=e.target.dataset.filter;
     if(!k)return;
-    if(k==='all'){filters.clear();el('query').value='';area=null;}
+    if(k==='all'){brand.value='all';filters.clear();el('query').value='';area=null;}
     else if(filters.has(k))filters.delete(k);
     else filters.add(k);
     if(k==='direct'&&filters.has(k))brand.value='cpc';
@@ -298,12 +330,15 @@
     picking=false;
     el('locate').textContent=autoLocate?'定位':'選點';
     position=point;
-    here?.remove();
-    here=L.circleMarker(position,{radius:8,color:'white',weight:3,fillColor:'#f57a00',fillOpacity:1,interactive:false}).addTo(map);
+    markOrigin();
     area=null;el('query').value='';note('');
     map.setView(position,Math.max(14,map.getZoom()),{animate:false});
     refresh();
     if(chosen?.coords&&!map.getBounds().contains(chosen.coords))map.fitBounds([position,chosen.coords],{padding:[45,45]});
+  }
+  function markOrigin(){
+    here?.remove();
+    here=L.circleMarker(position,{radius:8,color:'white',weight:3,fillColor:'#f57a00',fillOpacity:1,interactive:false}).addTo(map);
   }
   function pickPoint(message){
     if(!dialog.open)return;
@@ -323,6 +358,194 @@
     navigator.geolocation.getCurrentPosition(({coords})=>{
       if(dialog.open)setOrigin(L.latLng(coords.latitude,coords.longitude));
     },()=>pickPoint('無法定位，請點一下地圖設定起點。'),{timeout:10000,maximumAge:60000});
+  });
+
+  // Look up stations locally. Location stays in memory, even when saving a station.
+  const found=el('found'),homeSaved=el('homeSaved'),homeGrade=el('homeGrade');
+  const jump=el('jumpResults');
+  const locateHome=el('homeLocate');
+  const inFilter=key=>key==='self'&&order().key==='d'?'dieselSelf':key;
+  const activeServices=()=>[...homeFilters].map(inFilter);
+  function syncHome(){
+    const grade=order().key;
+    homeGrade.textContent='只看'+(grade==='d'?'柴油':grade==='95'?' 95 系列':' '+grade+' 無鉛');
+    homeGrade.setAttribute('aria-pressed',homeFilters.has('grade'));
+    homeSaved.setAttribute('aria-pressed',homeFilters.has('saved'));
+    el('savedCount').textContent=favorites.size||'';
+    for(const btn of services.children)btn.setAttribute('aria-pressed',homeFilters.has(btn.dataset.service));
+  }
+  function toggleSaved(s){
+    if(favorites.has(s.id))favorites.delete(s.id);
+    else favorites.add(s.id);
+    save('favorites',[...favorites]);
+    syncHome();
+    if(!found.hidden)searchHome(false);
+  }
+  function summary(message,hint=''){
+    found.hidden=false;
+    el('foundTitle').textContent=message;
+    el('foundNote').textContent=catalogNote+hint;
+    el('foundList').replaceChildren();
+    el('seeStations').hidden=true;
+    el('seeStations').textContent='查看所有結果';
+    el('seeStations').onclick=()=>showHomeOnMap(null,true);
+    jump.hidden=true;
+  }
+  function revealResults(){
+    found.scrollIntoView({block:'nearest'});
+  }
+  function previewStation(s){
+    const card=document.createElement('article');
+    card.className='quickStation';
+    const saved=favorites.has(s.id);
+    const dist=!s.coords?'僅地址導航':homeOrigin?formatMeters(FuelMath.metersBetween(homeOrigin,s.coords)):'';
+    const open=FuelMath.openAt(s.hours,minute());
+    const time=open===null?'時間未提供':hours(s)==='24 小時'?'24 小時營業':open?'營業至 '+s.hours.slice(-5):'休息中 · '+hours(s);
+    card.innerHTML=`<div class="stationHeader"><h3>${escape(stationTitle(s))}</h3>
+      <button aria-label="收藏${escape(stationTitle(s))}" aria-pressed="${saved}" data-favorite="${escape(s.id)}">${homeSaved.querySelector('svg').outerHTML}</button></div>
+      <strong>${escape([dist,time].filter(Boolean).join(' · '))}</strong>
+      <p>${escape(s.address)}</p>
+      <p>${escape(tags(s)||s.fuels.join('、'))}</p>
+      <div class="nearActions"><button>${s.coords?'看地圖':'查看詳情'}</button>
+      <a href="${destination(s)}" target="_blank" rel="noopener noreferrer">導航</a></div>`;
+    const star=card.querySelector('[data-favorite]');
+    star.onclick=()=>{
+      toggleSaved(s);
+      const next=[...el('foundList').querySelectorAll('[data-favorite]')].find(b=>b.dataset.favorite===s.id);
+      (next||homeSaved).focus({preventScroll:true});
+    };
+    card.querySelector('.nearActions button').onclick=()=>showHomeOnMap(s);
+    card.querySelector('a').onclick=()=>event('station_navigate');
+    return card;
+  }
+  function renderHome(reveal){
+    const homeResults=searchStations(homeQuery.value,homeBrand.value,activeServices(),homeOrigin);
+    const count=homeResults.length;
+    if(!count){
+      const noSaved=homeFilters.has('saved')&&!favorites.size;
+      summary(noSaved?'還沒有收藏的加油站':'沒有符合的加油站',
+        noSaved?'在站點旁點星號，下次就能直接找到。':'試著少選一項服務，或改用行政區、路名搜尋。');
+    }else{
+      const nearby=homeOrigin?'依直線距離排序':homeQuery.value.trim()?'符合搜尋條件':'全台符合條件';
+      summary(nearby+' · '+count.toLocaleString('zh-TW')+' 站',
+        '依公開營業時段顯示，設施時間以各站為準。'+(homeOrigin?'距離不含實際繞行路程。':''));
+      el('foundList').append(...homeResults.slice(0,3).map(previewStation));
+      el('seeStations').hidden=count<=3;
+    }
+    jump.hidden=false;
+    jump.textContent=count?'查看 '+count.toLocaleString('zh-TW')+' 個搜尋結果':'沒有符合的站點，查看說明';
+    if(reveal)revealResults();
+  }
+  async function searchHome(reveal=true){
+    syncHome();
+    const ticket=++request;
+    if(!stations){
+      summary('正在讀取站點…');
+      try{await loadStations();}
+      catch{
+        if(ticket!==request)return;
+        summary('站點資料暫時無法載入','請確認網路連線，再按搜尋。');
+        if(reveal)revealResults();
+        return;
+      }
+    }
+    if(ticket===request)renderHome(reveal);
+  }
+  function showHomeOnMap(station=null,asList=false){
+    event('open_stations');
+    brand.value=homeBrand.value;
+    filters.clear();
+    activeServices().forEach(key=>filters.add(key));
+    el('query').value=homeQuery.value;
+    area=null;
+    list=asList||Boolean(station&&!station.coords);
+    return openMap(null,null,false,{station,origin:homeOrigin});
+  }
+  function cancelLocation(){
+    locationRequest++;
+    locateHome.disabled=false;
+    locateHome.removeAttribute('aria-busy');
+  }
+  function resetSearch(){
+    request++;
+    cancelLocation();
+    homeOrigin=null;
+    homeFilters.clear();
+    homeFilters.add('grade');
+    homeQuery.value='';
+    homeBrand.value='all';
+    found.hidden=jump.hidden=true;
+    syncHome();
+  }
+  function toggleService(key){
+    if(homeFilters.has(key))homeFilters.delete(key);
+    else homeFilters.add(key);
+    searchHome(false).then(()=>{
+      if(!found.hidden)(el('foundList').firstElementChild||found).scrollIntoView({block:'nearest'});
+    });
+  }
+  syncHome();
+  homeQuery.oninput=e=>{
+    if(e.isComposing)return;
+    cancelLocation();
+    if(!homeQuery.value.trim()&&homeFilters.size===1&&homeFilters.has('grade')&&homeBrand.value==='all'&&!homeOrigin){
+      request++;
+      found.hidden=jump.hidden=true;
+    }else searchHome(false);
+  };
+  homeBrand.onchange=()=>searchHome();
+  el('stationSearch').onsubmit=e=>{e.preventDefault();homeQuery.blur();searchHome();};
+  on('services',e=>{
+    const key=e.target.closest('[data-service]')?.dataset.service;
+    if(key)toggleService(key);
+  });
+  on('homeGrade',()=>toggleService('grade'));
+  on('resetFinder',()=>{resetSearch();homeQuery.focus({preventScroll:true});el('finder').scrollIntoView({block:'nearest'});});
+  on('homeSaved',()=>{
+    const saved=homeFilters.has('saved');
+    const origin=homeOrigin;
+    resetSearch();
+    if(saved)return;
+    homeOrigin=origin;
+    homeFilters.clear();
+    homeFilters.add('saved');
+    searchHome();
+  });
+  on('jumpResults',revealResults);
+  on('homeLocate',async()=>{
+    const denied=()=>{
+      cancelLocation();
+      summary('無法取得目前位置','請輸入地區、路名或站名，也可以開啟地圖自行選點。');
+      el('seeStations').hidden=false;
+      el('seeStations').textContent='在地圖上選點';
+      el('seeStations').onclick=async()=>{
+        await showHomeOnMap();
+        if(map)pickPoint('點一下地圖，從這裡找附近的站。');
+      };
+      jump.hidden=false;
+      jump.textContent='無法定位，可輸入地區或選地圖位置';
+      revealResults();
+    };
+    if(!autoLocate)return denied();
+    const ticket=++locationRequest;
+    request++;
+    locateHome.disabled=true;
+    locateHome.setAttribute('aria-busy','true');
+    summary('正在定位…','位置只用於本頁距離排序。');
+    jump.hidden=false;
+    jump.textContent='正在定位…';
+    try{
+      const {coords}=await new Promise((resolve,reject)=>navigator.geolocation.getCurrentPosition(resolve,reject,{timeout:9000,maximumAge:60000}));
+      if(ticket!==locationRequest)return;
+      cancelLocation();
+      homeOrigin=[coords.latitude,coords.longitude];
+      homeQuery.value='';
+      searchHome();
+    }catch{if(ticket===locationRequest)denied();}
+  });
+  document.addEventListener('fuelchange',()=>{
+    syncHome();
+    if(!found.hidden&&!locateHome.disabled)searchHome(false);
   });
 
   let models, bike=read('bike',0), picked=read('vehicle',null);
@@ -431,6 +654,7 @@
   document.querySelectorAll('#deals [data-brand]').forEach(b=>b.onclick=()=>{
     el('deals').close();openMap(b.dataset.find,b.dataset.brand);
   });
+  el('homeMap').onclick=()=>showHomeOnMap();
   const shortcut=location.hash.slice(1);
   if(['stations','deals','journal'].includes(shortcut))openTool(shortcut);
   document.querySelectorAll('dialog').forEach(d=>{

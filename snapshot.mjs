@@ -13,6 +13,7 @@ for (const [id, value] of Object.entries({curDate:c.date,c92:c.A92,c95:c.A95,c98
   if (!marker.test(html)) throw Error('Missing price field '+id);
   html = html.replace(marker, (_,start)=>start+(id==='curDate'?value:value.toFixed(1))+'</span>');
 }
+html=html.replace(/(<text id="pumpPrice"[^>]*>)[^<]*<\/text>/,(_,start)=>start+c.A95.toFixed(1)+'</text>');
 const quote={current:c,release,pred:{predDate:pred.predDate,predictedA95:pred.predictedA95}};
 if(release&&(!/^https:\/\/www\.cpc\.com\.tw\/News_Content\/26\/\d+$/.test(release.url)||release.date!==pred.predDate))
   throw Error('Unexpected bulletin');

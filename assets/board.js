@@ -48,41 +48,23 @@ function memo(k,value){
 }
 
 /* ---------- vehicle, pump and calculator ---------- */
-const studio=document.querySelector('.studio');
+const forecourt=document.querySelector('.forecourt');
 const rideChoice=document.querySelector('.rideChoice');
 const rides={
-  car:{photo:byId('coupe'),bounds:[0,90,1983,793],pumpX:0,liters:[5,25,40,50],cash:[100,300,500,1000],preset:2},
-  bike:{photo:byId('motorbike'),bounds:[290,18,1224,816],pumpX:-292,liters:[3,5,8,12],cash:[100,150,200,300],preset:1}
+  car:{liters:[5,25,40,50],cash:[100,300,500,1000],preset:2},
+  bike:{liters:[3,5,8,12],cash:[100,150,200,300],preset:1}
 };
 let ride=memo('ride')==='bike'?'bike':'car';
 function rideMemo(key,value){
   // Keep existing car preferences intact.
   return memo((ride==='bike'?'bike.':'')+key,value);
 }
-function positionPump(svg,mode){
-  svg.querySelector('.cabinet').setAttribute('transform','translate('+rides[mode].pumpX+' 0)');
-  for(const hose of svg.querySelectorAll('[data-scene]')){
-    hose.setAttribute('display',hose.dataset.scene===mode?'inline':'none');
-  }
-}
-function lightStudio(){
-  const {photo}=rides[ride];
-  studio.classList.toggle('ready',photo.complete&&photo.naturalWidth>0);
-}
-for(const {photo} of Object.values(rides))photo.addEventListener('load',lightStudio,{once:true});
 if('IntersectionObserver' in window){
-  new IntersectionObserver(([entry])=>studio.classList.toggle('away',!entry.isIntersecting)).observe(studio);
+  new IntersectionObserver(([entry])=>forecourt.classList.toggle('away',!entry.isIntersecting)).observe(forecourt);
 }
 function loadRide(){
   const config=rides[ride];
-  config.photo.loading='eager';
-  studio.dataset.ride=ride;
-  for(const {photo} of Object.values(rides))photo.parentElement.hidden=photo!==config.photo;
-  positionPump(studio.querySelector('.refueling'),ride);
-  lightStudio();
   for(const button of rideChoice.children)button.setAttribute('aria-pressed',button.dataset.ride===ride);
-  const style=ride==='bike'?'bike':'studio';
-  for(const button of byId('posterStyle').children)button.setAttribute('aria-pressed',button.dataset.style===style);
   document.querySelectorAll('[data-liters]').forEach((button,i)=>{
     button.dataset.liters=config.liters[i];
     button.dataset.cash=config.cash[i];
@@ -107,37 +89,56 @@ function formatChange(delta){
   return delta===0?'持平':(delta>0?'漲':'降')+Math.abs(delta).toFixed(1)+' 元';
 }
 function headline(){
-  const {rates,next,verified,stale}=book;
-  const {key}=order();
-  const tag=byId('newsTag');
-  const focus=next&&verified&&supplier==='A'?key:'95';
-  let text='本週中油牌價',mark='',label='';
-  tag.href='https://www2.moeaea.gov.tw/oil111/Gasoline/RetailPrice';
-  if(next){
-    const delta=+(next['A'+focus]-rates['A'+focus]).toFixed(1);
-    label=(verified?'中油已公告':'中油 95 · 本站預估')+' · '+next.date.slice(5)+' 生效';
-    tag.href=verified?next.url:'#prediction';
-    tag.target=verified?'_blank':'_self';
-    const flat=verified&&fuels.every(b=>next[b.dataset.fuel]===rates[b.dataset.fuel]);
-    text=flat?'下週油價':verified?'下週 '+(focus==='d'?'柴油':focus+' '):'下週預估';
-    mark=formatChange(delta);
-  }else{
-    label=rates.date.slice(5)+' 起 · '+(stale?'最近一期':'中油已公告');
-    text=stale?'最近一期油價':'本週中油牌價';
-    if(book.effective)tag.href=rates.url;
-  }
-  tag.textContent=label;
+  const {rates,next,verified,effective,stale}=book;
+  const {key,price,grade}=order();
+  const tag=byId('newsTag'),title=byId('headline');
+  const future=next?.[supplier+key];
+  const hasFuture=Number.isFinite(future);
+  const date=hasFuture?next.date:rates.date;
+  const source=hasFuture?(verified?'已公告':'本站預估'):stale?'最近牌價':'牌價';
+  const badge=document.createElement('b');
+  badge.textContent=source;
+  tag.replaceChildren(badge,' '+suppliers[supplier]+' '+grade+' · '+date.slice(5)+' 起');
+  tag.href=hasFuture?(verified?next.url:'#prediction'):
+    effective?rates.url:'https://www2.moeaea.gov.tw/oil111/Gasoline/RetailPrice';
+  tag.target=tag.href.endsWith('#prediction')?'_self':'_blank';
+  tag.rel='noopener';
   const em=document.createElement('em');
-  em.textContent=mark;
-  byId('headline').replaceChildren(text,em);
-  byId('headline').classList.toggle('long',(text+mark).length>7);
+  if(hasFuture){
+    em.textContent=formatChange(+(future-price).toFixed(1));
+    title.replaceChildren('下週油價',em);
+  }else{
+    em.textContent=stale?'待更新':next?'待公告':price.toFixed(1)+' 元';
+    title.replaceChildren(stale?'本週油價':next?'下週油價':'每公升',em);
+  }
+  title.classList.toggle('long',title.textContent.length>6);
+}
+function difference(q){
+  const {rates,next,verified,stale}=book;
+  const {key,price,valid,amount,volume}=q;
+  if(stale)return '目前使用 '+rates.date+' 的牌價，請先確認最新公告。';
+  const timing=FuelMath.timing(book,supplier,key,price,volume,amount,byCash);
+  if(!timing){
+    if(!next)return '新牌價已生效，下週調價資訊更新後會顯示在這裡。';
+    return '目前每公升 '+price.toFixed(1)+' 元，'+(supplier==='B'?'下週價格以台塑公告為準。':'本站僅預估中油 95 無鉛。');
+  }
+  const {future,gap}=timing;
+  const forecast=verified?'':'預估';
+  if(!valid)return '下週'+forecast+'每公升 '+future.toFixed(1)+' 元。';
+  const prefix=byCash?'同樣 '+money.format(amount)+' 元':'加 '+money.format(volume)+' 公升';
+  const unit=byCash?' 公升':' 元';
+  if(future===price)return prefix+'，'+forecast+'兩週都約 '+money.format(byCash?volume:amount)+unit+'。';
+  const value=Math.abs(gap)<.005?'不到 0.01':money.format(Math.abs(gap));
+  return prefix+'，'+forecast+(gap>0?'下週':'本週')+(byCash?'能多加 ':'可省 ')+value+unit+'。';
 }
 function calculate(){
-  const {rates,next,verified,stale}=book;
-  const {key,price,grade,volume,amount,valid}=order();
+  const {rates}=book;
+  const quote=order();
+  const {key,price,grade,volume,amount,valid}=quote;
   const cost=byId('cost'),diff=byId('difference');
   byId('billLabel').textContent=suppliers[supplier]+' · '+grade;
   byId('recordThis').disabled=!valid;
+  byId('cost').classList.toggle('invalid',!valid);
   byId('unit').textContent=byCash?'元':'公升';
   liters.hidden=byCash;cash.hidden=!byCash;
   byId('byLiters').setAttribute('aria-pressed',!byCash);
@@ -147,7 +148,7 @@ function calculate(){
     b.textContent=n+(byCash?' 元':' L');
     b.setAttribute('aria-pressed',valid&&Number(n)===(byCash?amount:volume));
   }
-  diff.textContent=stale?'尚未取得本週牌價，請先確認日期。':next&&!verified?'模型僅預估中油 95，實際以公告為準。':'加油前，先比較兩家牌價。';
+  diff.textContent=difference(quote);
   byId('formula').textContent=byId('compare').textContent='';
   if(!valid){
     cost.textContent=byCash?'請輸入 1 至 99,999 元的整數':'請輸入 0.01 至 9,999 公升，最多兩位小數';
@@ -162,17 +163,6 @@ function calculate(){
   const gap=!alt?0:byCash?volume-amount/alt:(alt-price)*volume;
   byId('compare').textContent=!alt?'台塑同期牌價更新中':gap===0?'中油與台塑此款牌價相同':
     suppliers[supplier]+'比'+suppliers[other]+(byCash?(gap>0?'多加 ':'少加 '):(gap>0?'少付 ':'多付 '))+money.format(Math.abs(gap))+(byCash?' 公升':' 元');
-  if(!stale&&next&&supplier==='A'&&next['A'+key]!=null){
-    const nextPrice=next['A'+key];
-    const change=byCash?amount/nextPrice-volume:(nextPrice-price)*volume;
-    const prefix=byCash?money.format(amount)+' 元加'+grade:grade+'加 '+volume+' 公升';
-    const context=verified?'':'預估';
-    const conclusion=change===0?'兩週都約 '+money.format(byCash?volume:amount)+(byCash?' 公升':' 元'):
-      (byCash?(change>0?'多加 ':'少加 '):(change>0?'多付 ':'少付 '))+money.format(Math.abs(change))+(byCash?' 公升':' 元');
-    diff.textContent=prefix+'，'+(change===0?'':'下週')+context+conclusion+'。';
-  }else if(!stale&&supplier==='B'){
-    diff.textContent='台塑'+grade+'每公升 '+price.toFixed(1)+' 元，調價以台塑公告為準。';
-  }
   rideMemo(byCash?'cash':'liters',byCash?amount:volume);
 }
 function selectFuel(button){
@@ -180,11 +170,12 @@ function selectFuel(button){
   const key=button.dataset.fuel.slice(1);
   const pump=byId('pumpGrade');
   pump.textContent=key==='d'?'柴油':key==='95'&&supplier==='B'?'95+':key;
-  pump.setAttribute('font-size',key==='d'?92:pump.textContent.length===3?106:134);
+  byId('pumpPrice').textContent=book.rates[supplier+key].toFixed(1);
   for(const el of fuels)el.setAttribute('aria-pressed',el===button);
   rideMemo('fuel',button.dataset.fuel);
   headline();
   calculate();
+  document.dispatchEvent(new Event('fuelchange'));
   if(DATA)updateHistory('p'+key);
 }
 function applyPrices(d){
@@ -203,6 +194,7 @@ function applyPrices(d){
   byId('priceHeading').textContent=stale?'最近牌價':'今日油價';
   byId('curDate').parentElement.title=book.effective?'取自中油公告':'取自經濟部能源署';
   byId('curDate').textContent=rates.date;
+  byId('status').hidden=true;
   if(stale)warn('新一期資料尚未更新，以下費用依 '+rates.date+' 牌價試算。');
   for(const b of byId('suppliers').children){
     b.setAttribute('aria-pressed',b.dataset.supplier===supplier);

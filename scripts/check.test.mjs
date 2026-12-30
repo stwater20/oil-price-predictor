@@ -243,7 +243,7 @@ test('the weekly job creates a new forecast, preserves it on retry and rebuilds 
   assert.equal(read('sitemap.xml'),before);
 });
 
-test('cover, vehicles and home screen icons are local and have the declared dimensions',()=>{
+test('cover, home screen icons and station tools are present',()=>{
   const html=readFileSync('index.html','utf8');
   const pngSize=file=>{
     const data=readFileSync(file);
@@ -254,35 +254,41 @@ test('cover, vehicles and home screen icons are local and have the declared dime
     assert.equal(pngSize(icon.src.split('?')[0]).join('x'),icon.sizes);
   }
   assert.deepEqual(pngSize('og.png'),[1200,630]);
-  const vehicles=[...html.matchAll(/<img id="(coupe|motorbike)" src="(assets\/[^"]+)" width="(\d+)" height="(\d+)"/g)];
-  assert.deepEqual(vehicles.map(([,id])=>id),['coupe','motorbike']);
-  for(const [,id,src,width,height] of vehicles){
-    const photo=readFileSync(src);
-    assert.equal(photo.toString('ascii',8,12),'WEBP');
-    // A transparent WebP has an extended header with 24-bit canvas dimensions.
-    assert.equal(photo.toString('ascii',12,16),'VP8X');
-    assert.ok(photo[20]&16);
-    assert.deepEqual([photo.readUIntLE(24,3)+1,photo.readUIntLE(27,3)+1],[+width,+height]);
-    const lighting=id==='coupe'?'lighting':'bikeLighting';
-    assert.ok(html.includes(`<svg class="${lighting}" viewBox="0 0 ${width} ${height}"`));
-  }
-  assert.ok(html.includes('class="stationScene"'));
+  assert.doesNotMatch(html,/silver-coupe|orange-motorcycle/);
   assert.deepEqual([...html.matchAll(/<button [^>]*data-ride="([^"]+)"/g)].map(m=>m[1]),['car','bike']);
-  assert.deepEqual([...html.matchAll(/data-style="([^"]+)"/g)].map(m=>m[1]),['studio','bike','coast']);
+  assert.deepEqual([...html.matchAll(/data-style="([^"]+)"/g)].map(m=>m[1]),['station','coast']);
+  assert.ok(html.includes('id="stationSearch"'));
+  assert.ok(html.includes('id="homeLocate"'));
 });
 
-test('animated logo, vehicle lights and shareable illustrations resolve their own SVG references',()=>{
+test('animated logo and both station illustrations resolve their own SVG references',()=>{
   const html=readFileSync('index.html','utf8');
-  const scenes=[...html.matchAll(/<svg class="(roadLight|lighting|bikeLighting|refueling|stationScene)"[\s\S]*?<\/svg>/g)];
-  assert.deepEqual(scenes.map(([,name])=>name),['roadLight','lighting','bikeLighting','refueling','stationScene']);
+  const scenes=[...html.matchAll(/<svg class="(roadLight|forecourt|stationScene)"[\s\S]*?<\/svg>/g)];
+  assert.deepEqual(scenes.map(([,name])=>name),['roadLight','forecourt','stationScene']);
   for(const [svg,name] of scenes){
     for(const [,id] of svg.matchAll(/(?:url\(#|href="#)([\w-]+)/g)){
       assert.ok(svg.includes(`id="${id}"`),name+' is missing '+id);
       assert.equal(html.split(`id="${id}"`).length,2,'Duplicate SVG ID '+id);
     }
   }
-  const pump=scenes.find(([,name])=>name==='refueling')[0];
-  assert.match(pump,/id="pumpGrade"[^>]*>95<\/text>/);
-  assert.match(pump,/class="flow" href="#feedLine"/);
-  assert.match(pump,/class="flow" href="#bikeLine"/);
+  const station=scenes.find(([,name])=>name==='forecourt')[0];
+  assert.match(station,/id="pumpGrade"[^>]*>95<\/text>/);
+  assert.ok(station.includes('id="pumpPrice"'));
+});
+
+test('only compare a selected grade with a matching next price',()=>{
+  const book={next:{A95:33.1}};
+  assert.equal(math.timing(book,'B','95',32.7,40,1308,false),null);
+  assert.equal(math.timing(book,'A','92',31.2,5,156,false),null);
+  assert.equal(math.timing({next:null},'A','95',32.7,40,1308,false),null);
+  assert.equal(math.timing(book,'A','95',32.7,40,1308,false).gap.toFixed(2),'-16.00');
+  assert.equal(math.timing(book,'A','95',32.7,500/32.7,500,true).gap.toFixed(2),'-0.18');
+  assert.equal(math.timing({next:{Ad:29.5}},'A','d',29.9,40,1196,false).gap.toFixed(2),'16.00');
+});
+
+test('local search distances are symmetric and stay in meters',()=>{
+  const p=[25,121],q=[25.01,121];
+  assert.equal(math.metersBetween(p,p),0);
+  assert.equal(math.metersBetween(p,q),math.metersBetween(q,p));
+  assert.equal(Math.round(math.metersBetween(p,q)),1112);
 });

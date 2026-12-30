@@ -136,7 +136,7 @@ const Driving = (()=>{
 
   // Paint a static copy of the same SVG into the share card. No maps, personal
   // records or external resources are embedded in the exported image.
-  async function artwork(scene,mode){
+  async function artwork(scene,cover=false){
     const svg=scene.cloneNode(true);
     svg.setAttribute('xmlns','http://www.w3.org/2000/svg');
     if(scene.classList.contains('stationScene')){
@@ -145,19 +145,29 @@ const Driving = (()=>{
         svg.style.setProperty('--'+key,colors.getPropertyValue('--'+key));
       const theme=document.documentElement.dataset.theme;
       svg.querySelectorAll(theme==='dark'?'.day':'.night').forEach(n=>n.remove());
-    }else positionPump(svg,mode);
+    }else{
+      const colors=getComputedStyle(scene);
+      for(const key of ['hillBack','hillFront','town','shrub'])
+        svg.style.setProperty('--'+key,colors.getPropertyValue('--'+key));
+      svg.querySelector(document.documentElement.dataset.theme==='dark'?'.day':'.night').remove();
+      svg.querySelector('.gleam').remove();
+      if(cover){
+        svg.querySelector('#pumpGrade').textContent='加油';
+        svg.querySelector('#pumpPrice').outerHTML='<use href="#fuelDrop" transform="translate(156 182)" fill="#ffcb51"/>';
+      }
+    }
     const image=new Image();
     image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg));
     await image.decode();
     return image;
   }
-  async function drawCard(cover=false,style='studio'){
+  async function drawCard(cover=false,style='station'){
     const canvas=document.createElement('canvas');
     canvas.width=1200;canvas.height=cover?630:820;
     const ctx=canvas.getContext('2d');
     const label=(text,x,y,size,color,weight=700)=>{
       ctx.fillStyle=color;ctx.font=weight+' '+size+'px "PingFang TC","Microsoft JhengHei",system-ui,sans-serif';
-      ctx.fillText(text,x,y);
+      ctx.fillText(text,x,y,y<=305&&x<150?575:1200-x);
     };
     const dark=document.documentElement.dataset.theme==='dark';
     const ink=cssv('--ink'),sub=cssv('--sub'),accent=cssv('--brand');
@@ -178,23 +188,10 @@ const Driving = (()=>{
       bg.addColorStop(.38,dark?'#382b1f':'#fff1dd');
       bg.addColorStop(1,cssv('--bg'));
       ctx.fillStyle=bg;ctx.fillRect(0,0,1200,cover?630:288);
-      const mode=style==='bike'?'bike':'car';
-      const {photo,bounds}=rides[mode];
-      const dispenser=document.querySelector('.refueling');
-      const {width,height}=dispenser.viewBox.baseVal;
-      const scale=(cover?733:645)/width;
-      ctx.save();
       try{
-        photo.loading='eager';
-        await photo.decode();
-        ctx.translate(cover?455:538,cover?137:25);
-        ctx.scale(scale,scale);
-        ctx.filter=getComputedStyle(photo).filter;
-        ctx.drawImage(photo,...bounds);
-        ctx.filter='none';
-        ctx.drawImage(await artwork(dispenser,mode),0,0,width,height);
-      }catch{/* Keep the dated prices legible even when the artwork is unavailable. */}
-      finally{ctx.restore();}
+        const scene=await artwork(document.querySelector('.forecourt'),cover);
+        ctx.drawImage(scene,cover?475:526,cover?94:6,cover?740:675,cover?294:268);
+      }catch{/* Public prices remain legible even if the picture cannot be decoded. */}
       label('台灣油價預測',111,70,34,ink);
       label(title,45,cover?235:165,title.length>8?44:56,ink);
       label(cover?'中油與台塑汽柴油牌價':el('newsTag').textContent,47,cover?305:225,32,accent,600);

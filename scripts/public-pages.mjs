@@ -50,7 +50,7 @@ function masthead(prefix=''){
 
 function metadata(path,title,description,crumbs=[]){
   const url=site+path;
-  const image=site+'og.png?v=ride';
+  const image=site+'og.png?v=station';
   const graph=path?[{'@type':'BreadcrumbList',itemListElement:crumbs.map(([name,p],i)=>({
     '@type':'ListItem',position:i+1,name,item:site+p
   }))}]:[
@@ -136,9 +136,8 @@ export function homeSections(data,history){
   const target=r?.A95??p.predictedA95;
   const change=diff(target,c.A95);
   const allFlat=r&&Object.keys(grades).every(key=>r['A'+key]===c['A'+key]);
-  const label=r?'中油已公告':'中油 95 · 本站預估';
   const shortDate=p.predDate.slice(5);
-  const headline=allFlat?'下週油價':r?'下週 95 ':'下週預估';
+  const headline=r&&!allFlat?'下週 95 ':'下週油價';
   const title='油價預測｜下週油價漲跌、今日中油與台塑汽柴油牌價';
   const news=`${p.predDate} 起，${r?'中油公告':'本站預估中油'} 95 無鉛每公升 ${one(target)} 元，${change?'較前期'+delta(change):'與前期持平'}。`;
   const description=news+'查 92、95、98 無鉛與柴油價格，試算加油費用、比較歷次預測與實際公告，找附近加油站。';
@@ -158,7 +157,7 @@ export function homeSections(data,history){
   return {
     metadata:metadata('',title,description),
     masthead:masthead(),
-    lead:`<a id="newsTag" href="${r?r.url:'#prediction'}"${r?' target="_blank" rel="noopener"':''}>${label} · ${shortDate} 生效</a>
+    lead:`<a id="newsTag" href="${r?r.url:'#prediction'}"${r?' target="_blank" rel="noopener"':''}><b>${r?'中油已公告':'本站預估'}</b> 中油 95 無鉛 · ${shortDate} 起</a>
 <h2 id="headline"${(headline+delta(change)).length>7?' class="long"':''}>${headline}<em>${delta(change)}</em></h2>
 <p id="difference" aria-live="polite">${r?'中油公告':'本站預估'} 95 無鉛每公升 ${one(target)} 元。</p>`,
     forecast:`<section class="card weekly" id="prediction">
